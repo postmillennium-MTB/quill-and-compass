@@ -27,7 +27,7 @@ function checkExit(){
   var rm=ROOMS[S.room],z=rm.walk;
   for(var i=0;i<rm.exits.length;i++){
     var e=rm.exits[i],hit=false;
-    if(e.show&&!e.show())continue;
+    if(e.go||e.show&&!e.show())continue;   /* a `go` exit (the trapdoor) is taken by clicking it, never by wandering over it */
     if(e.side==='W')hit=wr.x<=z.x0+EXM&&wr.y>=e.a-EXPAD&&wr.y<=e.b+EXPAD;
     else if(e.side==='E')hit=wr.x>=z.x1-EXM&&wr.y>=e.a-EXPAD&&wr.y<=e.b+EXPAD;
     else if(e.side==='N')hit=wr.y<=z.y0+EXM&&wr.x>=e.a-EXPAD&&wr.x<=e.b+EXPAD;
@@ -44,6 +44,7 @@ var keys={};
 function kdir(){return {x:(keys.ArrowRight||keys.d||keys.D?1:0)-(keys.ArrowLeft||keys.a||keys.A?1:0),y:(keys.ArrowDown||keys.s||keys.S?1:0)-(keys.ArrowUp||keys.w||keys.W?1:0)}}
 function tick(dt){
   if(S.over||S.mapOpen||S.dlg||gmOpen)return;
+  potionTick(dt);
   var kd=kdir();
   if(kd.x||kd.y){
     var z=ROOMS[S.room].walk,m=70*dt,l=Math.sqrt(kd.x*kd.x+kd.y*kd.y);
@@ -67,7 +68,9 @@ function click(x,y){
   var h=hotAt(x,y),ex=exitAt(x,y),item=S.sel,verb=S.verb;
   if(verb==='boot'&&!item)addMark(x,y);
   /* a click in a doorway always walks you out of it, whatever is painted there */
-  if(ex&&!item&&!(ex.soft&&verb==='look')){var t=exitTarget(ex,x,y);walkTo(t[0],t[1]);return}
+  if(ex&&!item&&!(ex.soft&&verb==='look')){
+    if(ex.go){walkTo(ex.go[0],ex.go[1],function(){enterRoom(ex.to,S.room)});return}
+    var t=exitTarget(ex,x,y);walkTo(t[0],t[1]);return}
   if(!h&&item==='whistle'){S.sel=null;refreshInv();updateStatus();blowWhistle();return}
   if(!h){walkTo(x,y,verb==='boot'&&!item?function(){say(kickMsg(x,y))}:null);return}
   if(item){S.sel=null;refreshInv();updateStatus();goDo(h,function(){useOn(item,h)});return}
@@ -135,7 +138,7 @@ function render(now){
   var t=REDUCED?0:now/1000;
   use(ctx);R(0,0,W,H,0);ctx.drawImage(bgC,0,0);
   var sc=SC[S.room],list=sc.props(t);
-  list.push({y:wr.y,fn:function(){wrenDraw(wr.x,wr.y,wr.face,wr.fr,!!S.dlg)}});
+  list.push({y:wr.y,fn:function(){heroDraw(t)}});
   list.sort(function(a,b){return a.y-b.y});
   for(var i=0;i<list.length;i++)list[i].fn();
   if(sc.fg)sc.fg();

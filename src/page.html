@@ -68,6 +68,7 @@ body{background:var(--k);color:var(--white);font-family:var(--f-body);font-size:
 .opt:hover{background:var(--white)}
 .opt:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
 .talking #verbs,.talking #inv{opacity:.4;pointer-events:none}
+#mapview.gilded .in{border-color:var(--brown);box-shadow:inset 0 0 0 4px var(--yellow)}
 #mapview .note{margin:0;text-align:center;font-size:19px}
 #endcard{background:var(--blue);color:var(--white);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
 #endcard h2{font:400 12px/1.5 var(--f-display);color:var(--yellow);margin:0}
@@ -99,7 +100,7 @@ body{background:var(--k);color:var(--white);font-family:var(--f-body);font-size:
 <body>
 
 <main class="game" id="game">
-  <header class="menu"><h1>THE QUILL AND THE COMPASS</h1><div class="mright"><span class="score">Score: <span id="score">0</span> of 110</span><button class="btn menubtn" id="hintbtn" aria-label="Hint: what should I do next?">HINT</button><button class="btn menubtn" id="menubtn" aria-label="Save and load menu">SAVE / LOAD</button></div></header>
+  <header class="menu"><h1>THE QUILL AND THE COMPASS</h1><div class="mright"><span class="score">Score: <span id="score">0</span> of 120</span><button class="btn menubtn" id="hintbtn" aria-label="Hint: what should I do next?">HINT</button><button class="btn menubtn" id="menubtn" aria-label="Save and load menu">SAVE / LOAD</button></div></header>
   <div class="stage">
     <canvas id="cv" width="320" height="200" role="img" aria-label="Game scene"></canvas>
     <section id="mapview" class="ov" hidden aria-label="Map of Thistlewick Vale">
@@ -156,7 +157,7 @@ body{background:var(--k);color:var(--white);font-family:var(--f-body);font-size:
   <div class="cap">PACK</div>
   <div id="inv" class="row" role="group" aria-label="Inventory"></div>
   <p class="help">Tap bare ground to walk, or use the arrow keys. Walk off the edge of the screen to go to the next one; click a door or ladder to go through it (Look only describes it). Tap a verb, then tap something in the scene. Tap an item in your pack to use it on the scene, or tap a second item to combine the two. Choose Talk, then tap a character to start a conversation. With a mouse: right-click cycles verbs, keys 1 to 4 pick them (or pick replies while talking), M opens the map, C reads the compass, H or the HINT button says plainly what to do next, Esc opens the save menu. The game autosaves in this browser.</p>
-  <p class="help">Version 0.8: two acts and a side errand, 22 places on the map plus 4 interiors (your house and the inside of a great oak), characters to talk to, autosave and save codes. 16 EGA colors, 320 by 200.</p>
+  <p class="help">Version 0.9: two acts and a side errand, 22 places on the map plus 5 interiors (your house, the ink cellar under it, and the inside of a great oak), characters to talk to, autosave and save codes. 16 EGA colors, 320 by 200.</p>
 </main>
 <div class="pmr-license"><p>&copy; 2026 Post Millennium Renaissance &middot; <a href="https://www.postmillenniumrenaissance.com/" target="_top">postmillenniumrenaissance.com</a> &middot; Free for noncommercial use under <a href="https://polyformproject.org/licenses/noncommercial/1.0.0/" target="_blank" rel="noopener noreferrer">PolyForm Noncommercial 1.0.0</a>.</p></div>
 <script>

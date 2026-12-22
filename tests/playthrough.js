@@ -119,11 +119,38 @@ Q.openMap();Q.render(100);
 Q.run('talk','quillhome');['scarecrow','cup at the Camp','register','OOPS','my map'].forEach(q=>{Q.pickT(q);ok(!!S().dlg&&Q.opts().length>0,'Quill answers: '+q);Q.pickT(Q.opts()[0])});Q.pickT('Goodbye');ok(!S().dlg,'Quill talk closes');
 [['cross','snail'],['orchard','hedgehog'],['pines','initials'],['bridge','kingfisher'],['peak','eagle']].forEach(([r,id])=>{Q.enter(r,[160,170]);const h=Q.hot(id);ok(h&&Q.run('look',id).length>20,'discovery '+id);Q.setVerb('look');Q.click(h.r[0]+h.r[2]/2,h.r[1]+h.r[3]/2);ok(S().last===Q.run('look',id)&&S().room===r,'click finds '+id)});
 ok(S().score===110,'details add no points');
+/* the ink cellar under the rug: independent of everything except holding the map */
+function cellar(){
+  const run=(v,id)=>Q.run(v,id),wait=s=>{for(let i=0;i<30*s;i++)Q.tick(1/30)},potion=()=>S().potion&&S().potion.k;
+  const brewUp=(a,b)=>{run('hand',a);run('hand',b);run('hand','cauldron')};
+  ok(goto('house'),'->house for the cellar');
+  const hatch=Q.ROOMS.house.exits.find(e=>e.to==='cellar');ok(!hatch.show(),'trapdoor hidden under the rug');
+  run('hand','rug');ok(S().f.rug===1&&hatch.show(),'rug moved');
+  Q.enter('house',[100,172]);Q.walk(230,172,6);ok(S().room==='house','walking across the hatch does not drop you in');
+  Q.setVerb('hand');Q.click(164,172);wait(6);ok(S().room==='cellar','clicking the hatch goes down: '+S().room);
+  run('look','book');ok(S().f.book===1&&S().mapOpen,'book read');S().mapOpen=false;
+  run('hand','goldbottle');ok(!S().inv.includes('gold'),'gold out of reach');
+  run('hand','mousehole');ok(!S().f.mousemap,'too big for the mouse hole');
+  run('hand','cinder');run('hand','cinder');run('hand','cauldron');ok(S().f.brew===1&&!potion(),'one colour is not a potion');
+  run('boot','cauldron');ok(!S().f.brew,'boot empties the cauldron');
+  brewUp('noon','cinder');ok(potion()==='float'&&S().f.brew===0,'floating');Q.render(4000);
+  run('hand','goldbottle');ok(S().inv.includes('gold'),'gold taken while floating');
+  brewUp('tide','cinder');ok(potion()==='small','small');Q.render(5000);
+  run('hand','mousehole');ok(S().f.mousemap===1&&S().mapOpen,'mouse map');S().mapOpen=false;
+  brewUp('noon','tide');ok(potion()==='frog','frog');Q.render(6000);
+  Q.enter('marsh',[160,170]);ok(/baritone/.test(run('talk','frog1')),'the choir notices a frog');Q.enter('cellar',[60,170]);
+  run('hand','tide');brewUp('noon','cinder');ok(S().f.brew===0&&potion()==='frog','sepia is poured away, not drunk');
+  Q.combine('gold','map');ok(S().f.gilded===1,'map gilded');Q.openMap();S().mapOpen=false;
+  wait(65);ok(!potion(),'potion wears off');
+  Q.walk(0,165,8);ok(S().room==='house','stairs lead back up');
+}
+S().over=false;S().mapOpen=false;const beforeCellar=S().score;cellar();ok(S().score===beforeCellar+10&&S().score===120,'the cellar is worth 10, total 120: '+S().score);
 /* leaving the talk right after feeding Fennel must not lose the compass */
 Q.newGame();Q.enter('fairy',[110,170]);S().f.wokeF=1;S().inv.push('cone');Q.use('cone','fennel');Q.endDialog();
 Q.run('talk','fennel');Q.pickT('fix the compass');ok(S().f.sparkle===1,'compass still fixable after walking away');
 /* Hand on a painted path walks it */
 Q.newGame();Q.enter('cross',[160,170]);Q.run('hand','pathe');for(let i=0;i<400&&S().room==='cross';i++)Q.tick(1/30);ok(S().room==='grove','hand on path walks it');
 Q.newGame();ok(S().room==='house','a new game starts at home');errand();ok(S().score-(S().got.clue?2:0)===27,'errand alone, fresh game, is worth 27: '+S().score);
+Q.newGame();ok(!S().potion,'no potion carried into a new game');Q.run('hand','map');cellar();ok(S().score===11,'cellar alone from a new game: '+S().score);
 Q.newGame();ok(S().score===0,'reset');
 console.log(fails?('FAILS: '+fails):'ALL PASS');process.exit(fails?1:0);

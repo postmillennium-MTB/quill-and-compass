@@ -2,7 +2,7 @@
 /* ---------- state and helpers ---------- */
 var S=null;
 var wr={x:232,y:166,face:-1,fr:0,ph:0,tx:null,ty:null,after:null};
-var MAXS=110;
+var MAXS=120;
 var ITEMS={map:'Map',compass:'Compass',feather:'Feather',jar:'Jam jar',inkjar:'Ink jar',trowel:'Trowel',tea:'Tea tin',acorn:'Acorns',button:'Button',spoon:'Spoon',bell:'Bell',cone:'Sap cone',sock:'Red sock'};
 function fresh(){return {room:'house',score:0,inv:['feather'],f:{},got:{},visited:{},inked:{},acorns:0,gEnt:0,gIdx:0,gMut:0,verb:'look',sel:null,last:'',over:false,mapOpen:false,n:0,compass:null,cprefix:false,dlg:null,pre:''}}
 function has(id){return S.inv.indexOf(id)>=0}
