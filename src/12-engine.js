@@ -253,7 +253,7 @@ function openMap(){
   var rows=maxy-miny+1,cols=maxx-minx+1;
   for(i=0;i<rows;i++){var rw=[];for(j=0;j<cols;j++)rw.push(null);cells.push(rw)}
   mapped().forEach(function(id){cells[ROOMS[id].my-miny][ROOMS[id].mx-minx]=id});
-  gd.style.setProperty('--cols',String(cols));gd.style.setProperty('--asp',rows>5?'8/3.4':'8/5');
+  gd.style.setProperty('--cols',String(cols));gd.style.setProperty('--asp',rows>6?'8/2.7':rows>5?'8/3.4':'8/5');
   for(i=0;i<rows;i++)for(j=0;j<cols;j++){
     var k=cells[i][j],c=document.createElement('div'),cls='cell';
     if(k&&S.visited[k]){
