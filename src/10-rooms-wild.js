@@ -36,7 +36,7 @@ ROOMS.grove={
       hand:"You pat the oak. A dozen acorns thud down around you. Hazel's head turns so fast it should be illegal. “Those are MINE.” You stop.",
       talk:"You compliment the oak. A branch rustles, which might be thanks, or might be a squirrel auditing it.",
       boot:"You kick the oak. Acorns fall. So does Hazel's opinion of you."}},
-    {id:'hollow',n:'Hollow',r:[124,102,20,26],at:[132,150],v:{
+    {id:'hollow',n:'Hollow',r:[123,70,21,27],at:[132,150],v:{
       look:"A hollow in the oak. Something inside is counting. You decide not to find out what.",
       hand:"You reach toward the hollow. A tiny voice says “FOUR HUNDRED AND TWELVE” with menace. You withdraw.",
       talk:"You say hello into the hollow. “FOUR HUNDRED AND THIRTEEN,” it says. You were not invited to join.",

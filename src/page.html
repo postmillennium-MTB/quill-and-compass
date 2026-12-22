@@ -71,6 +71,10 @@ body{background:var(--k);color:var(--white);font-family:var(--f-body);font-size:
 #endcard{background:var(--blue);color:var(--white);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
 #endcard h2{font:400 12px/1.5 var(--f-display);color:var(--yellow);margin:0}
 #endcard p{margin:0;font-size:22px;line-height:1.1;max-width:34em}
+#paper{background:var(--k);color:var(--white);display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer}
+#papercv{width:auto;max-width:100%;flex:1 1 0;min-height:0;object-fit:contain;image-rendering:pixelated}
+#papertext{margin:0;font-size:21px;line-height:1.1;text-align:center;max-width:40em}
+@media (max-width:560px){#paper{position:fixed;inset:0;z-index:15;justify-content:center;padding:12px}#papercv{flex:0 0 auto;width:100%}}
 #gamemenu{position:fixed;inset:0;z-index:20;background:var(--blue);color:var(--white);padding:16px}
 #gamemenu .in{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:10px;align-items:stretch;padding:4px 0 8px}
 #gamemenu h2{font:400 12px/1.5 var(--f-display);color:var(--yellow);margin:0;text-align:center;padding-inline:40px}
@@ -89,7 +93,7 @@ body{background:var(--k);color:var(--white);font-family:var(--f-body);font-size:
 <body>
 
 <main class="game" id="game">
-  <header class="menu"><h1>THE QUILL AND THE COMPASS</h1><div class="mright"><span class="score">Score: <span id="score">0</span> of 83</span><button class="btn menubtn" id="hintbtn" aria-label="Hint: what should I do next?">HINT</button><button class="btn menubtn" id="menubtn" aria-label="Save and load menu">SAVE / LOAD</button></div></header>
+  <header class="menu"><h1>THE QUILL AND THE COMPASS</h1><div class="mright"><span class="score">Score: <span id="score">0</span> of 110</span><button class="btn menubtn" id="hintbtn" aria-label="Hint: what should I do next?">HINT</button><button class="btn menubtn" id="menubtn" aria-label="Save and load menu">SAVE / LOAD</button></div></header>
   <div class="stage">
     <canvas id="cv" width="320" height="200" role="img" aria-label="Game scene"></canvas>
     <section id="mapview" class="ov" hidden aria-label="Map of Thistlewick Vale">
@@ -99,6 +103,11 @@ body{background:var(--k);color:var(--white);font-family:var(--f-body);font-size:
         <div class="grid" id="mapgrid"></div>
         <p class="note" id="mapnote">Pencil is where you have been. Ink is where you made it stick.</p>
       </div>
+    </section>
+    <section id="paper" class="ov" hidden aria-label="A document">
+      <button class="btn x" id="paperx" aria-label="Close">X</button>
+      <canvas id="papercv" width="320" height="200" role="img" aria-label="A hand-drawn map"></canvas>
+      <p id="papertext"></p>
     </section>
     <section id="gamemenu" class="ov" hidden aria-label="Save and load">
       <button class="btn x" id="gmx" aria-label="Close menu">X</button>
@@ -140,7 +149,7 @@ body{background:var(--k);color:var(--white);font-family:var(--f-body);font-size:
   </div>
   <div class="cap">PACK</div>
   <div id="inv" class="row" role="group" aria-label="Inventory"></div>
-  <p class="help">Tap bare ground to walk, or use the arrow keys. Walk off the edge of the screen to go to the next one. Tap a verb, then tap something in the scene. Tap an item in your pack to use it on the scene, or tap a second item to combine the two. Choose Talk, then tap a character to start a conversation. With a mouse: right-click cycles verbs, keys 1 to 4 pick them (or pick replies while talking), M opens the map, C reads the compass, H or the HINT button says plainly what to do next, Esc opens the save menu. The game autosaves in this browser.</p>
-  <p class="help">Version 0.7: two acts, 22 screens including a woods trail, an orchard, a marsh, an enchanted grotto and a cave system under Fox Hollow, characters to talk to, autosave and save codes. 16 EGA colors, 320 by 200.</p>
+  <p class="help">Tap bare ground to walk, or use the arrow keys. Walk off the edge of the screen to go to the next one; click a door or ladder to go through it (Look only describes it). Tap a verb, then tap something in the scene. Tap an item in your pack to use it on the scene, or tap a second item to combine the two. Choose Talk, then tap a character to start a conversation. With a mouse: right-click cycles verbs, keys 1 to 4 pick them (or pick replies while talking), M opens the map, C reads the compass, H or the HINT button says plainly what to do next, Esc opens the save menu. The game autosaves in this browser.</p>
+  <p class="help">Version 0.8: two acts and a side errand, 22 places on the map plus 4 interiors (your house and the inside of a great oak), characters to talk to, autosave and save codes. 16 EGA colors, 320 by 200.</p>
 </main>
 <script>
