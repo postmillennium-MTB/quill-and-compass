@@ -26,7 +26,8 @@ function offer(id,text,price){
 function giveTea(){del('tea');S.f.gaveTea=1;pts(2,'gavetea');return 'You hand over the tin. Magnus takes it in his lips, very gently, and breathes in for a long time. '+Q_+'Smoke,'+Q2_+' he whispers. '+Q_+'Tar. Leather. The end of a very good fire.'+Q2_+' A pause. '+Q_+'I shall brew it later. I will be unbearable about it.'+Q2_;}
 function fnRoot(){
   var o=[];
-  if(!S.f.sparkle)o.push({t:'The map went blank and the compass spins. Can you fix it?',go:'compass'});
+  if(!S.f.sparkle&&S.f.fed)o.push({t:'Can you fix the compass now?',go:'fed2'});
+  else if(!S.f.sparkle)o.push({t:'The map went blank and the compass spins. Can you fix it?',go:'compass'});
   if(S.f.sparkle)o.push({t:'Which way to Misty Peak?',go:'peakdir'});
   o.push({t:'Who are you?',go:'who'});
   if(!S.f.sparkle)o.push({t:'You look tired.',go:'tired'});

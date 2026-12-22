@@ -21,7 +21,7 @@ const evil=o=>'QC1.'+Buffer.from(JSON.stringify(o)).toString('base64');
 ok(Q.decodeSave(evil({v:1,S:{room:'nowhere'}}))===null,'unknown room rejected');
 ok(Q.decodeSave(evil({v:2,S:{room:'cottage'}}))===null,'future version rejected');
 const e2=Q.decodeSave(evil({v:1,S:{room:'grove',score:9999,acorns:-5,inv:['feather','bomb','feather','acorn'],gIdx:99,f:{x:{a:1},y:2}},wr:{x:-50,y:9999}}));
-ok(e2&&e2.S.score===61&&e2.S.acorns===0&&e2.S.inv.join()==='feather'&&e2.S.gIdx===2&&e2.S.f.y===2&&e2.S.f.x===undefined,'hostile values sanitised');
+ok(e2&&e2.S.score===83&&e2.S.acorns===0&&e2.S.inv.join()==='feather'&&e2.S.gIdx===2&&e2.S.f.y===2&&e2.S.f.x===undefined,'hostile values sanitised');
 ok(e2.wr.x>=3&&e2.wr.y<=186,'position clamped');
 Q.applySave(e2);Q.render(1000);ok(S().room==='grove','hostile save still renders');
 // mid-dialog save drops the dialogue

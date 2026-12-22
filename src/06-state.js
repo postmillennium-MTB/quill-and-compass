@@ -2,8 +2,8 @@
 /* ---------- state and helpers ---------- */
 var S=null;
 var wr={x:232,y:166,face:-1,fr:0,ph:0,tx:null,ty:null,after:null};
-var MAXS=61;
-var ITEMS={map:'Map',compass:'Compass',feather:'Feather',jar:'Jam jar',inkjar:'Ink jar',trowel:'Trowel',tea:'Tea tin',acorn:'Acorns',button:'Button',spoon:'Spoon',bell:'Bell',cone:'Sap cone'};
+var MAXS=83;
+var ITEMS={map:'Map',compass:'Compass',feather:'Feather',jar:'Jam jar',inkjar:'Ink jar',trowel:'Trowel',tea:'Tea tin',acorn:'Acorns',button:'Button',spoon:'Spoon',bell:'Bell',cone:'Sap cone',sock:'Red sock'};
 function fresh(){return {room:'cottage',score:0,inv:['feather'],f:{},got:{},visited:{},inked:{},acorns:0,gEnt:0,gIdx:0,gMut:0,verb:'look',sel:null,last:'',over:false,mapOpen:false,n:0,compass:null,cprefix:false,dlg:null,pre:''}}
 function has(id){return S.inv.indexOf(id)>=0}
 function add(id){if(!has(id))S.inv.push(id);if(refreshInv)refreshInv()}
@@ -36,5 +36,6 @@ var ITEMLOOK={
   button:'A brass button, still shiny. Its coat left without it, and it is not coping well.',
   spoon:'A silver spoon. Whoever lost it was born with one and has not noticed it is gone.',
   bell:'A small brass bell, slightly dented. Engraved: PROPERTY OF F. FENNEL, CHIEF NAVIGATION FAIRY (PROVISIONAL).',
+  sock:'One red sock, thick enough to black out a lamp. It has been washed, once, by rain.',
   cone:'A fat pinecone glazed with amber sap. It smells like maple syrup that went to finishing school.'
 };

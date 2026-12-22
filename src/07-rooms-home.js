@@ -32,7 +32,7 @@ ROOMS.cottage={
       look:"A rain barrel. It is mostly rain.",
       hand:"You dip a hand in. It is wet. That is the whole report.",
       boot:"You kick the barrel. It sloshes at you smugly.",
-      talk:"You say hello. The barrel burbles. That is just the rain being rain."},
+      talk:"You speak into the barrel to hear yourself sound important. You sound like a bucket."},
       u:{tea:"You consider brewing tea with the rain. The rain would take it personally.",jar:"You scoop some rain into the jar, then pour it back. You cannot think of a reason."}},
     {id:'tea',n:'Tea tin',r:[99,122,13,11],at:[106,164],show:function(){return !S.f.tea},v:{
       look:ITEMLOOK.tea,
@@ -52,7 +52,7 @@ ROOMS.cottage={
     {id:'door',n:'Front door',r:[235,96,24,40],at:[247,140],v:{
       look:"Your front door. Behind it: a bed, a kettle and a stack of unfinished sketches. Nothing that fixes this.",
       hand:"You open the door, remember that nothing inside fixes this, and close it again.",
-      talk:"You say hello to the door. It is polite enough not to answer.",
+      talk:"You rehearse explaining the blank map to Master Quill. The door does not look convinced, and it is the easy audience.",
       boot:"Do not kick the door. It is the only one you have."}},
     {id:'note',n:'Note',r:[242,104,9,11],at:[247,140],v:{
       look:"“Wren. Back by first frost. Do NOT let the Map fade. Do NOT touch the good teapot. P. Quill.” Beneath, in your own handwriting: “Teapot is fine.” It is not fine.",
@@ -75,11 +75,9 @@ ROOMS.garden={
       hand:"You straighten a picket. It was never crooked. You feel judged by it.",
       boot:"You kick the fence. A picket falls over, looks at you, and stands itself back up."}},
     {id:'pathn',n:'Path north',r:[136,104,48,24],at:[160,134],v:{
-      look:"A path through a gap in the fence. Somewhere up there a crossroads is waiting for you to choose wrongly.",
-      hand:"You cannot pick up a path. People have tried."}},
+      look:"A path through a gap in the fence. Somewhere up there a crossroads is waiting for you to choose wrongly."}},
     {id:'pathw',n:'Path west',r:[0,168,11,22],at:[10,176],v:{
-      look:"The lawn turns to mud to the west, and the mud turns to a pond. There is a duck. There is always a duck.",
-      hand:"You cannot pick up a path. People have tried."}},
+      look:"The lawn turns to mud to the west, and the mud turns to a pond. There is a duck. There is always a duck."}},
     {id:'roses',n:'Roses',r:[14,112,50,36],at:[40,152],v:{
       look:"Rose bushes: red, thorny and sulking in the shade of the fence. Probably the gnome's fault.",
       hand:"Ow. You have met the thorns. They did not enjoy it either.",
@@ -102,7 +100,7 @@ ROOMS.garden={
       look:function(){return S.f.ink?"A rotting log, and the stumps of some inkcaps that now look drained and a little bitter about it.":"A rotting log covered in shaggy white mushrooms that melt into black drips at the edges. Inkcaps. As in: ink. Nature is occasionally helpful."},
       hand:function(){return S.f.ink?"You have all the ink you need. A cartographer's apprentice knows when to stop.":"You touch a cap. It collapses into black goo and your finger is now a pen. You would need something to catch it in."},
       boot:"Kick the mushrooms, wear the ink. You decide against it.",
-      talk:"You say hello to the mushrooms. They continue dripping, which is how they say it."},
+      talk:"“Drip,” say the inkcaps, in the order they were going to anyway."},
       u:{
         jar:function(){if(S.f.ink)return "You already have the ink.";del('jar');S.f.ink=1;add('inkjar');pts(3,'ink');return "You hold the jar under the dripping caps. It fills slowly with ink as black as a cartographer's conscience."},
         feather:function(){return S.f.ink?"The caps are spent. Your feather will have to find its ink elsewhere.":"You dab the feather in a drip. Black ink beads on the tip. Without a jar it is just a mess on a feather you are fond of. You wipe it off. Mostly."},
@@ -113,7 +111,7 @@ ROOMS.garden={
       hand:"You poke Barnaby. He is cold, firm and unimpressed.",
       boot:"You kick the gnome. Gnomes are not designed to be kicked. Your toe files a formal complaint."},
       u:{
-        feather:function(){if(S.f.quill)return "Not with ink on it. He is a gnome, not a canvas.";pts(1,'tickle');return "You tickle Barnaby under the chin with your feather. He does not move. His smile may have changed. You did not check it beforehand, so you will never know."},
+        feather:function(){if(S.f.quill&&S.got.tickle)return "Not with ink on it. He is a gnome, not a canvas.";pts(1,'tickle');return "You tickle Barnaby under the chin with your feather. He does not move. His smile may have changed. You did not check it beforehand, so you will never know."},
         trowel:"You hold out the trowel. Barnaby does not take it, at least not while you are watching.",
         tea:"Gnomes do not drink tea. They have people for that.",
         jar:"He has no use for a jar. He is already full of whatever he is full of."}}
@@ -131,14 +129,11 @@ ROOMS.cross={
       talk:"You compliment the oak. It does not blush, but you suspect it is trying.",
       boot:"Ow. The oak is unhurt. Oaks always are."}},
     {id:'pathn',n:'Path north',r:[140,100,40,30],at:[160,134],v:{
-      look:"The path north rises into a thin dusk that glitters faintly, like something up there is trying very hard and failing.",
-      hand:"You cannot pick up a path. People have tried."}},
+      look:"The path north rises into a thin dusk that glitters faintly, like something up there is trying very hard and failing."}},
     {id:'pathw',n:'Path west',r:[0,146,36,26],at:[22,160],v:{
-      look:"The path west dips toward a river. A deep voice out there sighs about tea, and then sighs about sighing.",
-      hand:"You cannot pick up a path. People have tried."}},
+      look:"The path west dips toward a river. A deep voice out there sighs about tea, and then sighs about sighing."}},
     {id:'pathe',n:'Path east',r:[284,146,36,26],at:[298,160],v:{
-      look:"The path east runs off into autumn trees. Someone out there is counting, badly, and with a lot of confidence.",
-      hand:"You cannot pick up a path. People have tried."}},
+      look:"The path east runs off into autumn trees. Someone out there is counting, badly, and with a lot of confidence."}},
     {id:'milestone',n:'Milestone',r:[90,156,22,22],at:[100,184],v:{
       look:"A stone marker: SOMEWHERE, 1 MILE. It is not specific about which way Somewhere is.",
       hand:"You lean on it. Somewhere remains one mile away.",

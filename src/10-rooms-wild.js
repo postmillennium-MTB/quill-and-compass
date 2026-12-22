@@ -40,7 +40,7 @@ ROOMS.grove={
       look:"A hollow in the oak. Something inside is counting. You decide not to find out what.",
       hand:"You reach toward the hollow. A tiny voice says “FOUR HUNDRED AND TWELVE” with menace. You withdraw.",
       talk:"You say hello into the hollow. “FOUR HUNDRED AND THIRTEEN,” it says. You were not invited to join.",
-      boot:"You consider kicking a tree with something inside it. You consider your toes. You consider your life."}},
+      boot:"Your boot is halfway back when the hollow says, “Insurance?” You do not have any."}},
     {id:'sign',n:'Sign',r:[6,100,52,56],at:[40,156],v:{
       look:"NO LOITERING. Below, in smaller letters: (UNLESS PURCHASING). Below that, smaller still: (PURCHASING IS DEFINED BY THE MANAGEMENT).",
       hand:"You straighten the sign. It tilts back, which feels like a rule.",
@@ -50,13 +50,13 @@ ROOMS.grove={
       look:function(){return S.f.cone?"The pyramid has a gap where one cone used to be. Hazel has already noted it in the ledger, and it is not a friendly entry.":"A tidy pyramid of pinecones, each one glazed with sap and arranged by size. A card reads: THE CACHE. 3 ACORNS. NO HAGGLING. (Hazel's handwriting, underlined twice.)"},
       hand:function(){return S.f.cone?"Hazel's glare reminds you that the account is closed.":"You reach for a cone. Hazel's tail is already across your wrist. “Three acorns,” she says, without looking. You did not know a squirrel could move that fast. Or that frightening."},
       talk:"You compliment the pinecones. Hazel's head tilts. You can hear her pricing the compliment.",
-      boot:"You consider kicking the pyramid. Hazel considers you. Both of you decide against it."},
+      boot:"Forty cones, three acorns, one squirrel watching. You run the numbers and lower your foot."},
       u:{acorn:function(){startDialog('hazel','sweet');return null}}},
     {id:'sacks',n:'Acorn sacks',r:[150,126,38,32],at:[170,166],v:{
       look:"Sacks of acorns, labelled: ACORNS, ACORNS (PREMIUM), ACORNS (FOR EMERGENCIES), and ACORNS (DO NOT).",
       hand:"You lift a corner of a sack. Hazel is suddenly beside you, then suddenly back on her stump. You never see her cross the distance. “Hands off the money.”",
       talk:"The sacks do not say anything. A sack that talks is a sack that has been audited.",
-      boot:"You consider kicking the acorns. The stump shifts slightly. You reconsider."}},
+      boot:"Kicking the sacks would be, in Hazel's phrase, a run on the bank."}},
     {id:'ledger',n:'Ledger',r:[224,138,26,22],at:[236,168],v:{
       look:"A ledger with columns for acorns, debts and grudges. The grudges column is longer.",
       hand:"You open the ledger. Your own name is already in it, under CUSTOMERS (POTENTIAL). You close it very gently.",
@@ -70,17 +70,13 @@ ROOMS.grove={
       u:{trowel:function(){startDialog('hazel','offer_trowel');return null},button:function(){startDialog('hazel','offer_button');return null},spoon:function(){startDialog('hazel','offer_spoon');return null},tea:function(){startDialog('hazel','offer_tea');return null},
          acorn:function(){startDialog('hazel','start');return null},jar:hzNo('jar'),inkjar:hzNo('inkjar'),feather:hzNo('feather'),map:hzNo('map'),compass:hzNo('compass'),bell:hzNo('bell'),cone:hzNo('cone')}},
     {id:'pathw',n:'Path west',r:[0,148,24,40],at:[10,170],v:{
-      look:"The path west drops back toward the Crossroads. It looks like it already misses you.",
-      hand:"You cannot pick up a path. People have tried."}},
+      look:"The path west drops back toward the Crossroads. It looks like it already misses you."}},
     {id:'paths',n:'Path south',r:[44,172,70,18],at:[80,184],v:{
-      look:"The path south leads back to the cottage and, with it, the guilt of unfinished work.",
-      hand:"You cannot pick up a path. People have tried."}},
+      look:"The path south leads back to the cottage and, with it, the guilt of unfinished work."}},
     {id:'pathe',n:'Path east',r:[298,144,22,44],at:[308,170],v:{
-      look:"The path east slips off between white birches, going somewhere yellow.",
-      hand:"You cannot pick up a path. People have tried."}},
+      look:"The path east slips off between white birches, going somewhere yellow."}},
     {id:'pathn',n:'Path north',r:[256,104,46,24],at:[278,134],v:{
-      look:"The path north climbs toward a distant roar and the possibility of a rainbow.",
-      hand:"You cannot pick up a path. People have tried."}}
+      look:"The path north climbs toward a distant roar and the possibility of a rainbow."}}
   ]
 };
 
@@ -96,12 +92,12 @@ ROOMS.bridge={
     {id:'mount',n:'Mountains',r:[0,38,150,76],at:[70,150],v:{
       look:"Far-off peaks, one with a snowcap that seems to be staring back. Misty Peak, you think, from the way Master Quill once drew it on a napkin.",
       hand:"You reach toward the mountains. They stay exactly where they were, which is the thing mountains do.",
-      talk:"You greet the mountains. They do not reply, but they do seem to be listening in a menacing, geological way.",
+      talk:"You yell your name. Three peaks yell it back, the last one with doubts.",
       boot:"You kick the air toward the mountains. They remain unimpressed."}},
     {id:'river',n:'River',r:[0,114,320,28],at:[200,150],v:{
       look:"A slow green river that has clearly never been in a hurry.",
       hand:"You dip a hand in. It is cold. The river notes this and does nothing about it.",
-      talk:"You greet the river. It replies in a long, slow gurgle. Possibly a no.",
+      talk:"You ask where it is going. South, to the pond, it turns out, but it is taking the scenic route.",
       boot:"You kick at the water. It does not respond. It has had worse."}},
     {id:'bridge',n:'Bridge',r:[70,98,180,44],at:[96,150],v:{
       look:"A sturdy wooden bridge, mossy, damp, and presently load-bearing in an emotional sense.",
@@ -109,8 +105,7 @@ ROOMS.bridge={
       talk:"You compliment the bridge. It creaks, which might be modesty.",
       boot:"You kick a plank. It does not mind. It is currently supporting a moose."}},
     {id:'pathn',n:'Path north',r:[142,70,40,42],at:[160,146],v:{
-      look:"The path continues north across the bridge, into the thin air toward something peak-shaped. All of it is behind a moose.",
-      hand:"You cannot pick up a path. People have tried."}},
+      look:"The path continues north across the bridge, into the thin air toward something peak-shaped. All of it is behind a moose."}},
     {id:'moose',n:'Magnus',r:function(){return S.f.sneezed?[62,8,96,114]:[100,8,100,114]},at:function(){return S.f.sneezed?[110,150]:[168,150]},v:{
       look:function(){return S.f.sneezed?("Magnus, now to one side, wearing the expression of a moose who has been publicly surprised and is still deciding how he feels about it."+(S.f.stache?" A thin black stripe sits on his upper lip. He has not noticed, and nobody is going to tell him.":"")):"Magnus: a moose of heroic proportions, seated across the whole bridge. His antlers hold seven nests, several of them occupied, and a few of those are arguing."},
       hand:"You pat his flank. The sigh that follows ruffles your hair. “Do not,” he says, “unless you mean it.”",
@@ -120,11 +115,9 @@ ROOMS.bridge={
          bell:"“That's the fairy's,” says Magnus. “You should take it back. I had it in my antlers since spring.”",
          acorn:"“I do not do money,” says Magnus. “I do mourning.”"}},
     {id:'pathe',n:'Path east',r:[296,148,24,34],at:[306,162],v:{
-      look:"The path east leads back to the Crossroads. It has not lost its place.",
-      hand:"You cannot pick up a path. People have tried."}},
+      look:"The path east leads back to the Crossroads. It has not lost its place."}},
     {id:'paths',n:'Path south',r:[88,176,74,14],at:[120,184],v:{
-      look:"The path south drops toward Mill Pond, with the faint smell of duck.",
-      hand:"You cannot pick up a path. People have tried."}}
+      look:"The path south drops toward Mill Pond, with the faint smell of duck."}}
   ]
 };
 
@@ -146,13 +139,13 @@ ROOMS.pond={
     {id:'pond',n:'Pond',r:[124,104,160,34],at:[200,144],v:{
       look:"A broad, still pond. It reflects the sky, a stone mill, and your general sense of being watched by a duck.",
       hand:"You trail a finger in the water. The duck watches. Of course the duck watches.",
-      talk:"You greet the pond. It ripples. The duck takes this personally.",
+      talk:"Your reflection starts talking at the same time you do. One of you has to stop.",
       boot:"You kick the pond. Water goes everywhere and none of it is satisfying."}},
     {id:'lily',n:'Lily pads',r:[150,110,112,18],at:[210,144],v:{
       look:"Lily pads. One has a flower, pink and entirely aware of itself.",
       hand:"You reach for the flower. The duck leans in. You withdraw. A flower is not worth a duck.",
       talk:"You compliment the flower. It does not blush. That is not what flowers do.",
-      boot:"You consider kicking a lily pad, and decide on dignity."}},
+      boot:"Lily pads are load-bearing for at least one frog somewhere. Union rules."}},
     {id:'duck',n:'Duck',r:[212,100,50,26],at:[240,146],v:{
       look:"A duck. White, round and extremely judgmental. It looks at you as if you owe it bread and an apology.",
       hand:"You approach the duck. The duck approaches back. You retreat. The duck wins, as ducks do.",
@@ -167,11 +160,9 @@ ROOMS.pond={
       look:"Something shiny winks from the reeds: a brass button, sitting alone in the mud.",
       hand:function(){return take('button','button',1,"You pluck the brass button from the mud. It has the look of something that was once part of an important coat.")}}},
     {id:'pathn',n:'Path north',r:[80,118,42,22],at:[100,144],v:{
-      look:"The path north follows the bank toward a bridge, a river and the sound of sighing.",
-      hand:"You cannot pick up a path. People have tried."}},
+      look:"The path north follows the bank toward a bridge, a river and the sound of sighing."}},
     {id:'pathe',n:'Path east',r:[296,150,24,36],at:[306,166],v:{
-      look:"The path east leads back to the Gnome Garden and its unusually punctual fence.",
-      hand:"You cannot pick up a path. People have tried."}}
+      look:"The path east leads back to the Gnome Garden and its unusually punctual fence."}}
   ]
 };
 
@@ -183,12 +174,12 @@ ROOMS.fairy={
     {id:'moon',n:'Moon',r:[246,16,26,26],at:[250,150],v:{
       look:"A moon, doing its job. It is always dusk here, and the moon has stopped asking why.",
       hand:"You reach for the moon. You are, in the end, a person standing in a clearing.",
-      talk:"You greet the moon. It sails on, serene and unpaid.",
+      talk:"You ask the moon for the time. It has been dusk since before time was offered.",
       boot:"You kick at the moon. Gravity, as usual, wins."}},
     {id:'ring',n:'Toadstools',r:[56,124,208,56],at:[100,176],v:{
       look:"A ring of toadstools: red caps, white spots, a faint hum. Stepping into one is traditionally a bad idea. You are standing at the rim, as tradition recommends.",
       hand:"You touch a cap. It is firm, faintly warm, and hums slightly, like a refrigerator that believes in magic.",
-      talk:"You greet the toadstools. The hum rises a note, then politely falls again.",
+      talk:"The hum stops while you talk and resumes when you finish, which is better manners than you are used to.",
       boot:"Kicking a fairy ring is the sort of thing that happens in the first line of a cautionary tale."}},
     {id:'fennel',n:'Fennel',r:function(){return S.f.wokeF?[158,92,42,36]:[142,102,38,34]},at:function(){return S.f.wokeF?[170,152]:[150,156]},v:{
       look:function(){return !S.f.wokeF?"A fairy, asleep on the biggest toadstool, mouth open, hair standing in several directions. Her wings are the colour of dishwater, and she looks like a battery that has been left in a drawer.":(S.f.sparkle?"Fennel, bright as a struck match, glittering from wingtip to toe. She looks like a very small firework that has decided to behave.":"Fennel: small, tired, grey, hovering like she is holding up a very low ceiling.")},
@@ -199,14 +190,11 @@ ROOMS.fairy={
          compass:function(){return S.f.wokeF?(S.f.sparkle?"Fennel pats the compass. “Already done. Do not ask twice, or I'll want a tip.”":"“Later,” Fennel says. “Sparkle first. Always sparkle first.”"):"She sleeps through it. The compass needle spins, ashamed."},
          feather:"You tickle her with the feather. Fennel swats at it in her sleep and mutters, “Not the wings.” You move on."}},
     {id:'pathw',n:'Path west',r:[0,150,22,36],at:[10,170],v:{
-      look:"The path west climbs into a bank of thick fog that looks at least as old as the mountain.",
-      hand:"You cannot pick up a path. People have tried."}},
+      look:"The path west climbs into a bank of thick fog that looks at least as old as the mountain."}},
     {id:'pathe',n:'Path east',r:[298,150,22,36],at:[308,170],v:{
-      look:"The path east follows the sound of rushing water, and a promise of rainbows.",
-      hand:"You cannot pick up a path. People have tried."}},
+      look:"The path east follows the sound of rushing water, and a promise of rainbows."}},
     {id:'paths',n:'Path south',r:[130,176,60,14],at:[160,184],v:{
-      look:"The path south drops back down to the Crossroads and its excessively opinionated signpost.",
-      hand:"You cannot pick up a path. People have tried."}}
+      look:"The path south drops back down to the Crossroads and its excessively opinionated signpost."}}
   ]
 };
 
@@ -218,7 +206,7 @@ ROOMS.falls={
     {id:'rainbow',n:'Rainbow',r:[110,36,100,90],at:[160,150],v:{
       look:"A rainbow with all seven colours and no pot of gold at the end of it. Hazel would be devastated.",
       hand:"You cannot touch a rainbow. People have tried.",
-      talk:"You greet the rainbow. It arches, politely, over absolutely everything.",
+      talk:"Red, orange, yellow: you get as far as naming the colors and it fades one out to see if you notice.",
       boot:"You kick at the rainbow. It is not there. You almost fall over."}},
     {id:'cliff',n:'Cliff',r:[216,0,104,34],at:[250,150],v:{
       look:"A tall, striped cliff, wearing a thin waterfall like a very expensive scarf.",
@@ -233,20 +221,17 @@ ROOMS.falls={
     {id:'pool',n:'Pool',r:[236,114,84,24],at:[270,150],v:{
       look:"A small, deep pool, bubbling like it has opinions. The edges are the colour of jewels and the middle is the colour of “do not”.",
       hand:"You dip a hand in. It is exactly as cold as “no”.",
-      talk:"You greet the pool. It gurgles, which could be a hello or a complaint.",
+      talk:"Blub. You wait for the rest. That was the rest.",
       boot:"You kick the pool. It kicks back, in the form of spray."}},
     {id:'spoon',n:'Spoon',r:[214,124,18,14],at:[224,148],show:function(){return !S.f.spoon},v:{
       look:"Something silver glints between two rocks by the pool: a spoon, wedged and patient.",
       hand:function(){return take('spoon','spoon',1,"You work the silver spoon free of the rocks. Somewhere, someone is missing a teaspoon and does not yet know it.")}}},
     {id:'pathe',n:'Path east',r:[298,150,22,36],at:[308,170],v:{
-      look:"The path east curls round the pool and into the woods, toward a lantern and a very large tree.",
-      hand:"You cannot pick up a path. People have tried."}},
+      look:"The path east curls round the pool and into the woods, toward a lantern and a very large tree."}},
     {id:'pathw',n:'Path west',r:[0,150,22,36],at:[10,170],v:{
-      look:"The path west leads back toward the Fairy Ring and its permanent dusk.",
-      hand:"You cannot pick up a path. People have tried."}},
+      look:"The path west leads back toward the Fairy Ring and its permanent dusk."}},
     {id:'paths',n:'Path south',r:[186,176,90,14],at:[230,184],v:{
-      look:"The path south drops back toward the Grove, where an acorn is always counting.",
-      hand:"You cannot pick up a path. People have tried."}}
+      look:"The path south drops back toward the Grove, where an acorn is always counting."}}
   ]
 };
 
@@ -263,7 +248,7 @@ ROOMS.peak={
     {id:'cairn',n:'Cairn',r:[176,100,40,48],at:[196,154],v:{
       look:"A survey cairn, built by someone who really liked stacking things. A faded pennant flaps from the top. The flag is cartographer's red.",
       hand:"You add a stone to the cairn. It does not need it, but it takes the gesture well.",
-      talk:"You greet the cairn. It is a pile of stones. It is a good pile of stones.",
+      talk:"You count the stones. Thirty-one. Master Quill numbers them; number thirty-two is missing.",
       boot:"You consider kicking the cairn. You consider the long way down. You pat it instead."}},
     {id:'plaque',n:'Plaque',r:[110,128,38,22],at:[128,158],v:{
       look:"Chiselled into the stone: P. QUILL SURVEYED THIS VALE FROM HERE. Below, in a newer and much more hurried hand: DESCENT NOT RECORDED. You read that twice.",
@@ -271,11 +256,9 @@ ROOMS.peak={
       talk:"You read the plaque aloud. The fog takes it, and gives nothing back.",
       boot:"You do not kick Master Quill's plaque. It might still be listening."}},
     {id:'pathe',n:'Path east',r:[298,150,22,36],at:[308,170],v:{
-      look:"The path east drops back toward the Fairy Ring, in a manner one could call downhill.",
-      hand:"You cannot pick up a path. People have tried."}},
+      look:"The path east drops back toward the Fairy Ring, in a manner one could call downhill."}},
     {id:'paths',n:'Path south',r:[134,178,52,12],at:[160,184],v:{
-      look:"The path south drops down toward the bridge and a very large moose.",
-      hand:"You cannot pick up a path. People have tried."}}
+      look:"The path south drops down toward the bridge and a very large moose."}}
   ]
 };
 
