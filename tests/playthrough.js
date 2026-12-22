@@ -82,6 +82,10 @@ Q.run('talk','quill');Q.pickT('Ask me');Q.pickT('Moose Bridge');ok(Q.opts().incl
 Q.endDialog();Q.run('talk','quill');Q.pickT('Ask me');Q.pickT('Fairy Ring');Q.pickT('Reed Marsh');Q.pickT('Owl Tree');ok(S().f.quizzed===1,'quiz passed');
 Q.endDialog();Q.run('talk','quill');Q.pickT('Walk him home');
 ok(S().f.home===1&&S().room==='cottage'&&S().over===true,'second ending');ok(S().score===83,'score 83: '+S().score);
+/* details: Master Quill's answers, and the five discoveries */
+Q.run('talk','quillhome');['scarecrow','cup at the Camp','register','OOPS','my map'].forEach(q=>{Q.pickT(q);ok(!!S().dlg&&Q.opts().length>0,'Quill answers: '+q);Q.pickT(Q.opts()[0])});Q.pickT('Goodbye');ok(!S().dlg,'Quill talk closes');
+[['cross','snail'],['orchard','hedgehog'],['pines','initials'],['bridge','kingfisher'],['peak','eagle']].forEach(([r,id])=>{Q.enter(r,[160,170]);const h=Q.hot(id);ok(h&&Q.run('look',id).length>20,'discovery '+id);Q.setVerb('look');Q.click(h.r[0]+h.r[2]/2,h.r[1]+h.r[3]/2);ok(S().last===h.v.look&&S().room===r,'click finds '+id)});
+ok(S().score===83,'details add no points');
 /* leaving the talk right after feeding Fennel must not lose the compass */
 Q.newGame();Q.enter('fairy',[110,170]);S().f.wokeF=1;S().inv.push('cone');Q.use('cone','fennel');Q.endDialog();
 Q.run('talk','fennel');Q.pickT('fix the compass');ok(S().f.sparkle===1,'compass still fixable after walking away');

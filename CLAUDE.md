@@ -16,6 +16,7 @@ screen edge changes screens.
 - `src/page.html`  the page shell (CSS, markup). Ends right before the `<script>` body.
 - `src/NN-*.js`    the game, concatenated in filename order into ONE script inside an IIFE
                    (so they share scope; `01-core.js` opens it and `14-main.js` closes it).
+  `11c-details.js` holds the optional extras (ambient birds/butterflies/fireflies in `AMBIENT`, five discoveries, Master Quill's answers, after-ending reactions). None score points.
   `11b-act2.js` holds all of Act Two (rooms, art, puzzles, dialogue). It loads after the dialogue file and before the engine.
 - `build.sh`       builds `build/quill-and-compass.html` (this is the file you publish or open).
 - `tests/`         `playthrough.js` (headless full game through both acts: 61 at the Peak, 83 at the end), `exits.js` (every doorway in all 22 rooms works with sloppy clicks, no bounce-back, boot marks), `saving.js` (save/load safety),
@@ -77,5 +78,5 @@ screen edge changes screens.
 - The woods (Birch Trail, Tall Pines, Fox Hollow, Owl Tree, the Camp) are scenery only for now: Look/Hand/Talk/Boot replies, no puzzles or items. Hooks planted: the trail register in Tall Pines says M. Quill went to the Peak, and the Camp has a cup left 'FOR MASTER'. Fox Hollow has a sleeping fox; the owl at Owl Tree is asleep (office hours: night).
 - No sound. No text input by design (not a parser game).
 - Selling the tea tin to Hazel forfeits Magnus's 2 points; selling the trowel before arguing provenance forfeits 1. Both are deliberate trade-offs.
-- The scarecrow hat, Tall Pines register and M. Quill cup are still unexplained hooks.
+- The scarecrow hat, camp cup, register and cave-in are explained by Master Quill after the second ending.
 - Possible next steps: a cottage interior (cartography workshop), music, an in-game hint log.
