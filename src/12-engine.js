@@ -15,7 +15,13 @@ function hotAt(x,y){
   for(var i=hs.length-1;i>=0;i--){var h=hs[i];if(h.show&&!h.show())continue;var r=rectOf(h);if(x>=r[0]&&x<r[0]+r[2]&&y>=r[1]&&y<r[1]+r[3])return h}
   return null;
 }
-function perform(verb,h){var v=h.v&&h.v[verb];var out=v!==undefined?val(v):defv(verb,h);if(out)say(out)}
+var PATHDIR={pathn:'N',paths:'S',pathe:'E',pathw:'W'};
+function perform(verb,h){
+  if(verb!=='look'&&PATHDIR[h.id]){
+    var ex=ROOMS[S.room].exits.filter(function(e){return e.side===PATHDIR[h.id]})[0];
+    if(ex){var p=exitTarget(ex,(ex.a+ex.b)/2,(ex.a+ex.b)/2);say('Off you go.');walkTo(p[0],p[1]);return}
+  }
+  var v=h.v&&h.v[verb];var out=v!==undefined?val(v):defv(verb,h);if(out)say(out)}
 function useOn(item,h){
   var u=h.u&&h.u[item],out;
   if(u!==undefined)out=val(u);
@@ -70,7 +76,14 @@ function stages(){return [
   {done:function(){return S.f.bell},goal:function(){return 'bridge'},here:function(){return 'The needle swings toward the moose, then away, then back. Something would have to surprise him.'},there:function(d){return 'The needle leans '+DIRW[d]+', toward a long, low sigh.'}},
   {done:function(){return S.f.wokeF},goal:function(){return 'fairy'},here:function(){return 'The needle quivers at the sleeping fairy. Something loud would help.'},there:function(d){return 'The needle leans '+DIRW[d]+', toward a faint and tired glow.'}},
   {done:function(){return S.f.sparkle},goal:function(){return 'fairy'},here:function(){return has('cone')?'The needle points at Fennel, and then at your pack. She is hungry.':'The needle points at Fennel and sighs. She needs something sweet.'},there:function(d){return 'The needle leans '+DIRW[d]+', toward a faint and tired glow.'}},
-  {done:function(){return S.over},goal:function(){return 'peak'},here:function(){return 'The needle holds perfectly still. Whatever you came here for, you can ink it. Quill, map, summit.'},there:function(d){return 'The needle is steady now. It leans '+DIRW[d]+', toward the Peak.'}}
+  {done:function(){return S.inked.peak},goal:function(){return 'peak'},here:function(){return 'The needle holds perfectly still. Whatever you came here for, you can ink it. Quill, map, summit.'},there:function(d){return 'The needle is steady now. It leans '+DIRW[d]+', toward the Peak.'}},
+  {done:function(){return S.f.knock||S.f.owlTold},goal:function(){return 'mine'},here:function(){return 'The needle taps against the glass, three times, pointing at the rubble. It would like you to use your boot.'},there:function(d){return 'The needle leans '+DIRW[d]+' and ticks, like someone knocking underground.'}},
+  {done:function(){return S.f.night||S.f.sock},goal:function(){return 'camp'},here:function(){return 'The needle points at the clothesline, and will not be argued with.'},there:function(d){return 'The needle leans '+DIRW[d]+'. The owl only talks at night, and something that way could cover a light.'}},
+  {done:function(){return S.f.night},goal:function(){return 'owl'},here:function(){return 'The needle swings from your sock to the lantern and back.'},there:function(d){return 'The needle leans '+DIRW[d]+', toward a lantern that is making it far too bright to think.'}},
+  {done:function(){return S.f.owlTold},goal:function(){return 'owl'},here:function(){return 'The needle points at the owl. It is finally open for business.'},there:function(d){return 'The needle leans '+DIRW[d]+', toward office hours.'}},
+  {done:function(){return S.f.sang},goal:function(){return 'marsh'},here:function(){return 'The needle beats time. The heron has the music.'},there:function(d){return 'The needle leans '+DIRW[d]+', toward an unfinished song.'}},
+  {done:function(){return S.f.quizzed},goal:function(){return S.room==='farshore'?'farshore':'lake'},here:function(){return S.room==='farshore'?'The needle points at Master Quill and stays there.':'The needle points across the water. There is a ferryman for that.'},there:function(d){return 'The needle leans '+DIRW[d]+', toward deep water.'}},
+  {done:function(){return S.f.home},goal:function(){return 'farshore'},here:function(){return 'The needle points at Master Quill. Talk to him.'},there:function(d){return 'The needle leans '+DIRW[d]+', toward the lake. Somebody is waiting.'}}
 ]}
 function hint(){
   var st=stages(),s=null,i;
@@ -78,6 +91,9 @@ function hint(){
   if(!s)return {ang:0,text:'The needle points calmly at the cottage, then shrugs. There is nothing left to find, and it knows it.'};
   if(s.free)return {ang:null,text:s.free};
   var g=s.goal(),r=S.room;
+  if(g!==r&&r==='farshore')return {ang:null,text:'The needle points at the boat. That is the only way anywhere from here.'};
+  if(g==='farshore'&&r!==g)g='lake';
+  if(g===r&&g==='lake'&&s.goal()==='farshore')return {ang:null,text:'The needle points across the water.'};
   if(g===r)return {ang:null,text:s.here()};
   var d=path(r,g).d;
   return {ang:DIRANG[d],text:s.there(d)};
@@ -127,17 +143,35 @@ function plainStages(){return [
    a:function(){return 'Wake the fairy with the bell.'},
    b:function(){return 'The Fairy Ring is north of the Crossroads. Click the bell in your pack, then click the sleeping fairy.'}},
   {done:function(){return S.f.sparkle},
-   a:function(){return has('cone')?'Feed Fennel the pinecone.':'Fennel needs something sweet.'},
-   b:function(){return has('cone')?'Click the sap pinecone in your pack, then click Fennel. Then ask her to fix the compass.':'Buy the pinecone cache from Hazel in Squirrel Grove (3 acorns), then bring it to Fennel.'}},
-  {done:function(){return S.over},
+   a:function(){return S.f.fed?'Talk to Fennel and ask her to fix the compass.':has('cone')?'Feed Fennel the pinecone.':'Fennel needs something sweet.'},
+   b:function(){return S.f.fed?'Use Talk on Fennel in the Fairy Ring, then choose the compass question.':has('cone')?'Click the sap pinecone in your pack, then click Fennel. Then ask her to fix the compass.':'Buy the pinecone cache from Hazel in Squirrel Grove (3 acorns), then bring it to Fennel.'}},
+  {done:function(){return S.inked.peak},
    a:function(){return 'Go to Misty Peak and ink the map.'},
-   b:function(){return 'Misty Peak is west of the Fairy Ring (or north of Moose Bridge, now that Magnus has moved). Click the feather in your pack, then click the map.'}}
+   b:function(){return 'Misty Peak is west of the Fairy Ring (or north of Moose Bridge, now that Magnus has moved). Click the feather in your pack, then click the map.'}},
+  {done:function(){return S.f.knock||S.f.owlTold},
+   a:function(){return 'Someone is knocking under Fox Hollow.'},
+   b:function(){return 'Go through the fox\'s door to his burrow, take the back tunnel to the Old Quartz Mine, and use Boot on the cave-in.'}},
+  {done:function(){return S.f.night},
+   a:function(){return 'The owl only talks at night. Make some.'},
+   b:function(){return has('sock')?'Click the red sock in your pack, then click the lantern at the Owl Tree.':'Take the sock from the clothesline at the Camp (south of the Tall Pines) with Hand.'}},
+  {done:function(){return S.f.owlTold},
+   a:function(){return 'Ask the owl about Master Quill.'},
+   b:function(){return 'Use Talk on the owl at the Owl Tree.'}},
+  {done:function(){return S.f.sang},
+   a:function(){return 'Help the frog choir finish.'},
+   b:function(){return 'At the Reed Marsh (south of Mill Pond), Look at the heron to read the score. Then use Hand on the frogs: the one on the left pad, the one on the boardwalk, the left one again, then the one on the right.'}},
+  {done:function(){return S.f.ferried},
+   a:function(){return 'Cross Lantern Lake.'},
+   b:function(){return 'Talk to Bramwell, the otter in the rowboat at Lantern Lake (north of Glowcap Cavern).'}},
+  {done:function(){return S.f.home},
+   a:function(){return S.f.quizzed?'Talk to Master Quill and walk him home.':'Help Master Quill remember the Vale.'},
+   b:function(){return 'Talk to him on the Far Shore. His questions are about which screen lies next to which. Your map has the answers.'}}
 ]}
 var hintMemo={k:-1,n:0};
 function plainHint(){
   var st=plainStages(),i;
   for(i=0;i<st.length;i++){if(!st[i].done())break}
-  if(i>=st.length)return {k:99,a:'The main story is done.',b:'For more points, use the feather on the map in each screen to ink it (the map shows what is left). The woods, the orchard, the marsh, the grotto behind the waterfall and the caves under Fox Hollow are all there to explore.'};
+  if(i>=st.length)return {k:99,a:'Both stories are done.',b:'For more points, use the feather on the map in each screen to ink it (the map shows what is left). The woods, the orchard, the marsh, the grotto behind the waterfall and the caves under Fox Hollow are all there to explore.'};
   return {k:i,a:st[i].a(),b:st[i].b()};
 }
 function showHint(){
@@ -166,6 +200,7 @@ var INKMSG={
   burrow:"You ink in the Fox's Burrow: a round room, an armchair, and a very small shelf of acorn caps. The ink goes on tidily. It has been told to.",
   cavern:'You ink in Glowcap Cavern. The ink glows faintly in the shape of mushrooms. You did not ask it to.',
   lake:'You ink in Lantern Lake: a very large black oval, with one small yellow dot for the lantern. The map seems to find it restful.',
+  farshore:'You ink in the Far Shore: a mushroom, a kettle and a short tally. You leave room for a man to be rescued from it.',
   mine:'You ink in the Old Quartz Mine: two rails, a cart, and a pile of rubble marked NOT YET. You do not argue.',
   camp:'You ink in the Camp: a tent, a ring of stones and a note that reads OCCUPIED (BY SPIDERS). The map seems pleased with that.'
 };
@@ -192,7 +227,8 @@ function combine(a,b){
 function finale(){
   pts(5,'finale');S.over=true;
   var n=ROOM_IDS.filter(function(k){return S.inked[k]}).length;
-  $('endtext').textContent='The quill touches the paper and the map takes over, drawing itself faster than you can follow: a fence, a pond, a grove, a very specific moose. Thistlewick Vale is back, with its edges where they belong, and the compass settles on the cottage as if home were the point all along. Master Quill is still missing, and the plaque did say DESCENT NOT RECORDED, but you are the one with the quill. Score: '+S.score+' of '+MAXS+'. Places inked: '+n+' of '+ROOM_IDS.length+'.'+(S.score<MAXS?' There are still points lying around out there.':' That is every point there is.');
+  $('endtitle').textContent='THE VALE IS DRAWN';
+  $('endtext').textContent='The quill touches the paper and the map takes over, drawing itself faster than you can follow: a fence, a pond, a grove, a very specific moose. Thistlewick Vale is back, with its edges where they belong, and the compass settles on the cottage as if home were the point all along. Master Quill is still missing, and the plaque did say DESCENT NOT RECORDED, and you are the one with the quill. Score: '+S.score+' of '+MAXS+'. Places inked: '+n+' of '+(ROOM_IDS.length-1)+'. ACT TWO: as the last line dries, something knocks, deep under Fox Hollow. Choose KEEP LOOKING.';
   $('endcard').hidden=false;
 }
 

@@ -17,7 +17,7 @@ ROOMS.grotto={
     {id:'cave',n:'Stalactites',r:[0,0,320,44],at:[160,150],v:{
       look:"Stalactites hang from the ceiling and stalagmites stand on the floor. Nobody has ever been sure which is which, and the cave is not telling.",
       hand:"They are far too high to reach, and you would only get them confused with the other ones.",
-      talk:"You greet the stalactites. A single drop falls, and lands exactly on your nose. You take it as a reply.",
+      talk:"You say “echo.” The grotto says “original.”",
       boot:"You kick the air toward the ceiling. The ceiling does not mind."}},
     {id:'wisps',n:'Floating lights',r:[40,24,240,100],at:[160,150],v:{
       look:"Little lights drift through the cave like a very small, very slow audience. They are not interested in you, which is restful.",

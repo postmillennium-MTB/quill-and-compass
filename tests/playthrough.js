@@ -56,7 +56,7 @@ ok(S().f.sparkle===1,'sparkle');Q.pickT('Thank');Q.pickT('Goodbye');
 console.log('  score before ink tour',S().score);
 let guard=0;
 while(guard++<40){
-  const todo=Q.ROOM_IDS.filter(r=>!S().inked[r]&&r!=='peak');if(!todo.length)break;
+  const todo=Q.ROOM_IDS.filter(r=>!S().inked[r]&&r!=='peak'&&r!=='farshore');if(!todo.length)break;
   // nearest
   todo.sort((a,b)=>path(S().room,a).length-path(S().room,b).length);
   if(!goto(todo[0]))break;
@@ -65,6 +65,27 @@ while(guard++<40){
 S().acorns=1;ok(goto('grotto'),'->grotto');console.log('  wish:',String(Q.use('acorn','pool')).slice(0,70));ok(S().f.wished===1&&S().acorns===1,'wish granted, acorn returned');
 console.log('  score before peak',S().score,'inked',Object.keys(S().inked).length);
 ok(goto('peak'),'->peak');Q.combine('feather','map');
-ok(S().over===true,'finale');ok(S().score===61,'score 61: '+S().score);
+ok(S().over===true,'finale');ok(S().score===61,'act one score 61: '+S().score);
+/* ----- Act Two ----- */
+S().over=false;                       /* KEEP LOOKING */
+ok(goto('mine'),'->mine');Q.run('boot','rubble');ok(S().f.knock===1,'knock answered');
+ok(goto('camp'),'->camp');Q.run('hand','line');ok(S().inv.includes('sock'),'sock taken');
+ok(goto('owl'),'->owl');Q.use('sock','lantern');ok(S().f.night===1&&!S().inv.includes('sock'),'night falls');
+Q.run('talk','owl');Q.pickT('Where is Master');Q.pickT('Goodnight');ok(S().f.owlTold===1,'owl told');
+ok(goto('marsh'),'->marsh');
+Q.run('hand','frog1');Q.run('hand','frog2');ok(!S().f.choir&&!S().f.sang,'wrong cue resets the choir');
+['frog1','frog3','frog1','frog2'].forEach(f=>Q.run('hand',f));ok(S().f.sang===1,'choir finished');
+ok(goto('lake'),'->lake');Q.run('talk','otto');Q.pickT('Take me');ok(S().room==='farshore','ferried');
+Q.combine('feather','map');
+Q.run('hand','boat');ok(S().room==='lake','ferry back');Q.run('hand','boat');ok(S().room==='farshore','ferry again');
+Q.run('talk','quill');Q.pickT('Ask me');Q.pickT('Moose Bridge');ok(Q.opts().includes('The Fairy Ring.'),'wrong answer restarts the quiz');
+Q.endDialog();Q.run('talk','quill');Q.pickT('Ask me');Q.pickT('Fairy Ring');Q.pickT('Reed Marsh');Q.pickT('Owl Tree');ok(S().f.quizzed===1,'quiz passed');
+Q.endDialog();Q.run('talk','quill');Q.pickT('Walk him home');
+ok(S().f.home===1&&S().room==='cottage'&&S().over===true,'second ending');ok(S().score===83,'score 83: '+S().score);
+/* leaving the talk right after feeding Fennel must not lose the compass */
+Q.newGame();Q.enter('fairy',[110,170]);S().f.wokeF=1;S().inv.push('cone');Q.use('cone','fennel');Q.endDialog();
+Q.run('talk','fennel');Q.pickT('fix the compass');ok(S().f.sparkle===1,'compass still fixable after walking away');
+/* Hand on a painted path walks it */
+Q.newGame();Q.enter('cross',[160,170]);Q.run('hand','pathe');for(let i=0;i<400&&S().room==='cross';i++)Q.tick(1/30);ok(S().room==='grove','hand on path walks it');
 Q.newGame();ok(S().score===0,'reset');
 console.log(fails?('FAILS: '+fails):'ALL PASS');process.exit(fails?1:0);

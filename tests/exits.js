@@ -7,8 +7,8 @@ global.requestAnimationFrame=()=>0;
 (0,eval)(fs.readFileSync(__dirname+'/../build/game.js','utf8'));
 const Q=window.QC;let fails=0,n=0;
 function ok(c,m){n++;if(!c){console.log('FAIL',m);fails++}}
-const free=['cottage','garden','cross','grove','bridge','pond','fairy','falls','peak','birch','pines','fox','owl','camp','grotto'];
-ok(Q.ROOM_IDS.length===21,'21 rooms');
+const free=Q.ROOM_IDS;
+ok(Q.ROOM_IDS.length===22,'22 rooms');
 for(const id of free){
   const rm=Q.ROOMS[id];
   for(const e of rm.exits){

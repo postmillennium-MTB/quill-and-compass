@@ -60,7 +60,7 @@ body{background:var(--k);color:var(--white);font-family:var(--f-body);font-size:
 .cell.ink{padding:0;display:block}
 .cell .th{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
 .cell .nm{position:absolute;left:0;right:0;bottom:0;background:var(--k);color:var(--white);font:400 16px/1.05 var(--f-body);padding:2px 4px;text-align:left}
-@media (max-width:560px){#mapview{position:fixed;inset:0;z-index:15;padding:12px}.cell{font-size:12px;overflow-wrap:break-word;padding:1px}.cell .nm{font-size:12px;padding:1px 3px;overflow-wrap:break-word}#mapview .in{padding:8px}}
+@media (max-width:560px){#mapview{position:fixed;inset:0;z-index:15;padding:12px}.cell{font-size:12px;overflow-wrap:break-word;padding:1px;aspect-ratio:4/5}.cell .nm{font-size:12px;padding:1px 3px;overflow-wrap:break-word}#mapview .in{padding:8px}}
 .opts{display:grid;gap:6px}
 .opt{font-family:var(--f-body);font-size:23px;line-height:1.1;text-align:left;color:var(--k);background:var(--lgray);border:3px solid;border-color:var(--white) var(--dgray) var(--dgray) var(--white);padding:8px 12px;min-height:44px;cursor:pointer;touch-action:manipulation}
 .opt b{font-family:var(--f-display);font-size:9px;font-weight:400;color:var(--blue);margin-right:12px}
@@ -89,7 +89,7 @@ body{background:var(--k);color:var(--white);font-family:var(--f-body);font-size:
 <body>
 
 <main class="game" id="game">
-  <header class="menu"><h1>THE QUILL AND THE COMPASS</h1><div class="mright"><span class="score">Score: <span id="score">0</span> of 61</span><button class="btn menubtn" id="hintbtn" aria-label="Hint: what should I do next?">HINT</button><button class="btn menubtn" id="menubtn" aria-label="Save and load menu">SAVE / LOAD</button></div></header>
+  <header class="menu"><h1>THE QUILL AND THE COMPASS</h1><div class="mright"><span class="score">Score: <span id="score">0</span> of 83</span><button class="btn menubtn" id="hintbtn" aria-label="Hint: what should I do next?">HINT</button><button class="btn menubtn" id="menubtn" aria-label="Save and load menu">SAVE / LOAD</button></div></header>
   <div class="stage">
     <canvas id="cv" width="320" height="200" role="img" aria-label="Game scene"></canvas>
     <section id="mapview" class="ov" hidden aria-label="Map of Thistlewick Vale">
@@ -120,8 +120,8 @@ body{background:var(--k);color:var(--white);font-family:var(--f-body);font-size:
         </div>
       </div>
     </section>
-    <section id="endcard" class="ov" hidden aria-label="End of prototype">
-      <h2>THE VALE IS DRAWN</h2>
+    <section id="endcard" class="ov" hidden aria-label="End of the story">
+      <h2 id="endtitle">THE VALE IS DRAWN</h2>
       <p id="endtext"></p>
       <div class="row2">
         <button class="btn" id="endkeep">KEEP LOOKING</button>
@@ -141,7 +141,7 @@ body{background:var(--k);color:var(--white);font-family:var(--f-body);font-size:
   <div class="cap">PACK</div>
   <div id="inv" class="row" role="group" aria-label="Inventory"></div>
   <p class="help">Tap bare ground to walk, or use the arrow keys. Walk off the edge of the screen to go to the next one. Tap a verb, then tap something in the scene. Tap an item in your pack to use it on the scene, or tap a second item to combine the two. Choose Talk, then tap a character to start a conversation. With a mouse: right-click cycles verbs, keys 1 to 4 pick them (or pick replies while talking), M opens the map, C reads the compass, H or the HINT button says plainly what to do next, Esc opens the save menu. The game autosaves in this browser.</p>
-  <p class="help">Prototype 0.6: 21 screens including a woods trail, an orchard, a marsh, an enchanted grotto and a cave system under Fox Hollow, 3 characters to talk to, one ending, autosave and save codes. 16 EGA colors, 320 by 200.</p>
+  <p class="help">Version 0.7: two acts, 22 screens including a woods trail, an orchard, a marsh, an enchanted grotto and a cave system under Fox Hollow, characters to talk to, autosave and save codes. 16 EGA colors, 320 by 200.</p>
 </main>
 <script>
 (function(){
@@ -211,6 +211,7 @@ acorn:[[7,1,2,2,6],[4,3,8,3,6],[3,5,10,1,0],[4,6,8,5,14],[5,11,6,2,14],[6,13,4,1
 button:[[5,3,6,1,14],[4,4,8,1,14],[3,5,10,6,14],[4,11,8,1,14],[5,12,6,1,14],[11,5,1,6,6],[6,6,1,1,0],[9,6,1,1,0],[6,9,1,1,0],[9,9,1,1,0],[4,5,2,1,15]],
 spoon:[[6,1,4,1,15],[5,2,6,4,15],[6,6,4,1,15],[10,2,1,4,7],[7,7,2,7,7],[9,7,1,7,8],[7,13,2,1,8]],
 bell:[[7,1,2,2,6],[6,3,4,1,14],[5,4,6,1,14],[4,5,8,4,14],[3,9,10,2,14],[2,11,12,1,6],[7,12,2,2,6],[5,5,1,3,15],[10,5,2,5,6]],
+sock:[[5,1,5,2,15],[5,3,5,7,12],[5,10,7,2,12],[6,12,7,2,12],[8,14,4,1,4],[5,5,5,1,4],[5,7,5,1,4]],
 cone:[[7,0,2,1,6],[6,1,4,2,6],[5,3,6,2,6],[4,5,8,3,6],[4,8,8,3,6],[5,11,6,2,6],[6,13,4,1,6],[5,4,1,1,0],[8,4,1,1,0],[6,6,1,1,0],[9,6,1,1,0],[5,8,1,1,0],[8,8,1,1,0],[6,10,1,1,0],[9,10,1,1,0],[11,9,2,4,14],[11,13,2,1,14]]
 };
 var ICON={};
@@ -221,7 +222,7 @@ function paintIcon(name){
   else if(RECTS[name]){RECTS[name].forEach(function(r){R(r[0],r[1],r[2],r[3],r[4])})}
   g=p;ICON[name]=c;return c;
 }
-['look','hand','talk','boot','map','compass','feather','jar','inkjar','trowel','tea','acorn','button','spoon','bell','cone'].forEach(paintIcon);
+['look','hand','talk','boot','map','compass','feather','jar','inkjar','trowel','tea','acorn','button','spoon','bell','cone','sock'].forEach(paintIcon);
 
 /* ---------- actors ---------- */
 function wrenDraw(x,y,f,fr,talk){
@@ -499,8 +500,8 @@ SC.cross={
 /* ---------- state and helpers ---------- */
 var S=null;
 var wr={x:232,y:166,face:-1,fr:0,ph:0,tx:null,ty:null,after:null};
-var MAXS=61;
-var ITEMS={map:'Map',compass:'Compass',feather:'Feather',jar:'Jam jar',inkjar:'Ink jar',trowel:'Trowel',tea:'Tea tin',acorn:'Acorns',button:'Button',spoon:'Spoon',bell:'Bell',cone:'Sap cone'};
+var MAXS=83;
+var ITEMS={map:'Map',compass:'Compass',feather:'Feather',jar:'Jam jar',inkjar:'Ink jar',trowel:'Trowel',tea:'Tea tin',acorn:'Acorns',button:'Button',spoon:'Spoon',bell:'Bell',cone:'Sap cone',sock:'Red sock'};
 function fresh(){return {room:'cottage',score:0,inv:['feather'],f:{},got:{},visited:{},inked:{},acorns:0,gEnt:0,gIdx:0,gMut:0,verb:'look',sel:null,last:'',over:false,mapOpen:false,n:0,compass:null,cprefix:false,dlg:null,pre:''}}
 function has(id){return S.inv.indexOf(id)>=0}
 function add(id){if(!has(id))S.inv.push(id);if(refreshInv)refreshInv()}
@@ -533,6 +534,7 @@ var ITEMLOOK={
   button:'A brass button, still shiny. Its coat left without it, and it is not coping well.',
   spoon:'A silver spoon. Whoever lost it was born with one and has not noticed it is gone.',
   bell:'A small brass bell, slightly dented. Engraved: PROPERTY OF F. FENNEL, CHIEF NAVIGATION FAIRY (PROVISIONAL).',
+  sock:'One red sock, thick enough to black out a lamp. It has been washed, once, by rain.',
   cone:'A fat pinecone glazed with amber sap. It smells like maple syrup that went to finishing school.'
 };
 /* ---------- cottage, garden, crossroads ---------- */
@@ -569,7 +571,7 @@ ROOMS.cottage={
       look:"A rain barrel. It is mostly rain.",
       hand:"You dip a hand in. It is wet. That is the whole report.",
       boot:"You kick the barrel. It sloshes at you smugly.",
-      talk:"You say hello. The barrel burbles. That is just the rain being rain."},
+      talk:"You speak into the barrel to hear yourself sound important. You sound like a bucket."},
       u:{tea:"You consider brewing tea with the rain. The rain would take it personally.",jar:"You scoop some rain into the jar, then pour it back. You cannot think of a reason."}},
     {id:'tea',n:'Tea tin',r:[99,122,13,11],at:[106,164],show:function(){return !S.f.tea},v:{
       look:ITEMLOOK.tea,
@@ -589,7 +591,7 @@ ROOMS.cottage={
     {id:'door',n:'Front door',r:[235,96,24,40],at:[247,140],v:{
       look:"Your front door. Behind it: a bed, a kettle and a stack of unfinished sketches. Nothing that fixes this.",
       hand:"You open the door, remember that nothing inside fixes this, and close it again.",
-      talk:"You say hello to the door. It is polite enough not to answer.",
+      talk:"You rehearse explaining the blank map to Master Quill. The door does not look convinced, and it is the easy audience.",
       boot:"Do not kick the door. It is the only one you have."}},
     {id:'note',n:'Note',r:[242,104,9,11],at:[247,140],v:{
       look:"“Wren. Back by first frost. Do NOT let the Map fade. Do NOT touch the good teapot. P. Quill.” Beneath, in your own handwriting: “Teapot is fine.” It is not fine.",
@@ -612,11 +614,9 @@ ROOMS.garden={
       hand:"You straighten a picket. It was never crooked. You feel judged by it.",
       boot:"You kick the fence. A picket falls over, looks at you, and stands itself back up."}},
     {id:'pathn',n:'Path north',r:[136,104,48,24],at:[160,134],v:{
-      look:"A path through a gap in the fence. Somewhere up there a crossroads is waiting for you to choose wrongly.",
-      hand:"You cannot pick up a path. People have tried."}},
+      look:"A path through a gap in the fence. Somewhere up there a crossroads is waiting for you to choose wrongly."}},
     {id:'pathw',n:'Path west',r:[0,168,11,22],at:[10,176],v:{
-      look:"The lawn turns to mud to the west, and the mud turns to a pond. There is a duck. There is always a duck.",
-      hand:"You cannot pick up a path. People have tried."}},
+      look:"The lawn turns to mud to the west, and the mud turns to a pond. There is a duck. There is always a duck."}},
     {id:'roses',n:'Roses',r:[14,112,50,36],at:[40,152],v:{
       look:"Rose bushes: red, thorny and sulking in the shade of the fence. Probably the gnome's fault.",
       hand:"Ow. You have met the thorns. They did not enjoy it either.",
@@ -639,7 +639,7 @@ ROOMS.garden={
       look:function(){return S.f.ink?"A rotting log, and the stumps of some inkcaps that now look drained and a little bitter about it.":"A rotting log covered in shaggy white mushrooms that melt into black drips at the edges. Inkcaps. As in: ink. Nature is occasionally helpful."},
       hand:function(){return S.f.ink?"You have all the ink you need. A cartographer's apprentice knows when to stop.":"You touch a cap. It collapses into black goo and your finger is now a pen. You would need something to catch it in."},
       boot:"Kick the mushrooms, wear the ink. You decide against it.",
-      talk:"You say hello to the mushrooms. They continue dripping, which is how they say it."},
+      talk:"“Drip,” say the inkcaps, in the order they were going to anyway."},
       u:{
         jar:function(){if(S.f.ink)return "You already have the ink.";del('jar');S.f.ink=1;add('inkjar');pts(3,'ink');return "You hold the jar under the dripping caps. It fills slowly with ink as black as a cartographer's conscience."},
         feather:function(){return S.f.ink?"The caps are spent. Your feather will have to find its ink elsewhere.":"You dab the feather in a drip. Black ink beads on the tip. Without a jar it is just a mess on a feather you are fond of. You wipe it off. Mostly."},
@@ -650,7 +650,7 @@ ROOMS.garden={
       hand:"You poke Barnaby. He is cold, firm and unimpressed.",
       boot:"You kick the gnome. Gnomes are not designed to be kicked. Your toe files a formal complaint."},
       u:{
-        feather:function(){if(S.f.quill)return "Not with ink on it. He is a gnome, not a canvas.";pts(1,'tickle');return "You tickle Barnaby under the chin with your feather. He does not move. His smile may have changed. You did not check it beforehand, so you will never know."},
+        feather:function(){if(S.f.quill&&S.got.tickle)return "Not with ink on it. He is a gnome, not a canvas.";pts(1,'tickle');return "You tickle Barnaby under the chin with your feather. He does not move. His smile may have changed. You did not check it beforehand, so you will never know."},
         trowel:"You hold out the trowel. Barnaby does not take it, at least not while you are watching.",
         tea:"Gnomes do not drink tea. They have people for that.",
         jar:"He has no use for a jar. He is already full of whatever he is full of."}}
@@ -668,14 +668,11 @@ ROOMS.cross={
       talk:"You compliment the oak. It does not blush, but you suspect it is trying.",
       boot:"Ow. The oak is unhurt. Oaks always are."}},
     {id:'pathn',n:'Path north',r:[140,100,40,30],at:[160,134],v:{
-      look:"The path north rises into a thin dusk that glitters faintly, like something up there is trying very hard and failing.",
-      hand:"You cannot pick up a path. People have tried."}},
+      look:"The path north rises into a thin dusk that glitters faintly, like something up there is trying very hard and failing."}},
     {id:'pathw',n:'Path west',r:[0,146,36,26],at:[22,160],v:{
-      look:"The path west dips toward a river. A deep voice out there sighs about tea, and then sighs about sighing.",
-      hand:"You cannot pick up a path. People have tried."}},
+      look:"The path west dips toward a river. A deep voice out there sighs about tea, and then sighs about sighing."}},
     {id:'pathe',n:'Path east',r:[284,146,36,26],at:[298,160],v:{
-      look:"The path east runs off into autumn trees. Someone out there is counting, badly, and with a lot of confidence.",
-      hand:"You cannot pick up a path. People have tried."}},
+      look:"The path east runs off into autumn trees. Someone out there is counting, badly, and with a lot of confidence."}},
     {id:'milestone',n:'Milestone',r:[90,156,22,22],at:[100,184],v:{
       look:"A stone marker: SOMEWHERE, 1 MILE. It is not specific about which way Somewhere is.",
       hand:"You lean on it. Somewhere remains one mile away.",
@@ -1684,7 +1681,7 @@ ROOMS.grove={
       look:"A hollow in the oak. Something inside is counting. You decide not to find out what.",
       hand:"You reach toward the hollow. A tiny voice says “FOUR HUNDRED AND TWELVE” with menace. You withdraw.",
       talk:"You say hello into the hollow. “FOUR HUNDRED AND THIRTEEN,” it says. You were not invited to join.",
-      boot:"You consider kicking a tree with something inside it. You consider your toes. You consider your life."}},
+      boot:"Your boot is halfway back when the hollow says, “Insurance?” You do not have any."}},
     {id:'sign',n:'Sign',r:[6,100,52,56],at:[40,156],v:{
       look:"NO LOITERING. Below, in smaller letters: (UNLESS PURCHASING). Below that, smaller still: (PURCHASING IS DEFINED BY THE MANAGEMENT).",
       hand:"You straighten the sign. It tilts back, which feels like a rule.",
@@ -1694,13 +1691,13 @@ ROOMS.grove={
       look:function(){return S.f.cone?"The pyramid has a gap where one cone used to be. Hazel has already noted it in the ledger, and it is not a friendly entry.":"A tidy pyramid of pinecones, each one glazed with sap and arranged by size. A card reads: THE CACHE. 3 ACORNS. NO HAGGLING. (Hazel's handwriting, underlined twice.)"},
       hand:function(){return S.f.cone?"Hazel's glare reminds you that the account is closed.":"You reach for a cone. Hazel's tail is already across your wrist. “Three acorns,” she says, without looking. You did not know a squirrel could move that fast. Or that frightening."},
       talk:"You compliment the pinecones. Hazel's head tilts. You can hear her pricing the compliment.",
-      boot:"You consider kicking the pyramid. Hazel considers you. Both of you decide against it."},
+      boot:"Forty cones, three acorns, one squirrel watching. You run the numbers and lower your foot."},
       u:{acorn:function(){startDialog('hazel','sweet');return null}}},
     {id:'sacks',n:'Acorn sacks',r:[150,126,38,32],at:[170,166],v:{
       look:"Sacks of acorns, labelled: ACORNS, ACORNS (PREMIUM), ACORNS (FOR EMERGENCIES), and ACORNS (DO NOT).",
       hand:"You lift a corner of a sack. Hazel is suddenly beside you, then suddenly back on her stump. You never see her cross the distance. “Hands off the money.”",
       talk:"The sacks do not say anything. A sack that talks is a sack that has been audited.",
-      boot:"You consider kicking the acorns. The stump shifts slightly. You reconsider."}},
+      boot:"Kicking the sacks would be, in Hazel's phrase, a run on the bank."}},
     {id:'ledger',n:'Ledger',r:[224,138,26,22],at:[236,168],v:{
       look:"A ledger with columns for acorns, debts and grudges. The grudges column is longer.",
       hand:"You open the ledger. Your own name is already in it, under CUSTOMERS (POTENTIAL). You close it very gently.",
@@ -1714,17 +1711,13 @@ ROOMS.grove={
       u:{trowel:function(){startDialog('hazel','offer_trowel');return null},button:function(){startDialog('hazel','offer_button');return null},spoon:function(){startDialog('hazel','offer_spoon');return null},tea:function(){startDialog('hazel','offer_tea');return null},
          acorn:function(){startDialog('hazel','start');return null},jar:hzNo('jar'),inkjar:hzNo('inkjar'),feather:hzNo('feather'),map:hzNo('map'),compass:hzNo('compass'),bell:hzNo('bell'),cone:hzNo('cone')}},
     {id:'pathw',n:'Path west',r:[0,148,24,40],at:[10,170],v:{
-      look:"The path west drops back toward the Crossroads. It looks like it already misses you.",
-      hand:"You cannot pick up a path. People have tried."}},
+      look:"The path west drops back toward the Crossroads. It looks like it already misses you."}},
     {id:'paths',n:'Path south',r:[44,172,70,18],at:[80,184],v:{
-      look:"The path south leads back to the cottage and, with it, the guilt of unfinished work.",
-      hand:"You cannot pick up a path. People have tried."}},
+      look:"The path south leads back to the cottage and, with it, the guilt of unfinished work."}},
     {id:'pathe',n:'Path east',r:[298,144,22,44],at:[308,170],v:{
-      look:"The path east slips off between white birches, going somewhere yellow.",
-      hand:"You cannot pick up a path. People have tried."}},
+      look:"The path east slips off between white birches, going somewhere yellow."}},
     {id:'pathn',n:'Path north',r:[256,104,46,24],at:[278,134],v:{
-      look:"The path north climbs toward a distant roar and the possibility of a rainbow.",
-      hand:"You cannot pick up a path. People have tried."}}
+      look:"The path north climbs toward a distant roar and the possibility of a rainbow."}}
   ]
 };
 
@@ -1740,12 +1733,12 @@ ROOMS.bridge={
     {id:'mount',n:'Mountains',r:[0,38,150,76],at:[70,150],v:{
       look:"Far-off peaks, one with a snowcap that seems to be staring back. Misty Peak, you think, from the way Master Quill once drew it on a napkin.",
       hand:"You reach toward the mountains. They stay exactly where they were, which is the thing mountains do.",
-      talk:"You greet the mountains. They do not reply, but they do seem to be listening in a menacing, geological way.",
+      talk:"You yell your name. Three peaks yell it back, the last one with doubts.",
       boot:"You kick the air toward the mountains. They remain unimpressed."}},
     {id:'river',n:'River',r:[0,114,320,28],at:[200,150],v:{
       look:"A slow green river that has clearly never been in a hurry.",
       hand:"You dip a hand in. It is cold. The river notes this and does nothing about it.",
-      talk:"You greet the river. It replies in a long, slow gurgle. Possibly a no.",
+      talk:"You ask where it is going. South, to the pond, it turns out, but it is taking the scenic route.",
       boot:"You kick at the water. It does not respond. It has had worse."}},
     {id:'bridge',n:'Bridge',r:[70,98,180,44],at:[96,150],v:{
       look:"A sturdy wooden bridge, mossy, damp, and presently load-bearing in an emotional sense.",
@@ -1753,8 +1746,7 @@ ROOMS.bridge={
       talk:"You compliment the bridge. It creaks, which might be modesty.",
       boot:"You kick a plank. It does not mind. It is currently supporting a moose."}},
     {id:'pathn',n:'Path north',r:[142,70,40,42],at:[160,146],v:{
-      look:"The path continues north across the bridge, into the thin air toward something peak-shaped. All of it is behind a moose.",
-      hand:"You cannot pick up a path. People have tried."}},
+      look:"The path continues north across the bridge, into the thin air toward something peak-shaped. All of it is behind a moose."}},
     {id:'moose',n:'Magnus',r:function(){return S.f.sneezed?[62,8,96,114]:[100,8,100,114]},at:function(){return S.f.sneezed?[110,150]:[168,150]},v:{
       look:function(){return S.f.sneezed?("Magnus, now to one side, wearing the expression of a moose who has been publicly surprised and is still deciding how he feels about it."+(S.f.stache?" A thin black stripe sits on his upper lip. He has not noticed, and nobody is going to tell him.":"")):"Magnus: a moose of heroic proportions, seated across the whole bridge. His antlers hold seven nests, several of them occupied, and a few of those are arguing."},
       hand:"You pat his flank. The sigh that follows ruffles your hair. “Do not,” he says, “unless you mean it.”",
@@ -1764,11 +1756,9 @@ ROOMS.bridge={
          bell:"“That's the fairy's,” says Magnus. “You should take it back. I had it in my antlers since spring.”",
          acorn:"“I do not do money,” says Magnus. “I do mourning.”"}},
     {id:'pathe',n:'Path east',r:[296,148,24,34],at:[306,162],v:{
-      look:"The path east leads back to the Crossroads. It has not lost its place.",
-      hand:"You cannot pick up a path. People have tried."}},
+      look:"The path east leads back to the Crossroads. It has not lost its place."}},
     {id:'paths',n:'Path south',r:[88,176,74,14],at:[120,184],v:{
-      look:"The path south drops toward Mill Pond, with the faint smell of duck.",
-      hand:"You cannot pick up a path. People have tried."}}
+      look:"The path south drops toward Mill Pond, with the faint smell of duck."}}
   ]
 };
 
@@ -1790,13 +1780,13 @@ ROOMS.pond={
     {id:'pond',n:'Pond',r:[124,104,160,34],at:[200,144],v:{
       look:"A broad, still pond. It reflects the sky, a stone mill, and your general sense of being watched by a duck.",
       hand:"You trail a finger in the water. The duck watches. Of course the duck watches.",
-      talk:"You greet the pond. It ripples. The duck takes this personally.",
+      talk:"Your reflection starts talking at the same time you do. One of you has to stop.",
       boot:"You kick the pond. Water goes everywhere and none of it is satisfying."}},
     {id:'lily',n:'Lily pads',r:[150,110,112,18],at:[210,144],v:{
       look:"Lily pads. One has a flower, pink and entirely aware of itself.",
       hand:"You reach for the flower. The duck leans in. You withdraw. A flower is not worth a duck.",
       talk:"You compliment the flower. It does not blush. That is not what flowers do.",
-      boot:"You consider kicking a lily pad, and decide on dignity."}},
+      boot:"Lily pads are load-bearing for at least one frog somewhere. Union rules."}},
     {id:'duck',n:'Duck',r:[212,100,50,26],at:[240,146],v:{
       look:"A duck. White, round and extremely judgmental. It looks at you as if you owe it bread and an apology.",
       hand:"You approach the duck. The duck approaches back. You retreat. The duck wins, as ducks do.",
@@ -1811,11 +1801,9 @@ ROOMS.pond={
       look:"Something shiny winks from the reeds: a brass button, sitting alone in the mud.",
       hand:function(){return take('button','button',1,"You pluck the brass button from the mud. It has the look of something that was once part of an important coat.")}}},
     {id:'pathn',n:'Path north',r:[80,118,42,22],at:[100,144],v:{
-      look:"The path north follows the bank toward a bridge, a river and the sound of sighing.",
-      hand:"You cannot pick up a path. People have tried."}},
+      look:"The path north follows the bank toward a bridge, a river and the sound of sighing."}},
     {id:'pathe',n:'Path east',r:[296,150,24,36],at:[306,166],v:{
-      look:"The path east leads back to the Gnome Garden and its unusually punctual fence.",
-      hand:"You cannot pick up a path. People have tried."}}
+      look:"The path east leads back to the Gnome Garden and its unusually punctual fence."}}
   ]
 };
 
@@ -1827,12 +1815,12 @@ ROOMS.fairy={
     {id:'moon',n:'Moon',r:[246,16,26,26],at:[250,150],v:{
       look:"A moon, doing its job. It is always dusk here, and the moon has stopped asking why.",
       hand:"You reach for the moon. You are, in the end, a person standing in a clearing.",
-      talk:"You greet the moon. It sails on, serene and unpaid.",
+      talk:"You ask the moon for the time. It has been dusk since before time was offered.",
       boot:"You kick at the moon. Gravity, as usual, wins."}},
     {id:'ring',n:'Toadstools',r:[56,124,208,56],at:[100,176],v:{
       look:"A ring of toadstools: red caps, white spots, a faint hum. Stepping into one is traditionally a bad idea. You are standing at the rim, as tradition recommends.",
       hand:"You touch a cap. It is firm, faintly warm, and hums slightly, like a refrigerator that believes in magic.",
-      talk:"You greet the toadstools. The hum rises a note, then politely falls again.",
+      talk:"The hum stops while you talk and resumes when you finish, which is better manners than you are used to.",
       boot:"Kicking a fairy ring is the sort of thing that happens in the first line of a cautionary tale."}},
     {id:'fennel',n:'Fennel',r:function(){return S.f.wokeF?[158,92,42,36]:[142,102,38,34]},at:function(){return S.f.wokeF?[170,152]:[150,156]},v:{
       look:function(){return !S.f.wokeF?"A fairy, asleep on the biggest toadstool, mouth open, hair standing in several directions. Her wings are the colour of dishwater, and she looks like a battery that has been left in a drawer.":(S.f.sparkle?"Fennel, bright as a struck match, glittering from wingtip to toe. She looks like a very small firework that has decided to behave.":"Fennel: small, tired, grey, hovering like she is holding up a very low ceiling.")},
@@ -1843,14 +1831,11 @@ ROOMS.fairy={
          compass:function(){return S.f.wokeF?(S.f.sparkle?"Fennel pats the compass. “Already done. Do not ask twice, or I'll want a tip.”":"“Later,” Fennel says. “Sparkle first. Always sparkle first.”"):"She sleeps through it. The compass needle spins, ashamed."},
          feather:"You tickle her with the feather. Fennel swats at it in her sleep and mutters, “Not the wings.” You move on."}},
     {id:'pathw',n:'Path west',r:[0,150,22,36],at:[10,170],v:{
-      look:"The path west climbs into a bank of thick fog that looks at least as old as the mountain.",
-      hand:"You cannot pick up a path. People have tried."}},
+      look:"The path west climbs into a bank of thick fog that looks at least as old as the mountain."}},
     {id:'pathe',n:'Path east',r:[298,150,22,36],at:[308,170],v:{
-      look:"The path east follows the sound of rushing water, and a promise of rainbows.",
-      hand:"You cannot pick up a path. People have tried."}},
+      look:"The path east follows the sound of rushing water, and a promise of rainbows."}},
     {id:'paths',n:'Path south',r:[130,176,60,14],at:[160,184],v:{
-      look:"The path south drops back down to the Crossroads and its excessively opinionated signpost.",
-      hand:"You cannot pick up a path. People have tried."}}
+      look:"The path south drops back down to the Crossroads and its excessively opinionated signpost."}}
   ]
 };
 
@@ -1862,7 +1847,7 @@ ROOMS.falls={
     {id:'rainbow',n:'Rainbow',r:[110,36,100,90],at:[160,150],v:{
       look:"A rainbow with all seven colours and no pot of gold at the end of it. Hazel would be devastated.",
       hand:"You cannot touch a rainbow. People have tried.",
-      talk:"You greet the rainbow. It arches, politely, over absolutely everything.",
+      talk:"Red, orange, yellow: you get as far as naming the colors and it fades one out to see if you notice.",
       boot:"You kick at the rainbow. It is not there. You almost fall over."}},
     {id:'cliff',n:'Cliff',r:[216,0,104,34],at:[250,150],v:{
       look:"A tall, striped cliff, wearing a thin waterfall like a very expensive scarf.",
@@ -1877,20 +1862,17 @@ ROOMS.falls={
     {id:'pool',n:'Pool',r:[236,114,84,24],at:[270,150],v:{
       look:"A small, deep pool, bubbling like it has opinions. The edges are the colour of jewels and the middle is the colour of “do not”.",
       hand:"You dip a hand in. It is exactly as cold as “no”.",
-      talk:"You greet the pool. It gurgles, which could be a hello or a complaint.",
+      talk:"Blub. You wait for the rest. That was the rest.",
       boot:"You kick the pool. It kicks back, in the form of spray."}},
     {id:'spoon',n:'Spoon',r:[214,124,18,14],at:[224,148],show:function(){return !S.f.spoon},v:{
       look:"Something silver glints between two rocks by the pool: a spoon, wedged and patient.",
       hand:function(){return take('spoon','spoon',1,"You work the silver spoon free of the rocks. Somewhere, someone is missing a teaspoon and does not yet know it.")}}},
     {id:'pathe',n:'Path east',r:[298,150,22,36],at:[308,170],v:{
-      look:"The path east curls round the pool and into the woods, toward a lantern and a very large tree.",
-      hand:"You cannot pick up a path. People have tried."}},
+      look:"The path east curls round the pool and into the woods, toward a lantern and a very large tree."}},
     {id:'pathw',n:'Path west',r:[0,150,22,36],at:[10,170],v:{
-      look:"The path west leads back toward the Fairy Ring and its permanent dusk.",
-      hand:"You cannot pick up a path. People have tried."}},
+      look:"The path west leads back toward the Fairy Ring and its permanent dusk."}},
     {id:'paths',n:'Path south',r:[186,176,90,14],at:[230,184],v:{
-      look:"The path south drops back toward the Grove, where an acorn is always counting.",
-      hand:"You cannot pick up a path. People have tried."}}
+      look:"The path south drops back toward the Grove, where an acorn is always counting."}}
   ]
 };
 
@@ -1907,7 +1889,7 @@ ROOMS.peak={
     {id:'cairn',n:'Cairn',r:[176,100,40,48],at:[196,154],v:{
       look:"A survey cairn, built by someone who really liked stacking things. A faded pennant flaps from the top. The flag is cartographer's red.",
       hand:"You add a stone to the cairn. It does not need it, but it takes the gesture well.",
-      talk:"You greet the cairn. It is a pile of stones. It is a good pile of stones.",
+      talk:"You count the stones. Thirty-one. Master Quill numbers them; number thirty-two is missing.",
       boot:"You consider kicking the cairn. You consider the long way down. You pat it instead."}},
     {id:'plaque',n:'Plaque',r:[110,128,38,22],at:[128,158],v:{
       look:"Chiselled into the stone: P. QUILL SURVEYED THIS VALE FROM HERE. Below, in a newer and much more hurried hand: DESCENT NOT RECORDED. You read that twice.",
@@ -1915,11 +1897,9 @@ ROOMS.peak={
       talk:"You read the plaque aloud. The fog takes it, and gives nothing back.",
       boot:"You do not kick Master Quill's plaque. It might still be listening."}},
     {id:'pathe',n:'Path east',r:[298,150,22,36],at:[308,170],v:{
-      look:"The path east drops back toward the Fairy Ring, in a manner one could call downhill.",
-      hand:"You cannot pick up a path. People have tried."}},
+      look:"The path east drops back toward the Fairy Ring, in a manner one could call downhill."}},
     {id:'paths',n:'Path south',r:[134,178,52,12],at:[160,184],v:{
-      look:"The path south drops down toward the bridge and a very large moose.",
-      hand:"You cannot pick up a path. People have tried."}}
+      look:"The path south drops down toward the bridge and a very large moose."}}
   ]
 };
 
@@ -1931,7 +1911,6 @@ var ROOM_IDS=['cottage','garden','cross','grove','bridge','pond','fairy','falls'
 
 /* ---------- the woods: Birch Trail, Tall Pines, Fox Hollow, Owl Tree, the Camp ---------- */
 /* a loop: Squirrel Grove > Birch Trail > Owl Tree > Waterfall, with the Pines, Fox Hollow and the Camp off to the east */
-var NOPICK="You cannot pick up a path. People have tried.";
 ROOMS.birch={
   name:"Birch Trail",short:"Birch Trail",mx:3,my:1,walk:WALK,
   arrive:function(first){return first?"Birch Trail. A pale avenue of birches, all of them in yellow, all of them dropping leaves with the unhurried air of a profession. The path runs east and west, and a narrower one climbs north.":"Birch Trail. The leaves are falling in the same pattern as before, which is either choreography or a lack of imagination."},
@@ -1955,17 +1934,14 @@ ROOMS.birch={
     {id:'shrooms',n:'Mushrooms',r:[256,148,28,22],at:[270,178],v:{
       look:"A small cluster of toadstools in red and pink. They look edible and are probably very much not.",
       hand:"You reach for a mushroom and think of every warning anyone has ever given you. You take your hand back.",
-      talk:"You greet the mushrooms. They are not a talking kind of mushroom.",
-      boot:"You consider kicking the toadstools. They look back at you, in a way that feels like a dare."}},
+      talk:"One mushroom is slightly taller than it was when you started the sentence. You stop the sentence.",
+      boot:"Spores travel. So would you, to a doctor. You leave them."}},
     {id:'pathw',n:'Path west',r:[0,146,20,40],at:[10,170],v:{
-      look:"The path west leads back to Squirrel Grove, where somebody is always counting.",
-      hand:NOPICK}},
+      look:"The path west leads back to Squirrel Grove, where somebody is always counting."}},
     {id:'pathe',n:'Path east',r:[298,146,22,40],at:[308,170],v:{
-      look:"The path east slides into a darker, taller, pinier part of the woods.",
-      hand:NOPICK}},
+      look:"The path east slides into a darker, taller, pinier part of the woods."}},
     {id:'pathn',n:'Path north',r:[184,104,36,46],at:[200,150],v:{
-      look:"A narrower path climbs north, toward something marked OWL on a very confident arrow.",
-      hand:NOPICK}}
+      look:"A narrower path climbs north, toward something marked OWL on a very confident arrow."}}
   ]
 };
 
@@ -1977,13 +1953,13 @@ ROOMS.pines={
     {id:'pinesall',n:'Pine trees',r:[0,30,320,100],at:[160,150],v:{
       look:"Tall, dark, extremely vertical pines. They have been growing in a straight line for a very long time and are not about to start asking questions.",
       hand:"You pat a pine. You get sap on your hand. It will be on your hand for the rest of the week.",
-      talk:"You greet the pines. They sigh in the wind, which is quite a lot of sigh for such tall trees.",
+      talk:"You shout “TIMBER” for fun. Every pine flinches. That was unkind.",
       boot:"You kick a pine. The pine does not move. You will be feeling this for a while."}},
     {id:'bigpinel',n:'Big pine',r:[0,30,48,140],at:[56,176],v:{
       look:"An old, wide pine, with a trunk a family could picnic behind. Several families already have.",
       hand:"You lay a hand on the bark. It is warm, rough, and about three hundred years older than you.",
       talk:"You tell the pine your problems. It says nothing. It is, honestly, the best listener you have met.",
-      boot:"You consider kicking a tree that has seen three centuries. You thank it for its service instead."}},
+      boot:"Three hundred rings of growth against one boot. You concede on points."}},
     {id:'bigpiner',n:'Big pine',r:[282,24,38,150],at:[290,180],v:{
       look:"A second big pine, on the east edge, standing guard over a bend in the path that ends in more pines.",
       hand:"You pat the pine. It does not mind, and does not say so either.",
@@ -1993,21 +1969,18 @@ ROOMS.pines={
       look:"A weatherproof box on a post, with a pencil on a string: TRAIL REGISTER. SIGN IN, SIGN OUT. Most entries are dull. One, in a careful, slanted hand: M. QUILL. DESTINATION: THE PEAK. EXPECTED BACK: BEFORE THE KETTLE. The date has been rubbed out by a thumb.",
       hand:"You sign in: W. (APPRENTICE). Under REASON FOR VISIT you write CARTOGRAPHY. Under EXPECTED BACK you write: EVENTUALLY.",
       talk:"You read the register aloud. The pines listen, like a very tall audience.",
-      boot:"You do not kick the register. It contains names. It is practically a legal document."}},
+      boot:"Vandalising the register would mean adding it to the register. You see the problem."}},
     {id:'log',n:'Fallen log',r:[58,148,40,18],at:[78,176],v:{
       look:"A fallen pine, comfortably rotting, with a small, hopeful mushroom growing from it. It makes a good seat for someone who is not in a hurry.",
       hand:"You pat the log. It is damp and permanent, like an opinion.",
-      talk:"You greet the log. It has fallen, and, as a result, has no comment.",
+      talk:"You ask how the fall was. Too soon.",
       boot:"You kick the log. A small beetle emerges to complain."}},
     {id:'pathw',n:'Path west',r:[0,148,22,40],at:[10,172],v:{
-      look:"The path west leads back to the bright birches, and, eventually, to Squirrel Grove.",
-      hand:NOPICK}},
+      look:"The path west leads back to the bright birches, and, eventually, to Squirrel Grove."}},
     {id:'pathn',n:'Path north',r:[248,104,36,46],at:[266,152],v:{
-      look:"The path north climbs toward a patch of light and a faint smell of fox. Possibly fox.",
-      hand:NOPICK}},
+      look:"The path north climbs toward a patch of light and a faint smell of fox. Possibly fox."}},
     {id:'paths',n:'Path south',r:[124,176,76,24],at:[160,184],v:{
-      look:"The path south drops toward a clearing where someone left their things.",
-      hand:NOPICK}}
+      look:"The path south drops toward a clearing where someone left their things."}}
   ]
 };
 
@@ -2019,7 +1992,7 @@ ROOMS.fox={
     {id:'hill',n:'Hill',r:[150,48,170,86],at:[200,150],v:{
       look:"A round green hill, with a den in it. It has the lived-in look of a place that has been lived in by someone who does not tidy.",
       hand:"You pat the hill. It is warm in the sun, and slightly alive with ants.",
-      talk:"You greet the hill. The hill has a resident and the resident is asleep.",
+      talk:"The hill says nothing, but someone inside it snores in two syllables: “chas-ing.”",
       boot:"You kick the hill. It remains a hill. The ants take notes."}},
     {id:'den',n:'Den',r:[236,96,52,36],at:[250,150],v:{
       look:"A neat round door in the hillside, framed with roots. Inside it is dark, tidy, and slightly warm. A very small mat reads: WIPE YOUR PAWS.",
@@ -2034,19 +2007,17 @@ ROOMS.fox={
     {id:'log',n:'Fallen log',r:[24,148,66,20],at:[58,174],v:{
       look:"A long mossy log with a small fern growing out of it. A very small, very green bench for a very small, very green meeting.",
       hand:"You pat the log. The fern bobs politely.",
-      talk:"You greet the log. The fern waves.",
+      talk:"You appear to have interrupted the fern's meeting. You are not on the agenda.",
       boot:"You kick the log. A grumpy beetle stomps out, glares at you, and goes back in."}},
     {id:'ferns',n:'Ferns',r:[272,160,46,30],at:[290,190],v:{
       look:"A cluster of lush green ferns. They look like they are getting ready to unfurl something.",
       hand:"You brush the ferns. They tickle, and then they tickle back.",
-      talk:"You greet the ferns. They bow, slightly.",
+      talk:"One frond uncurls an inch while you speak. In fern, that is a standing ovation.",
       boot:"You kick the ferns. They sway in a way that suggests quiet judgement."}},
     {id:'paths',n:'Path south',r:[124,176,80,24],at:[160,184],v:{
-      look:"The path south returns to the Pines and their rationed light.",
-      hand:NOPICK}},
+      look:"The path south returns to the Pines and their rationed light."}},
     {id:'pathw',n:'Path west',r:[0,148,22,34],at:[10,166],v:{
-      look:"The path west winds back toward a large hollow tree with a lantern. Someone is probably sleeping there.",
-      hand:NOPICK}}
+      look:"The path west winds back toward a large hollow tree with a lantern. Someone is probably sleeping there."}}
   ]
 };
 
@@ -2068,7 +2039,7 @@ ROOMS.owl={
     {id:'ladder',n:'Ladder',r:[156,84,26,62],at:[168,154],v:{
       look:"A ladder leaning against the tree. Each rung has been labelled in tiny letters: NO. NO. NO. MAYBE. NO.",
       hand:"You test the ladder. It wobbles in a way that has already made its decision.",
-      talk:"You greet the ladder. It creaks, politely, but not in a way that suggests agreement.",
+      talk:"You ask if it will hold. It points you to rung four: MAYBE.",
       boot:"You kick the ladder. It rattles, and the owl's eye twitches. You stop."}},
     {id:'lantern',n:'Lantern',r:[248,38,18,32],at:[240,152],v:{
       look:"A brass lantern hanging from a bough, lit, even in the daytime. It flickers at intervals, as if embarrassed.",
@@ -2083,17 +2054,14 @@ ROOMS.owl={
     {id:'pellets',n:'Pellets',r:[110,156,52,14],at:[134,176],v:{
       look:"A tidy row of owl pellets, each labelled with a tiny tag: MOUSE, VOLE, BEETLE, UNKNOWN (REGRETTABLE).",
       hand:"You decline to touch the pellets. They are for research, and the owl does not seem to have invited you to join.",
-      talk:"You greet the pellets. They are, thankfully, not talkative.",
+      talk:"You offer condolences to the vole. It seems the decent thing.",
       boot:"You kick at the pellets. They roll a little, and a label drops off. Someone is going to be very annoyed."}},
     {id:'pathw',n:'Path west',r:[0,148,22,38],at:[10,168],v:{
-      look:"The path west follows the sound of falling water, round to the Waterfall.",
-      hand:NOPICK}},
+      look:"The path west follows the sound of falling water, round to the Waterfall."}},
     {id:'pathe',n:'Path east',r:[298,148,22,38],at:[308,168],v:{
-      look:"The path east leads toward a sunny hill, where, from the smell of it, someone is sleeping off a morning.",
-      hand:NOPICK}},
+      look:"The path east leads toward a sunny hill, where, from the smell of it, someone is sleeping off a morning."}},
     {id:'paths',n:'Path south',r:[160,176,70,24],at:[196,184],v:{
-      look:"The path south drops back into the Birch Trail, in a shower of yellow leaves.",
-      hand:NOPICK}}
+      look:"The path south drops back into the Birch Trail, in a shower of yellow leaves."}}
   ]
 };
 
@@ -2110,12 +2078,12 @@ ROOMS.camp={
     {id:'fire',n:'Fire ring',r:[140,128,40,30],at:[160,170],v:{
       look:"A ring of stones around a mostly cold fire, with a small iron pot on a tripod. A thin thread of smoke says that someone was here very recently, or that the fire is an optimist.",
       hand:"You hold a hand near the embers. Warm, but not warm enough to be anyone's fault.",
-      talk:"You greet the fire. It crackles. It is not a conversation, but it is a start.",
+      talk:"A log shifts and sends up one spark. Whoever built this fire banked it to last a long absence.",
       boot:"You kick at the stones. One rolls. You put it back, before it becomes a lesson."}},
     {id:'logl',n:'Log seat',r:[98,156,40,16],at:[118,180],v:{
       look:"A log, arranged for sitting, with a cushion of moss that has been sat on so long it has learned the shape of the sitter.",
       hand:"You sit on the log. It is surprisingly comfortable. You stand up before it gets ideas.",
-      talk:"You greet the log. A leaf falls from it, which is the best a log can do.",
+      talk:"You tell the moss a secret. Moss grows over everything eventually, so it is safe.",
       boot:"You kick the log. It is firmer than it looks."}},
     {id:'logr',n:'Log seat',r:[188,158,40,16],at:[208,180],v:{
       look:"A second log, facing the fire, with a single teacup resting on it. The cup is cold. A small label says: PLEASE LEAVE FOR MASTER.",
@@ -2125,7 +2093,7 @@ ROOMS.camp={
     {id:'line',n:'Clothesline',r:[228,98,76,58],at:[262,166],v:{
       look:"A clothesline stretched between two poles, with exactly one sock on it. The sock is red, and has been there long enough to feel at home.",
       hand:"You touch the sock. It is dry, stiff and quite resigned. You leave it where it hangs.",
-      talk:"You greet the sock. The sock does not say a thing. It is a sock.",
+      talk:"You ask where the other sock is. It is a painful subject and nobody on the line will discuss it.",
       boot:"You kick the pole. The sock swings, once, with grim composure."}},
     {id:'sign',n:'Sign',r:[178,116,56,24],at:[200,162],v:{
       look:"CAMPSITE. OCCUPIED. Underneath, in smaller letters: PLEASE DO NOT FEED THE OCCUPANTS. Beneath that, smaller still, in red: THEY KNOW.",
@@ -2133,8 +2101,7 @@ ROOMS.camp={
       talk:"You read the sign aloud. The tent flap trembles, just slightly.",
       boot:"You kick the sign post. A small voice from the tent says: “Rude.”"}},
     {id:'pathn',n:'Path north',r:[132,98,70,50],at:[165,140],v:{
-      look:"The path north climbs back toward the Pines and their rationed light.",
-      hand:NOPICK}}
+      look:"The path north climbs back toward the Pines and their rationed light."}}
   ]
 };
 
@@ -2159,7 +2126,7 @@ ROOMS.grotto={
     {id:'cave',n:'Stalactites',r:[0,0,320,44],at:[160,150],v:{
       look:"Stalactites hang from the ceiling and stalagmites stand on the floor. Nobody has ever been sure which is which, and the cave is not telling.",
       hand:"They are far too high to reach, and you would only get them confused with the other ones.",
-      talk:"You greet the stalactites. A single drop falls, and lands exactly on your nose. You take it as a reply.",
+      talk:"You say “echo.” The grotto says “original.”",
       boot:"You kick the air toward the ceiling. The ceiling does not mind."}},
     {id:'wisps',n:'Floating lights',r:[40,24,240,100],at:[160,150],v:{
       look:"Little lights drift through the cave like a very small, very slow audience. They are not interested in you, which is restful.",
@@ -2248,7 +2215,7 @@ ROOMS.orchard={
       "Two small wooden beehives, painted a hopeful yellow. The bees go in and out with the brisk air of people who have a deadline.",
       "You reach for the hive. A single bee hovers in front of your hand, and looks at it, and looks at you. You take your hand back.",
       "You say hello to the bees. They ignore you politely, in the manner of the very busy.",
-      "You consider kicking a beehive. This is the single most reliable way to be shown the bees' complete vocabulary."),
+      "A sentry bee reads your stance, then your boot, then writes something down."),
     hsp('sign','Signpost',[156,100,46,32],[176,146],
       "The signpost reads: BIRCH TRAIL (NORTH). COTTAGE (WEST). CAMP (EAST). Underneath, in smaller letters: THE APPLES ARE NOT A DIRECTION.",
       "You straighten the signpost. It points exactly where it did before, now with more conviction.",
@@ -2310,7 +2277,7 @@ ROOMS.marsh={
     hsp('cattails','Cattails',[0,160,44,40],[22,186],
       "Cattails, tall and brown and extremely sure of themselves, nodding along with the frogs, a beat late.",
       "You stroke a cattail. A cloud of fluff erupts, and you spend a while being quietly, thoroughly fluffy.",
-      "You greet the cattails. They bow, together, in a way that looks rehearsed.",
+      "You talk, they nod, a beat behind, like a polite man at a loud party.",
       "You kick a cattail. It bends, and returns, and releases more fluff in your direction, as a reply.")
   ]
 };
@@ -2329,7 +2296,7 @@ ROOMS.burrow={
       "A framed certificate: CERTIFICATE OF EXCELLENCE IN CHASING (THINGS). AWARDED TO: FOX. SIGNED: ALSO FOX. A small gold seal has been pressed in, with great care and some self-regard.",
       "You straighten the frame. It was already straight. The certificate gives you a look that suggests it has done this before.",
       "You congratulate the certificate. You feel, for some reason, that you have been outranked.",
-      "You consider kicking a certificate. You would have to climb something, and the certificate has the better argument."),
+      "The certificate is for chasing things. Its owner is very close by. You keep both feet on the floor."),
     hsp('lamp','Lamp',[164,60,20,70],[160,150],
       "A tall, warm lamp, burning something small and golden. It gives the room a cosy, late-afternoon look, and the impression that it is always, about, four.",
       "You warm your hands on the lamp. It does not burn you. It does, however, seem to know what you are thinking.",
@@ -2376,13 +2343,13 @@ ROOMS.cavern={
     hsp('smallcaps','Small glowcaps',[176,164,40,28],[196,186],
       "A little cluster of small glowcaps, pink and green, at the foot of the big ones. They look like children who have been told to wait quietly.",
       "You stroke a tiny cap. It brightens, startled, and then it brightens further, as though you had told it a secret.",
-      "You greet the small mushrooms. One of them glows twice, which may be a wave.",
+      "They blink in a ripple, left to right, passing your remark along to someone in management.",
       "You step carefully around the little ones. Some things are not for kicking."),
     hsp('stream','Stream',[0,112,320,22],[160,142],
       "A thin, dark stream along the back wall. It runs from somewhere to somewhere else, with the efficient air of someone who has been told there is a meeting.",
       "You dip a hand in. It is very cold and very clear. A small bright fish looks at you, then at your hand, and leaves.",
       "You greet the stream. It says “shh”, not unkindly.",
-      "You do not kick a stream. It would only end up in your boot."),
+      "Cold water, long walk home, wet sock. You have done this math before."),
     hsp('archN','Passage north',[134,104,48,32],[158,144],
       "A dark, rounded passage leading north, with the cool air of somewhere large and wet. A faint, slow ripple of light moves along the far wall, like a very distant, very calm sea.",
       "You step toward the passage. The air smells of still water and coin. Walk on in.",
@@ -2419,7 +2386,7 @@ ROOMS.lake={
     hsp('lantern','Lantern post',[246,96,24,60],[258,152],
       "A tall post with a lantern at the top, burning a warm yellow. It is the only thing in the cave that has any interest in being found.",
       "You hold your hands to the lantern. Warm, brief, welcome.",
-      "You say hello to the lantern. It flickers, which in lantern is “hello”.",
+      "You tell the lantern it is doing a good job. Nobody has. It burns a little higher.",
       "You do not kick a lantern post. It is the only light, and you are a guest."),
     hsp('fish','Lantern fish',[150,106,100,30],[190,150],
       "A small pale fish with a lantern of its own on a stalk above its head, drifting about the lake with the unhurried air of someone off the clock. The lantern is dim. It is, you gather, a day off.",
@@ -2452,12 +2419,12 @@ ROOMS.mine={
     hsp('cart','Mine cart',[176,148,58,38],[204,186],
       "A little iron mine cart on the rails, full of rocks and, on top, one acorn. Or possibly one very acorn-shaped rock. It is hard to say which.",
       "You pick up the acorn. It is a rock, a very good acorn-shaped one, and you put it back, with dignity.",
-      "You greet the cart. It rolls slightly, in a way that might be a nod and might be the slope.",
+      "You say “all aboard.” The cart considers the rubble at the end of the line and stays put.",
       "You kick the cart. It rolls an inch, as a courtesy, and stops."),
     hsp('pick','Pickaxe',[260,134,28,46],[272,184],
       "A pickaxe stuck in the floor, with a very small hat on top: a mining tradition, or somebody's idea of a coat rack. The hat is tiny and brown and is wearing it well.",
       "You try the pickaxe. It does not move, and neither, you understand, are you required to.",
-      "You greet the pickaxe. The hat tips, very slightly, in a draught.",
+      "The tiny hat does not answer. Its owner is evidently on a very long break.",
       "You consider kicking a pickaxe. This is a tool whose entire purpose is a very bad day for the thing it is used on."),
     hsp('sign','Mine sign',[34,38,56,26],[62,150],
       "A sign nailed to a beam: MULCH & SONS. HOLE IN THE GROUND. EST. LAST TUESDAY. CLAIM STAKED. KEEP OUT. (THE SONS ARE OUT.)",
@@ -2467,7 +2434,7 @@ ROOMS.mine={
     hsp('lamps','Lanterns',[84,50,22,32],[96,150],
       "Two lanterns, hung from the beams, burning with a steady, tidy yellow. Somebody is trimming the wicks. It is not you, and it is nobody you can see.",
       "You reach for a lantern. It is too high, and in any case the lantern, you suspect, is somebody's job.",
-      "You greet the lanterns. They flicker, in a way that suggests they have an opinion about who has been trimming them.",
+      "You ask who trims you. One lamp flickers toward the rubble, which is interesting.",
       "You do not kick a lantern in a wooden mine. You have, on the whole, a good survival instinct."),
     hsp('rails','Rails',[0,150,320,30],[100,172],
       "A pair of narrow iron rails, running from the rubble out into the tunnel and away. They have the air of rails that remember a great many trips, and are, in this particular case, nostalgic.",
@@ -2520,7 +2487,8 @@ function offer(id,text,price){
 function giveTea(){del('tea');S.f.gaveTea=1;pts(2,'gavetea');return 'You hand over the tin. Magnus takes it in his lips, very gently, and breathes in for a long time. '+Q_+'Smoke,'+Q2_+' he whispers. '+Q_+'Tar. Leather. The end of a very good fire.'+Q2_+' A pause. '+Q_+'I shall brew it later. I will be unbearable about it.'+Q2_;}
 function fnRoot(){
   var o=[];
-  if(!S.f.sparkle)o.push({t:'The map went blank and the compass spins. Can you fix it?',go:'compass'});
+  if(!S.f.sparkle&&S.f.fed)o.push({t:'Can you fix the compass now?',go:'fed2'});
+  else if(!S.f.sparkle)o.push({t:'The map went blank and the compass spins. Can you fix it?',go:'compass'});
   if(S.f.sparkle)o.push({t:'Which way to Misty Peak?',go:'peakdir'});
   o.push({t:'Who are you?',go:'who'});
   if(!S.f.sparkle)o.push({t:'You look tired.',go:'tired'});
@@ -2606,6 +2574,205 @@ var DLG={
     peakdir:{say:Q_+'The Peak? Easy. Go west. Or north. Whichever one has the big hill.'+Q2_+' She winces. '+Q_+'Actually, trust the compass. It is much better at this than I am. I am famous for it.'+Q2_,opts:[{t:'Thank you.',go:'start'}]}
   }}
 };
+/* ---------- Act Two: Descent Not Recorded (opens once the Peak is inked) ----------
+   Four puzzles, four different skills: knock (Boot), make night fall (lateral item use),
+   conduct the frogs (sequence), and answer from memory of the map (geography).
+   Every flag lives in S.f, so saves carry it, and every dialogue can be left and re-entered. */
+function act2(){return !!S.inked.peak}
+/* replace one verb (or item use) on an existing hotspot; fn returns undefined to keep the old reply */
+function patch(room,id,kind,key,fn){
+  ROOMS[room].hot.forEach(function(h){
+    if(h.id!==id)return;
+    var bag=h[kind]||(h[kind]={}),old=bag[key];
+    bag[key]=function(){var r=fn();if(r!==undefined)return r;if(old!==undefined)return val(old);
+      return kind==='v'?defv(key,h):'You try the '+nm(key)+' on the '+h.n.toLowerCase()+'. It is not that sort of problem.'};
+  });
+}
+
+/* 1. knock on the cave-in */
+patch('mine','rubble','v','boot',function(){
+  if(!act2()||S.f.home)return;
+  if(!S.f.knock){S.f.knock=1;pts(2,'knock');return "You boot the rubble three times. A long pause. Then, from far behind it: knock. Knock. KNOCK. A muffled voice follows. “Not this way! I have tried this way. Ask the owl.”"}
+  return "You knock again. “Still the OWL,” says the rubble, in Master Quill's marking-your-homework voice.";
+});
+
+/* 2. make night fall at the Owl Tree */
+patch('camp','line','v','hand',function(){
+  if(!act2()||S.f.sock)return;
+  S.f.sock=1;add('sock');pts(1,'sock');return "You unpeg the red sock. It is thick, opaque and the exact shape of a lantern cosy. You tell yourself this is what it was for.";
+});
+function hangSock(){
+  if(S.f.night)return "The lantern is already wearing a sock. One is the limit.";
+  if(!act2())return "You size up the lantern and the sock. There is no reason to plunge an owl into darkness. Yet.";
+  del('sock');S.f.night=1;pts(2,'night');delete thumbCache.owl;prepBG();
+  return "You lob the sock. It drops neatly over the lantern. The Owl Tree, which had been taking its daylight entirely from that one lamp, falls into night. Stars come out. Two large yellow eyes open. “FINALLY,” says the owl. “Office hours.”";
+}
+patch('owl','lantern','u','sock',hangSock);
+patch('owl','lantern','v','look',function(){if(S.f.night)return "The lantern, wearing one red sock. It glows like an embarrassed coal."});
+patch('owl','owl','v','look',function(){if(S.f.night)return "The owl, wide awake, eyes like two egg yolks, spectacles on. It has the air of someone with a queue, although you are the queue."});
+patch('owl','owl','v','talk',function(){if(S.f.night){startDialog('owl','start');return null}});
+
+/* 3. conduct the frog choir: soloist, latecomer, soloist, alto */
+var SONG=[1,3,1,2],FROGV={1:'soloist delivers a huge opening note',2:'alto comes in, solemnly flat',3:'latecomer blurts an answer'};
+function conduct(n){
+  if(!S.f.owlTold||S.f.sang)return;
+  var i=S.f.choir||0;
+  if(n!==SONG[i]){S.f.choir=n===SONG[0]?1:0;return "You point. The "+FROGV[n]+" in the wrong place and the choir collapses into coughing. The heron closes its eyes."+(S.f.choir?" The soloist, unbothered, begins again.":" From the top.")}
+  i++;S.f.choir=i;
+  if(i<SONG.length)return "You point, and the "+FROGV[n]+". ("+i+" of "+SONG.length+".) The heron does not wince, which is high praise.";
+  S.f.sang=1;pts(4,'choir');
+  return "The alto finishes the phrase, late and magnificent. For one full second the marsh is silent. Then, from the reeds, somebody applauds with two wet paws: an otter in a ferryman's cap. “Beautiful,” he sniffs. “Been waiting on that ending since spring. I'll be at the lake.”";
+}
+[1,2,3].forEach(function(n){patch('marsh','frog'+n,'v','hand',function(){return conduct(n)})});
+patch('marsh','heron','v','look',function(){
+  if(S.f.owlTold&&!S.f.sang)return "The heron is holding the score under one wing. You read it upside down: “SOLOIST opens. LATECOMER answers. SOLOIST again. ALTO, as ever, last.” Put a hand to each frog in turn to cue it.";
+});
+(function(){
+  var old=SC.marsh.props;
+  SC.marsh.props=function(t){
+    var list=old(t),done=S.f.sang?4:(S.f.choir||0);
+    if(done)list.push({y:301,fn:function(){for(var i=0;i<done;i++){var x=132+i*16,y=58+Math.round(Math.sin(t*3+i)*3);E(x,y+8,3,2,14);R(x+3,y-2,1,10,14);R(x+3,y-2,4,2,14)}}});
+    return list;
+  };
+})();
+
+/* 4. Bramwell the ferryman, and the far shore */
+function otterDraw(x,y,t){
+  var b=Math.round(Math.sin(t*0.9));y+=b;
+  E(x,y,7,9,6);E(x,y+3,4,5,14);E(x,y-12,6,5,6);E(x,y-10,3,2,7);R(x-3,y-14,1,2,0);R(x+2,y-14,1,2,0);R(x,y-11,1,1,0);
+  R(x-6,y-19,12,3,1);R(x-4,y-21,8,2,1);R(x-1,y-20,2,1,14);R(x-9,y-2,3,6,6);R(x+7,y-2,3,6,6);
+}
+function crossLake(){
+  if(!S.f.ferried){S.f.ferried=1;pts(2,'ferry')}
+  enterRoom('farshore',[150,170]);return S.last;
+}
+(function(){
+  var old=SC.lake.props;
+  SC.lake.props=function(t){var list=old(t);if(S.f.sang)list.push({y:131,fn:function(){otterDraw(128,122,t)}});return list};
+})();
+ROOMS.lake.hot.push({id:'otto',n:'Bramwell',r:[118,100,22,26],at:[124,150],show:function(){return !!S.f.sang},v:{
+  look:"Bramwell the ferryman: an otter in a peaked cap, sitting in his own boat as though he had never left it, and daring you to mention that he had.",
+  hand:"You offer your paw. He checks it for acorns, out of habit, and shakes it.",
+  talk:function(){startDialog('bramwell','start');return null},
+  boot:"You are about to get into a small boat with this otter over very deep water. You reconsider."}});
+patch('lake','boat','v','hand',function(){if(S.f.ferried)return crossLake();if(S.f.sang){startDialog('bramwell','start');return null}});
+patch('lake','boat','v','look',function(){if(S.f.sang)return "The little rowboat, now with a ferryman in it. He needs no oars. He has a tail."});
+
+SC.farshore={
+  bg:function(){
+    use(bgX);var r=rng(311),x,i;
+    R(0,0,W,200,0);ceilTeeth(312,8,0,24,46,17);
+    R(0,126,W,74,8);D(0,126,W,74,8,0);speck(313,110,0,128,320,200,[7,0,6,8]);
+    /* the landing and the black water below it */
+    R(0,184,W,16,1);D(0,184,W,16,1,0);for(i=0;i<22;i++){x=r()*320;R(x,186+r()*12,8+r()*14,1,9)}
+    /* one very large glowing mushroom, and a shelf of smaller ones */
+    R(262,78,10,62,7);E(267,76,36,16,5);ED(267,70,28,8,13,5);for(i=0;i<6;i++)E(244+i*9,74+(i%3)*4,2,1,15);
+    for(i=0;i<9;i++){x=14+i*13+r()*6;R(x,132-r()*10,2,10,7);E(x+1,128-r()*4,5,3,i&1?11:14)}
+  },
+  props:function(t){
+    var list=[{y:150,fn:function(){
+      /* the camp that was only meant to last four days: kettle, crate, chalk tally */
+      R(182,136,30,14,6);R(182,136,30,1,0);R(182,143,30,1,0);E(197,131,7,5,7);R(203,128,6,2,7);R(194,124,6,2,0);
+      for(var i=0;i<9;i++){R(96+i*5+(i>4?6:0),96,1,10,15)}Ln(94,104,118,98,15);
+    }},
+    {y:182,fn:function(){P([[24,180],[72,180],[66,192],[30,192]],6);R(24,179,48,2,14);otterDraw(48,176,t)}}];
+    if(!S.f.home)list.push({y:152,fn:function(){quillDraw(146,150,t)}});
+    return list;
+  },
+  fg:function(){}
+};
+function quillDraw(x,y,t){
+  R(x-7,y-22,14,20,5);R(x-7,y-22,14,2,13);R(x-6,y-2,5,3,0);R(x+1,y-2,5,3,0);
+  R(x-4,y-30,8,8,12);R(x-6,y-23,12,7,15);R(x-3,y-16,6,4,15);R(x-3,y-27,2,2,0);R(x+2,y-27,2,2,0);
+  R(x-8,y-32,16,2,2);R(x-5,y-37,10,5,2);R(x+6,y-10+Math.round(Math.sin(t*1.5)),5,5,15);
+}
+ROOMS.farshore={
+  name:"The Far Shore",short:"Far Shore",mx:3,my:-3,walk:{x0:3,x1:317,y0:140,y1:180},exits:[],
+  arrive:function(first){return S.f.home?"The Far Shore. A cold kettle, a chalk tally, and nobody who needs rescuing.":(first?"The Far Shore. A giant mushroom, a chalk tally that stopped at nine, and an old man in a mauve coat guarding a kettle. Master Quill looks up. “You're late,” he says, and then has to blow his nose for a long time.":"The Far Shore. Master Quill is still here, pretending he has not been watching for the boat.")},
+  hot:[
+    hsp('tally','Chalk tally',[92,92,44,18],[112,146],"Nine chalk strokes. Above them, crossed out: 4 DAYS.","You add a stroke out of politeness, then rub it off out of hope.","You count the strokes aloud. Quill says, “Don't.”","Boot and chalk. The tally survives; your toecap now says 1."),
+    hsp('kettle','Kettle',[184,120,32,30],[206,162],"A kettle with no tea, no fire and no prospects. He has been boiling it in his imagination.","Stone cold.","The kettle keeps its own counsel.","It rings like a small, disappointed bell."),
+    hsp('quill','Master Quill',[136,112,22,40],[126,160],
+      "Master Quill: thinner, beardier, and clutching a teacup with nothing in it. He surveyed the Vale from memory once. Nine days in the dark, and the memory has gone soft.",
+      "He accepts a hug the way a cat does.",
+      function(){startDialog('quill','start');return null},
+      "You do not boot your employer. You have thought about this before and reached the same answer."),
+    hsp('boat','Bramwell’s boat',[24,154,50,38],[80,176],"Bramwell, whittling, with the meter running.",
+      function(){enterRoom('lake',[130,166]);return S.last},"“Hop in when you like,” says Bramwell. (Use Hand on the boat.)","Never boot your only way home.")
+  ]
+};
+ROOMS.farshore.hot[2].show=function(){return !S.f.home};
+ROOM_IDS.push('farshore');
+
+/* Master Quill, home again */
+ROOMS.cottage.hot.push({id:'quillhome',n:'Master Quill',r:[264,116,22,42],at:[250,166],show:function(){return !!S.f.home},v:{
+  look:"Master Quill, home, in his own doorway, inspecting the teapot and then you.",
+  hand:"He hands you the teacup to wash. Things are back to normal.",
+  talk:function(){var L=["“The grove is a quarter inch too far east,” says Master Quill, holding your map. Then, much later: “Otherwise it is very good.”","“You inked the duck?” “I inked the pond. The duck is implied.” He thinks about this and signs the map.","“About my teapot.” You both look at the horizon for a while."];return L[(S.n++)%L.length]},
+  boot:"Absolutely not. You only just got him back."}});
+(function(){
+  var old=SC.cottage.props;
+  SC.cottage.props=function(t){var list=old(t);if(S.f.home)list.push({y:156,fn:function(){quillDraw(275,154,t)}});return list};
+  var night=SC.owl.props;
+  SC.owl.props=function(t){
+    var list=night(t);
+    if(S.f.night)list.push({y:97,fn:function(){E(180,70,3,3,14);E(192,70,3,3,14);R(180,70,1,1,0);R(192,70,1,1,0);E(256,62,8,9,4);R(252,70,12,3,12)}});
+    return list;
+  };
+  var sky=SC.owl.bg;
+  SC.owl.bg=function(){
+    sky();
+    if(!S||!S.f.night)return;
+    var r=rng(317),i;
+    /* darken everything, then hang stars and a moon over it */
+    for(var y=0;y<200;y++)for(var x=(y&1);x<320;x+=2)R(x,y,1,1,y<108?1:0);
+    for(i=0;i<40;i++)R(r()*320,r()*60,1,1,i&1?15:14);
+    E(70,30,12,12,15);E(76,27,10,10,1);
+  };
+})();
+
+/* the ending */
+function finale2(){
+  S.dlg=null;renderDlg();S.f.home=1;pts(5,'home');delete thumbCache.cottage;
+  enterRoom('cottage',[240,168]);S.over=true;
+  $('endtitle').textContent='DESCENT RECORDED';
+  $('endtext').textContent='Bramwell rows. Master Quill narrates the route incorrectly and you correct him twice. At the cottage he studies your map for a very long time, takes out his own pen, and adds one line beneath the plaque entry in his notebook: DESCENT RECORDED BY W., CARTOGRAPHER. Not apprentice. Then he finds the teapot. Score: '+S.score+' of '+MAXS+'.'+(S.score<MAXS?' A few points are still lying around.':' That is every point there is.');
+  $('endcard').hidden=false;
+  return 'Home. Master Quill is safe, and you have a new job title.';
+}
+
+/* ---------- dialogue ---------- */
+DLG.owl={name:'the Owl',nodes:{
+  start:{say:'“Question,” says the owl, “singular. I bill by the plural.”',opts:[
+    {t:'Where is Master Quill?',go:'where'},{t:'Who?',go:'who'},{t:'Goodbye.'}]},
+  who:{say:'The owl removes its spectacles. “That,” it says, “is MY line.”',opts:[{t:'Sorry. A real question.',go:'start'}]},
+  where:{
+    enter:function(){if(!S.f.owlTold){S.f.owlTold=1;pts(1,'owlTold')}},
+    say:'“Under the hill, the wrong side of a great deal of rock. Go round: across Lantern Lake. The ferryman is at the marsh and will not leave until the frogs FINISH a phrase, which they never have. The heron holds the score. Somebody with hands should conduct.”',
+    opts:[{t:'Frogs. Right.',go:'start'},{t:'Goodnight.'}]}
+}};
+DLG.bramwell={name:'Bramwell',nodes:{
+  start:{say:'“Far shore? There is an old gent over there who keeps shouting about tea. Fare is one finished song, and you are paid up.”',opts:[
+    {t:'Take me across.',do:crossLake},{t:'Why did you leave your post?',go:'why'},{t:'Not yet.'}]},
+  why:{say:'“Went to hear the end of a tune. Back at five. It has been five several times.”',opts:[{t:'Fair.',go:'start'}]}
+}};
+function quillWrong(){return 'Master Quill shuts his eyes. “No. If that were so I would be home by now. Again, from the start.”'}
+function quizNode(text,right,wrongA,wrongB,next,slot){
+  var o=[{t:wrongA,do:quillWrong,go:'q1'},{t:wrongB,do:quillWrong,go:'q1'}];
+  o.splice(slot,0,{t:right,go:next});o.push({t:'Let me check my map first.'});
+  return {say:text,opts:o};
+}
+DLG.quill={name:'Master Quill',nodes:{
+  start:{say:function(){return S.f.quizzed?'“Well? Home.”':'“I cannot walk out on a route I cannot see, and I have lost the picture. You drew the Vale. Tell it back to me.”'},
+    opts:function(){return S.f.quizzed?[{t:'Walk him home.',do:finale2},{t:'In a moment.'}]:[{t:'Ask me.',go:'q1'},{t:'What happened to you?',go:'what'},{t:'In a moment.'}]}},
+  what:{say:'“A shortcut. It was going to take four days off the survey. It has added nine.” He looks into the empty cup. “Do not write that down.”',opts:[{t:'I see.',go:'start'}]},
+  q1:quizNode('“At the Crossroads. I go north. Where am I?”','The Fairy Ring.','Squirrel Grove.','Moose Bridge.','q2',1),
+  q2:quizNode('“Good. South of Mill Pond?”','The Reed Marsh.','The Gnome Garden.','The Waterfall.','q3',2),
+  q3:quizNode('“Last one. I am at the Waterfall and I walk east.”','The Owl Tree.','Fox Hollow.','The Birch Trail.','done',0),
+  done:{enter:function(){S.f.quizzed=1;pts(4,'quiz')},
+    say:'He is silent for some time. “Yes,” he says quietly. “That is exactly where they are.” He stands, knees first, and picks up the kettle.',
+    opts:[{t:'Walk him home.',do:finale2},{t:'In a moment.'}]}
+}};
 
 /* ---------- verbs, registry, dialogue, compass, map ---------- */
 var REDUCED=false;try{REDUCED=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)}catch(e){}
@@ -2623,7 +2790,13 @@ function hotAt(x,y){
   for(var i=hs.length-1;i>=0;i--){var h=hs[i];if(h.show&&!h.show())continue;var r=rectOf(h);if(x>=r[0]&&x<r[0]+r[2]&&y>=r[1]&&y<r[1]+r[3])return h}
   return null;
 }
-function perform(verb,h){var v=h.v&&h.v[verb];var out=v!==undefined?val(v):defv(verb,h);if(out)say(out)}
+var PATHDIR={pathn:'N',paths:'S',pathe:'E',pathw:'W'};
+function perform(verb,h){
+  if(verb!=='look'&&PATHDIR[h.id]){
+    var ex=ROOMS[S.room].exits.filter(function(e){return e.side===PATHDIR[h.id]})[0];
+    if(ex){var p=exitTarget(ex,(ex.a+ex.b)/2,(ex.a+ex.b)/2);say('Off you go.');walkTo(p[0],p[1]);return}
+  }
+  var v=h.v&&h.v[verb];var out=v!==undefined?val(v):defv(verb,h);if(out)say(out)}
 function useOn(item,h){
   var u=h.u&&h.u[item],out;
   if(u!==undefined)out=val(u);
@@ -2678,7 +2851,14 @@ function stages(){return [
   {done:function(){return S.f.bell},goal:function(){return 'bridge'},here:function(){return 'The needle swings toward the moose, then away, then back. Something would have to surprise him.'},there:function(d){return 'The needle leans '+DIRW[d]+', toward a long, low sigh.'}},
   {done:function(){return S.f.wokeF},goal:function(){return 'fairy'},here:function(){return 'The needle quivers at the sleeping fairy. Something loud would help.'},there:function(d){return 'The needle leans '+DIRW[d]+', toward a faint and tired glow.'}},
   {done:function(){return S.f.sparkle},goal:function(){return 'fairy'},here:function(){return has('cone')?'The needle points at Fennel, and then at your pack. She is hungry.':'The needle points at Fennel and sighs. She needs something sweet.'},there:function(d){return 'The needle leans '+DIRW[d]+', toward a faint and tired glow.'}},
-  {done:function(){return S.over},goal:function(){return 'peak'},here:function(){return 'The needle holds perfectly still. Whatever you came here for, you can ink it. Quill, map, summit.'},there:function(d){return 'The needle is steady now. It leans '+DIRW[d]+', toward the Peak.'}}
+  {done:function(){return S.inked.peak},goal:function(){return 'peak'},here:function(){return 'The needle holds perfectly still. Whatever you came here for, you can ink it. Quill, map, summit.'},there:function(d){return 'The needle is steady now. It leans '+DIRW[d]+', toward the Peak.'}},
+  {done:function(){return S.f.knock||S.f.owlTold},goal:function(){return 'mine'},here:function(){return 'The needle taps against the glass, three times, pointing at the rubble. It would like you to use your boot.'},there:function(d){return 'The needle leans '+DIRW[d]+' and ticks, like someone knocking underground.'}},
+  {done:function(){return S.f.night||S.f.sock},goal:function(){return 'camp'},here:function(){return 'The needle points at the clothesline, and will not be argued with.'},there:function(d){return 'The needle leans '+DIRW[d]+'. The owl only talks at night, and something that way could cover a light.'}},
+  {done:function(){return S.f.night},goal:function(){return 'owl'},here:function(){return 'The needle swings from your sock to the lantern and back.'},there:function(d){return 'The needle leans '+DIRW[d]+', toward a lantern that is making it far too bright to think.'}},
+  {done:function(){return S.f.owlTold},goal:function(){return 'owl'},here:function(){return 'The needle points at the owl. It is finally open for business.'},there:function(d){return 'The needle leans '+DIRW[d]+', toward office hours.'}},
+  {done:function(){return S.f.sang},goal:function(){return 'marsh'},here:function(){return 'The needle beats time. The heron has the music.'},there:function(d){return 'The needle leans '+DIRW[d]+', toward an unfinished song.'}},
+  {done:function(){return S.f.quizzed},goal:function(){return S.room==='farshore'?'farshore':'lake'},here:function(){return S.room==='farshore'?'The needle points at Master Quill and stays there.':'The needle points across the water. There is a ferryman for that.'},there:function(d){return 'The needle leans '+DIRW[d]+', toward deep water.'}},
+  {done:function(){return S.f.home},goal:function(){return 'farshore'},here:function(){return 'The needle points at Master Quill. Talk to him.'},there:function(d){return 'The needle leans '+DIRW[d]+', toward the lake. Somebody is waiting.'}}
 ]}
 function hint(){
   var st=stages(),s=null,i;
@@ -2686,6 +2866,9 @@ function hint(){
   if(!s)return {ang:0,text:'The needle points calmly at the cottage, then shrugs. There is nothing left to find, and it knows it.'};
   if(s.free)return {ang:null,text:s.free};
   var g=s.goal(),r=S.room;
+  if(g!==r&&r==='farshore')return {ang:null,text:'The needle points at the boat. That is the only way anywhere from here.'};
+  if(g==='farshore'&&r!==g)g='lake';
+  if(g===r&&g==='lake'&&s.goal()==='farshore')return {ang:null,text:'The needle points across the water.'};
   if(g===r)return {ang:null,text:s.here()};
   var d=path(r,g).d;
   return {ang:DIRANG[d],text:s.there(d)};
@@ -2735,17 +2918,35 @@ function plainStages(){return [
    a:function(){return 'Wake the fairy with the bell.'},
    b:function(){return 'The Fairy Ring is north of the Crossroads. Click the bell in your pack, then click the sleeping fairy.'}},
   {done:function(){return S.f.sparkle},
-   a:function(){return has('cone')?'Feed Fennel the pinecone.':'Fennel needs something sweet.'},
-   b:function(){return has('cone')?'Click the sap pinecone in your pack, then click Fennel. Then ask her to fix the compass.':'Buy the pinecone cache from Hazel in Squirrel Grove (3 acorns), then bring it to Fennel.'}},
-  {done:function(){return S.over},
+   a:function(){return S.f.fed?'Talk to Fennel and ask her to fix the compass.':has('cone')?'Feed Fennel the pinecone.':'Fennel needs something sweet.'},
+   b:function(){return S.f.fed?'Use Talk on Fennel in the Fairy Ring, then choose the compass question.':has('cone')?'Click the sap pinecone in your pack, then click Fennel. Then ask her to fix the compass.':'Buy the pinecone cache from Hazel in Squirrel Grove (3 acorns), then bring it to Fennel.'}},
+  {done:function(){return S.inked.peak},
    a:function(){return 'Go to Misty Peak and ink the map.'},
-   b:function(){return 'Misty Peak is west of the Fairy Ring (or north of Moose Bridge, now that Magnus has moved). Click the feather in your pack, then click the map.'}}
+   b:function(){return 'Misty Peak is west of the Fairy Ring (or north of Moose Bridge, now that Magnus has moved). Click the feather in your pack, then click the map.'}},
+  {done:function(){return S.f.knock||S.f.owlTold},
+   a:function(){return 'Someone is knocking under Fox Hollow.'},
+   b:function(){return 'Go through the fox\'s door to his burrow, take the back tunnel to the Old Quartz Mine, and use Boot on the cave-in.'}},
+  {done:function(){return S.f.night},
+   a:function(){return 'The owl only talks at night. Make some.'},
+   b:function(){return has('sock')?'Click the red sock in your pack, then click the lantern at the Owl Tree.':'Take the sock from the clothesline at the Camp (south of the Tall Pines) with Hand.'}},
+  {done:function(){return S.f.owlTold},
+   a:function(){return 'Ask the owl about Master Quill.'},
+   b:function(){return 'Use Talk on the owl at the Owl Tree.'}},
+  {done:function(){return S.f.sang},
+   a:function(){return 'Help the frog choir finish.'},
+   b:function(){return 'At the Reed Marsh (south of Mill Pond), Look at the heron to read the score. Then use Hand on the frogs: the one on the left pad, the one on the boardwalk, the left one again, then the one on the right.'}},
+  {done:function(){return S.f.ferried},
+   a:function(){return 'Cross Lantern Lake.'},
+   b:function(){return 'Talk to Bramwell, the otter in the rowboat at Lantern Lake (north of Glowcap Cavern).'}},
+  {done:function(){return S.f.home},
+   a:function(){return S.f.quizzed?'Talk to Master Quill and walk him home.':'Help Master Quill remember the Vale.'},
+   b:function(){return 'Talk to him on the Far Shore. His questions are about which screen lies next to which. Your map has the answers.'}}
 ]}
 var hintMemo={k:-1,n:0};
 function plainHint(){
   var st=plainStages(),i;
   for(i=0;i<st.length;i++){if(!st[i].done())break}
-  if(i>=st.length)return {k:99,a:'The main story is done.',b:'For more points, use the feather on the map in each screen to ink it (the map shows what is left). The woods, the orchard, the marsh, the grotto behind the waterfall and the caves under Fox Hollow are all there to explore.'};
+  if(i>=st.length)return {k:99,a:'Both stories are done.',b:'For more points, use the feather on the map in each screen to ink it (the map shows what is left). The woods, the orchard, the marsh, the grotto behind the waterfall and the caves under Fox Hollow are all there to explore.'};
   return {k:i,a:st[i].a(),b:st[i].b()};
 }
 function showHint(){
@@ -2774,6 +2975,7 @@ var INKMSG={
   burrow:"You ink in the Fox's Burrow: a round room, an armchair, and a very small shelf of acorn caps. The ink goes on tidily. It has been told to.",
   cavern:'You ink in Glowcap Cavern. The ink glows faintly in the shape of mushrooms. You did not ask it to.',
   lake:'You ink in Lantern Lake: a very large black oval, with one small yellow dot for the lantern. The map seems to find it restful.',
+  farshore:'You ink in the Far Shore: a mushroom, a kettle and a short tally. You leave room for a man to be rescued from it.',
   mine:'You ink in the Old Quartz Mine: two rails, a cart, and a pile of rubble marked NOT YET. You do not argue.',
   camp:'You ink in the Camp: a tent, a ring of stones and a note that reads OCCUPIED (BY SPIDERS). The map seems pleased with that.'
 };
@@ -2800,7 +3002,8 @@ function combine(a,b){
 function finale(){
   pts(5,'finale');S.over=true;
   var n=ROOM_IDS.filter(function(k){return S.inked[k]}).length;
-  $('endtext').textContent='The quill touches the paper and the map takes over, drawing itself faster than you can follow: a fence, a pond, a grove, a very specific moose. Thistlewick Vale is back, with its edges where they belong, and the compass settles on the cottage as if home were the point all along. Master Quill is still missing, and the plaque did say DESCENT NOT RECORDED, but you are the one with the quill. Score: '+S.score+' of '+MAXS+'. Places inked: '+n+' of '+ROOM_IDS.length+'.'+(S.score<MAXS?' There are still points lying around out there.':' That is every point there is.');
+  $('endtitle').textContent='THE VALE IS DRAWN';
+  $('endtext').textContent='The quill touches the paper and the map takes over, drawing itself faster than you can follow: a fence, a pond, a grove, a very specific moose. Thistlewick Vale is back, with its edges where they belong, and the compass settles on the cottage as if home were the point all along. Master Quill is still missing, and the plaque did say DESCENT NOT RECORDED, and you are the one with the quill. Score: '+S.score+' of '+MAXS+'. Places inked: '+n+' of '+(ROOM_IDS.length-1)+'. ACT TWO: as the last line dries, something knocks, deep under Fox Hollow. Choose KEEP LOOKING.';
   $('endcard').hidden=false;
 }
 

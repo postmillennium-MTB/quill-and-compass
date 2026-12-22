@@ -1,7 +1,6 @@
 
 /* ---------- the woods: Birch Trail, Tall Pines, Fox Hollow, Owl Tree, the Camp ---------- */
 /* a loop: Squirrel Grove > Birch Trail > Owl Tree > Waterfall, with the Pines, Fox Hollow and the Camp off to the east */
-var NOPICK="You cannot pick up a path. People have tried.";
 ROOMS.birch={
   name:"Birch Trail",short:"Birch Trail",mx:3,my:1,walk:WALK,
   arrive:function(first){return first?"Birch Trail. A pale avenue of birches, all of them in yellow, all of them dropping leaves with the unhurried air of a profession. The path runs east and west, and a narrower one climbs north.":"Birch Trail. The leaves are falling in the same pattern as before, which is either choreography or a lack of imagination."},
@@ -25,17 +24,14 @@ ROOMS.birch={
     {id:'shrooms',n:'Mushrooms',r:[256,148,28,22],at:[270,178],v:{
       look:"A small cluster of toadstools in red and pink. They look edible and are probably very much not.",
       hand:"You reach for a mushroom and think of every warning anyone has ever given you. You take your hand back.",
-      talk:"You greet the mushrooms. They are not a talking kind of mushroom.",
-      boot:"You consider kicking the toadstools. They look back at you, in a way that feels like a dare."}},
+      talk:"One mushroom is slightly taller than it was when you started the sentence. You stop the sentence.",
+      boot:"Spores travel. So would you, to a doctor. You leave them."}},
     {id:'pathw',n:'Path west',r:[0,146,20,40],at:[10,170],v:{
-      look:"The path west leads back to Squirrel Grove, where somebody is always counting.",
-      hand:NOPICK}},
+      look:"The path west leads back to Squirrel Grove, where somebody is always counting."}},
     {id:'pathe',n:'Path east',r:[298,146,22,40],at:[308,170],v:{
-      look:"The path east slides into a darker, taller, pinier part of the woods.",
-      hand:NOPICK}},
+      look:"The path east slides into a darker, taller, pinier part of the woods."}},
     {id:'pathn',n:'Path north',r:[184,104,36,46],at:[200,150],v:{
-      look:"A narrower path climbs north, toward something marked OWL on a very confident arrow.",
-      hand:NOPICK}}
+      look:"A narrower path climbs north, toward something marked OWL on a very confident arrow."}}
   ]
 };
 
@@ -47,13 +43,13 @@ ROOMS.pines={
     {id:'pinesall',n:'Pine trees',r:[0,30,320,100],at:[160,150],v:{
       look:"Tall, dark, extremely vertical pines. They have been growing in a straight line for a very long time and are not about to start asking questions.",
       hand:"You pat a pine. You get sap on your hand. It will be on your hand for the rest of the week.",
-      talk:"You greet the pines. They sigh in the wind, which is quite a lot of sigh for such tall trees.",
+      talk:"You shout “TIMBER” for fun. Every pine flinches. That was unkind.",
       boot:"You kick a pine. The pine does not move. You will be feeling this for a while."}},
     {id:'bigpinel',n:'Big pine',r:[0,30,48,140],at:[56,176],v:{
       look:"An old, wide pine, with a trunk a family could picnic behind. Several families already have.",
       hand:"You lay a hand on the bark. It is warm, rough, and about three hundred years older than you.",
       talk:"You tell the pine your problems. It says nothing. It is, honestly, the best listener you have met.",
-      boot:"You consider kicking a tree that has seen three centuries. You thank it for its service instead."}},
+      boot:"Three hundred rings of growth against one boot. You concede on points."}},
     {id:'bigpiner',n:'Big pine',r:[282,24,38,150],at:[290,180],v:{
       look:"A second big pine, on the east edge, standing guard over a bend in the path that ends in more pines.",
       hand:"You pat the pine. It does not mind, and does not say so either.",
@@ -63,21 +59,18 @@ ROOMS.pines={
       look:"A weatherproof box on a post, with a pencil on a string: TRAIL REGISTER. SIGN IN, SIGN OUT. Most entries are dull. One, in a careful, slanted hand: M. QUILL. DESTINATION: THE PEAK. EXPECTED BACK: BEFORE THE KETTLE. The date has been rubbed out by a thumb.",
       hand:"You sign in: W. (APPRENTICE). Under REASON FOR VISIT you write CARTOGRAPHY. Under EXPECTED BACK you write: EVENTUALLY.",
       talk:"You read the register aloud. The pines listen, like a very tall audience.",
-      boot:"You do not kick the register. It contains names. It is practically a legal document."}},
+      boot:"Vandalising the register would mean adding it to the register. You see the problem."}},
     {id:'log',n:'Fallen log',r:[58,148,40,18],at:[78,176],v:{
       look:"A fallen pine, comfortably rotting, with a small, hopeful mushroom growing from it. It makes a good seat for someone who is not in a hurry.",
       hand:"You pat the log. It is damp and permanent, like an opinion.",
-      talk:"You greet the log. It has fallen, and, as a result, has no comment.",
+      talk:"You ask how the fall was. Too soon.",
       boot:"You kick the log. A small beetle emerges to complain."}},
     {id:'pathw',n:'Path west',r:[0,148,22,40],at:[10,172],v:{
-      look:"The path west leads back to the bright birches, and, eventually, to Squirrel Grove.",
-      hand:NOPICK}},
+      look:"The path west leads back to the bright birches, and, eventually, to Squirrel Grove."}},
     {id:'pathn',n:'Path north',r:[248,104,36,46],at:[266,152],v:{
-      look:"The path north climbs toward a patch of light and a faint smell of fox. Possibly fox.",
-      hand:NOPICK}},
+      look:"The path north climbs toward a patch of light and a faint smell of fox. Possibly fox."}},
     {id:'paths',n:'Path south',r:[124,176,76,24],at:[160,184],v:{
-      look:"The path south drops toward a clearing where someone left their things.",
-      hand:NOPICK}}
+      look:"The path south drops toward a clearing where someone left their things."}}
   ]
 };
 
@@ -89,7 +82,7 @@ ROOMS.fox={
     {id:'hill',n:'Hill',r:[150,48,170,86],at:[200,150],v:{
       look:"A round green hill, with a den in it. It has the lived-in look of a place that has been lived in by someone who does not tidy.",
       hand:"You pat the hill. It is warm in the sun, and slightly alive with ants.",
-      talk:"You greet the hill. The hill has a resident and the resident is asleep.",
+      talk:"The hill says nothing, but someone inside it snores in two syllables: “chas-ing.”",
       boot:"You kick the hill. It remains a hill. The ants take notes."}},
     {id:'den',n:'Den',r:[236,96,52,36],at:[250,150],v:{
       look:"A neat round door in the hillside, framed with roots. Inside it is dark, tidy, and slightly warm. A very small mat reads: WIPE YOUR PAWS.",
@@ -104,19 +97,17 @@ ROOMS.fox={
     {id:'log',n:'Fallen log',r:[24,148,66,20],at:[58,174],v:{
       look:"A long mossy log with a small fern growing out of it. A very small, very green bench for a very small, very green meeting.",
       hand:"You pat the log. The fern bobs politely.",
-      talk:"You greet the log. The fern waves.",
+      talk:"You appear to have interrupted the fern's meeting. You are not on the agenda.",
       boot:"You kick the log. A grumpy beetle stomps out, glares at you, and goes back in."}},
     {id:'ferns',n:'Ferns',r:[272,160,46,30],at:[290,190],v:{
       look:"A cluster of lush green ferns. They look like they are getting ready to unfurl something.",
       hand:"You brush the ferns. They tickle, and then they tickle back.",
-      talk:"You greet the ferns. They bow, slightly.",
+      talk:"One frond uncurls an inch while you speak. In fern, that is a standing ovation.",
       boot:"You kick the ferns. They sway in a way that suggests quiet judgement."}},
     {id:'paths',n:'Path south',r:[124,176,80,24],at:[160,184],v:{
-      look:"The path south returns to the Pines and their rationed light.",
-      hand:NOPICK}},
+      look:"The path south returns to the Pines and their rationed light."}},
     {id:'pathw',n:'Path west',r:[0,148,22,34],at:[10,166],v:{
-      look:"The path west winds back toward a large hollow tree with a lantern. Someone is probably sleeping there.",
-      hand:NOPICK}}
+      look:"The path west winds back toward a large hollow tree with a lantern. Someone is probably sleeping there."}}
   ]
 };
 
@@ -138,7 +129,7 @@ ROOMS.owl={
     {id:'ladder',n:'Ladder',r:[156,84,26,62],at:[168,154],v:{
       look:"A ladder leaning against the tree. Each rung has been labelled in tiny letters: NO. NO. NO. MAYBE. NO.",
       hand:"You test the ladder. It wobbles in a way that has already made its decision.",
-      talk:"You greet the ladder. It creaks, politely, but not in a way that suggests agreement.",
+      talk:"You ask if it will hold. It points you to rung four: MAYBE.",
       boot:"You kick the ladder. It rattles, and the owl's eye twitches. You stop."}},
     {id:'lantern',n:'Lantern',r:[248,38,18,32],at:[240,152],v:{
       look:"A brass lantern hanging from a bough, lit, even in the daytime. It flickers at intervals, as if embarrassed.",
@@ -153,17 +144,14 @@ ROOMS.owl={
     {id:'pellets',n:'Pellets',r:[110,156,52,14],at:[134,176],v:{
       look:"A tidy row of owl pellets, each labelled with a tiny tag: MOUSE, VOLE, BEETLE, UNKNOWN (REGRETTABLE).",
       hand:"You decline to touch the pellets. They are for research, and the owl does not seem to have invited you to join.",
-      talk:"You greet the pellets. They are, thankfully, not talkative.",
+      talk:"You offer condolences to the vole. It seems the decent thing.",
       boot:"You kick at the pellets. They roll a little, and a label drops off. Someone is going to be very annoyed."}},
     {id:'pathw',n:'Path west',r:[0,148,22,38],at:[10,168],v:{
-      look:"The path west follows the sound of falling water, round to the Waterfall.",
-      hand:NOPICK}},
+      look:"The path west follows the sound of falling water, round to the Waterfall."}},
     {id:'pathe',n:'Path east',r:[298,148,22,38],at:[308,168],v:{
-      look:"The path east leads toward a sunny hill, where, from the smell of it, someone is sleeping off a morning.",
-      hand:NOPICK}},
+      look:"The path east leads toward a sunny hill, where, from the smell of it, someone is sleeping off a morning."}},
     {id:'paths',n:'Path south',r:[160,176,70,24],at:[196,184],v:{
-      look:"The path south drops back into the Birch Trail, in a shower of yellow leaves.",
-      hand:NOPICK}}
+      look:"The path south drops back into the Birch Trail, in a shower of yellow leaves."}}
   ]
 };
 
@@ -180,12 +168,12 @@ ROOMS.camp={
     {id:'fire',n:'Fire ring',r:[140,128,40,30],at:[160,170],v:{
       look:"A ring of stones around a mostly cold fire, with a small iron pot on a tripod. A thin thread of smoke says that someone was here very recently, or that the fire is an optimist.",
       hand:"You hold a hand near the embers. Warm, but not warm enough to be anyone's fault.",
-      talk:"You greet the fire. It crackles. It is not a conversation, but it is a start.",
+      talk:"A log shifts and sends up one spark. Whoever built this fire banked it to last a long absence.",
       boot:"You kick at the stones. One rolls. You put it back, before it becomes a lesson."}},
     {id:'logl',n:'Log seat',r:[98,156,40,16],at:[118,180],v:{
       look:"A log, arranged for sitting, with a cushion of moss that has been sat on so long it has learned the shape of the sitter.",
       hand:"You sit on the log. It is surprisingly comfortable. You stand up before it gets ideas.",
-      talk:"You greet the log. A leaf falls from it, which is the best a log can do.",
+      talk:"You tell the moss a secret. Moss grows over everything eventually, so it is safe.",
       boot:"You kick the log. It is firmer than it looks."}},
     {id:'logr',n:'Log seat',r:[188,158,40,16],at:[208,180],v:{
       look:"A second log, facing the fire, with a single teacup resting on it. The cup is cold. A small label says: PLEASE LEAVE FOR MASTER.",
@@ -195,7 +183,7 @@ ROOMS.camp={
     {id:'line',n:'Clothesline',r:[228,98,76,58],at:[262,166],v:{
       look:"A clothesline stretched between two poles, with exactly one sock on it. The sock is red, and has been there long enough to feel at home.",
       hand:"You touch the sock. It is dry, stiff and quite resigned. You leave it where it hangs.",
-      talk:"You greet the sock. The sock does not say a thing. It is a sock.",
+      talk:"You ask where the other sock is. It is a painful subject and nobody on the line will discuss it.",
       boot:"You kick the pole. The sock swings, once, with grim composure."}},
     {id:'sign',n:'Sign',r:[178,116,56,24],at:[200,162],v:{
       look:"CAMPSITE. OCCUPIED. Underneath, in smaller letters: PLEASE DO NOT FEED THE OCCUPANTS. Beneath that, smaller still, in red: THEY KNOW.",
@@ -203,8 +191,7 @@ ROOMS.camp={
       talk:"You read the sign aloud. The tent flap trembles, just slightly.",
       boot:"You kick the sign post. A small voice from the tent says: “Rude.”"}},
     {id:'pathn',n:'Path north',r:[132,98,70,50],at:[165,140],v:{
-      look:"The path north climbs back toward the Pines and their rationed light.",
-      hand:NOPICK}}
+      look:"The path north climbs back toward the Pines and their rationed light."}}
   ]
 };
 

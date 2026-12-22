@@ -60,7 +60,7 @@ body{background:var(--k);color:var(--white);font-family:var(--f-body);font-size:
 .cell.ink{padding:0;display:block}
 .cell .th{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
 .cell .nm{position:absolute;left:0;right:0;bottom:0;background:var(--k);color:var(--white);font:400 16px/1.05 var(--f-body);padding:2px 4px;text-align:left}
-@media (max-width:560px){#mapview{position:fixed;inset:0;z-index:15;padding:12px}.cell{font-size:12px;overflow-wrap:break-word;padding:1px}.cell .nm{font-size:12px;padding:1px 3px;overflow-wrap:break-word}#mapview .in{padding:8px}}
+@media (max-width:560px){#mapview{position:fixed;inset:0;z-index:15;padding:12px}.cell{font-size:12px;overflow-wrap:break-word;padding:1px;aspect-ratio:4/5}.cell .nm{font-size:12px;padding:1px 3px;overflow-wrap:break-word}#mapview .in{padding:8px}}
 .opts{display:grid;gap:6px}
 .opt{font-family:var(--f-body);font-size:23px;line-height:1.1;text-align:left;color:var(--k);background:var(--lgray);border:3px solid;border-color:var(--white) var(--dgray) var(--dgray) var(--white);padding:8px 12px;min-height:44px;cursor:pointer;touch-action:manipulation}
 .opt b{font-family:var(--f-display);font-size:9px;font-weight:400;color:var(--blue);margin-right:12px}
@@ -89,7 +89,7 @@ body{background:var(--k);color:var(--white);font-family:var(--f-body);font-size:
 <body>
 
 <main class="game" id="game">
-  <header class="menu"><h1>THE QUILL AND THE COMPASS</h1><div class="mright"><span class="score">Score: <span id="score">0</span> of 61</span><button class="btn menubtn" id="hintbtn" aria-label="Hint: what should I do next?">HINT</button><button class="btn menubtn" id="menubtn" aria-label="Save and load menu">SAVE / LOAD</button></div></header>
+  <header class="menu"><h1>THE QUILL AND THE COMPASS</h1><div class="mright"><span class="score">Score: <span id="score">0</span> of 83</span><button class="btn menubtn" id="hintbtn" aria-label="Hint: what should I do next?">HINT</button><button class="btn menubtn" id="menubtn" aria-label="Save and load menu">SAVE / LOAD</button></div></header>
   <div class="stage">
     <canvas id="cv" width="320" height="200" role="img" aria-label="Game scene"></canvas>
     <section id="mapview" class="ov" hidden aria-label="Map of Thistlewick Vale">
@@ -120,8 +120,8 @@ body{background:var(--k);color:var(--white);font-family:var(--f-body);font-size:
         </div>
       </div>
     </section>
-    <section id="endcard" class="ov" hidden aria-label="End of prototype">
-      <h2>THE VALE IS DRAWN</h2>
+    <section id="endcard" class="ov" hidden aria-label="End of the story">
+      <h2 id="endtitle">THE VALE IS DRAWN</h2>
       <p id="endtext"></p>
       <div class="row2">
         <button class="btn" id="endkeep">KEEP LOOKING</button>
@@ -141,6 +141,6 @@ body{background:var(--k);color:var(--white);font-family:var(--f-body);font-size:
   <div class="cap">PACK</div>
   <div id="inv" class="row" role="group" aria-label="Inventory"></div>
   <p class="help">Tap bare ground to walk, or use the arrow keys. Walk off the edge of the screen to go to the next one. Tap a verb, then tap something in the scene. Tap an item in your pack to use it on the scene, or tap a second item to combine the two. Choose Talk, then tap a character to start a conversation. With a mouse: right-click cycles verbs, keys 1 to 4 pick them (or pick replies while talking), M opens the map, C reads the compass, H or the HINT button says plainly what to do next, Esc opens the save menu. The game autosaves in this browser.</p>
-  <p class="help">Prototype 0.6: 21 screens including a woods trail, an orchard, a marsh, an enchanted grotto and a cave system under Fox Hollow, 3 characters to talk to, one ending, autosave and save codes. 16 EGA colors, 320 by 200.</p>
+  <p class="help">Version 0.7: two acts, 22 screens including a woods trail, an orchard, a marsh, an enchanted grotto and a cave system under Fox Hollow, characters to talk to, autosave and save codes. 16 EGA colors, 320 by 200.</p>
 </main>
 <script>
