@@ -13,7 +13,7 @@ function gardenArrive(){
 
 ROOMS.cottage={
   name:"Master Quill's cottage",walk:{x0:3,x1:317,y0:128,y1:186},start:[300,160],
-  arrive:function(first){return first?"Thistlewick Vale, morning. The Great Map is blank, the compass is spinning, and Master Quill has been gone nine days. You are Wren, apprentice. This is, technically, your problem.":"Home. The cottage looks exactly as helpful as you left it."},
+  arrive:function(first){return first?"Outside. The Vale is still here, which is more than can be said for the map. There is a note on your front door.":"Home. The cottage looks exactly as helpful as you left it."},
   exits:[{side:'W',a:128,b:190,to:'garden'},{side:'N',a:50,b:100,to:'grove'}],
   hot:[
     {id:'cottage',n:'Cottage',r:[198,36,122,98],at:[232,152],v:{
@@ -34,34 +34,18 @@ ROOMS.cottage={
       boot:"You kick the barrel. It sloshes at you smugly.",
       talk:"You speak into the barrel to hear yourself sound important. You sound like a bucket."},
       u:{tea:"You consider brewing tea with the rain. The rain would take it personally.",jar:"You scoop some rain into the jar, then pour it back. You cannot think of a reason."}},
-    {id:'tea',n:'Tea tin',r:[99,122,13,11],at:[106,164],show:function(){return !S.f.tea},v:{
-      look:ITEMLOOK.tea,
-      hand:function(){return take('tea','tea',1,"You take the tea. Master Quill will never know. And if he does, he will understand. Probably.")}}},
     {id:'table',n:'Drafting table',r:[148,132,56,26],at:[176,164],v:{
-      look:"Master Quill's drafting table. Ink stains, pencil shavings and a teacup ring that is no longer allowed to be discussed.",
+      look:"The outdoor table, for days with good light. Today's light is going to waste.",
       hand:"It is a table. You are neither strong enough nor interested enough.",
       boot:"You kick the table. A pencil rolls off and you feel unfairly judged by it.",
       talk:"You ask the table what it has seen. A lot of mistakes, mostly yours."}},
-    {id:'map',n:'Map',r:[155,132,30,11],at:[168,162],show:function(){return !S.f.map},v:{
-      look:"A large map of Thistlewick Vale, pinned flat to the table. It is blank. Not unfinished: blank, as if the Vale had been politely removed.",
-      hand:function(){return take('map','map',1,"You roll up the map and tuck it under your arm. It weighs nothing, which is exactly the problem.")},
-      talk:"You ask the map where everything went. It says nothing. It has nothing to say. Literally."}},
-    {id:'compass',n:'Compass',r:[186,132,12,10],at:[192,162],show:function(){return !S.f.compass},v:{
-      look:"A brass compass. The needle spins like it has somewhere to be and no idea where.",
-      hand:function(){return take('compass','compass',1,"You pocket the compass. The needle keeps spinning in your pocket, which feels like a personal criticism.")}}},
     {id:'door',n:'Front door',r:[235,96,24,40],at:[247,140],v:{
-      look:"Your front door. Behind it: a bed, a kettle and a stack of unfinished sketches. Nothing that fixes this.",
-      hand:"You open the door, remember that nothing inside fixes this, and close it again.",
-      talk:"You rehearse explaining the blank map to Master Quill. The door does not look convinced, and it is the easy audience.",
-      boot:"Do not kick the door. It is the only one you have."}},
+      look:"Your front door. Inside: the hearth, the drafting table and the ladder to your loft. Use Hand on it to go in."}},
     {id:'note',n:'Note',r:[242,104,9,11],at:[247,140],v:{
       look:"“Wren. Back by first frost. Do NOT let the Map fade. Do NOT touch the good teapot. P. Quill.” Beneath, in your own handwriting: “Teapot is fine.” It is not fine.",
       hand:"You take the note down, read it again and put it back. It has not improved."}},
     {id:'window',n:'Window',r:[211,89,20,18],at:[221,140],v:{
-      look:"The window. Through it: a bed, a kettle, and your own reflection looking exactly as responsible as you feel."}},
-    {id:'jar',n:'Jam jar',r:[216,95,12,13],at:[221,140],show:function(){return !S.f.jar},v:{
-      look:ITEMLOOK.jar,
-      hand:function(){return take('jar','jar',1,"You take the jar. It clinks hopefully.")}}}
+      look:"The window. Through it: a bed, a kettle, and your own reflection looking exactly as responsible as you feel."}}
   ]
 };
 

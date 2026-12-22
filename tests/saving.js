@@ -7,7 +7,7 @@ global.requestAnimationFrame=()=>0;
 const Q=window.QC;let fails=0;const ok=(c,m)=>{if(!c){console.log('FAIL',m);fails++}else console.log('ok  ',m)};
 const S=()=>Q.S;
 Q.newGame();['map','compass','jar','tea'].forEach(i=>Q.run('hand',i));
-Q.walk(0,160,12);Q.use('feather','gnome');Q.use('jar','log');
+Q.walk(160,199,12);Q.walk(0,160,12);Q.use('feather','gnome');Q.use('jar','log');
 const before=JSON.stringify({s:S().score,inv:S().inv,room:S().room,f:S().f,got:S().got});
 const code=Q.encodeSave();console.log('  code length',code.length,code.slice(0,12));
 ok(code.startsWith('QC1.'),'code prefix');
@@ -21,7 +21,7 @@ const evil=o=>'QC1.'+Buffer.from(JSON.stringify(o)).toString('base64');
 ok(Q.decodeSave(evil({v:1,S:{room:'nowhere'}}))===null,'unknown room rejected');
 ok(Q.decodeSave(evil({v:2,S:{room:'cottage'}}))===null,'future version rejected');
 const e2=Q.decodeSave(evil({v:1,S:{room:'grove',score:9999,acorns:-5,inv:['feather','bomb','feather','acorn'],gIdx:99,f:{x:{a:1},y:2}},wr:{x:-50,y:9999}}));
-ok(e2&&e2.S.score===83&&e2.S.acorns===0&&e2.S.inv.join()==='feather'&&e2.S.gIdx===2&&e2.S.f.y===2&&e2.S.f.x===undefined,'hostile values sanitised');
+ok(e2&&e2.S.score===110&&e2.S.acorns===0&&e2.S.inv.join()==='feather'&&e2.S.gIdx===2&&e2.S.f.y===2&&e2.S.f.x===undefined,'hostile values sanitised');
 ok(e2.wr.x>=3&&e2.wr.y<=186,'position clamped');
 Q.applySave(e2);Q.render(1000);ok(S().room==='grove','hostile save still renders');
 // mid-dialog save drops the dialogue

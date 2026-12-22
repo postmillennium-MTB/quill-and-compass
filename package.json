@@ -6,7 +6,7 @@
     "build": "./build.sh",
     "test": "./build.sh && node tests/playthrough.js && node tests/exits.js && node tests/saving.js",
     "shots": "./build.sh && node tests/screenshots.js",
-    "browser": "./build.sh && node tests/browser.js && node tests/browser2.js && node tests/browser3.js && node tests/browser4.js"
+    "browser": "./build.sh && node tests/browser.js && node tests/browser2.js && node tests/browser3.js && node tests/browser4.js && node tests/browser5.js"
   },
   "devDependencies": {
     "canvas": "^2.11.2",

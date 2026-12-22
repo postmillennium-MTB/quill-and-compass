@@ -67,7 +67,7 @@ ROOM_IDS.push('grotto');
   ROOMS.pond.hot.forEach(function(h){
     if(h.id==='mill'){h.v.hand="You knock. Nobody answers. The door is locked, and a faded sign says CLOSED FOR THE SEASON (ANY SEASON). The mill is, for now, scenery, and appears to prefer it that way."}
     if(h.id==='duck'){
-      h.v.talk="You say hello. The duck says nothing, loudly. As far as you can tell, he is only a duck. He has no job, no quest and no opinion about your acorn.";
+      h.v.talk="You say hello. The duck says nothing, loudly. As far as you can tell, he is only a duck. He has no job and no opinion about your acorn. About bread, he has views.";
       h.u={acorn:"You hold out the acorn. The duck inspects it, then you, and settles on contempt. “Wrong nut,” his eyes say, and he returns to judging the pond."};
     }
   });

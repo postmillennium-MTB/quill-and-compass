@@ -5,7 +5,7 @@ var VERBS=['look','hand','talk','boot'],VNAME={look:'Look at',hand:'Hand on',tal
 var DIRANG={N:-90,E:0,S:90,W:180},DIRW={N:'north',E:'east',S:'south',W:'west'};
 var mouse={x:-1,y:-1,on:false},hover=null,hoverExit=null;
 var GRAPH={},CUR=[];
-ROOM_IDS.forEach(function(id){GRAPH[id]={};ROOMS[id].exits.forEach(function(e){GRAPH[id][e.side]=e.to})});
+ROOM_IDS.forEach(function(id){GRAPH[id]={};ROOMS[id].exits.forEach(function(e){var k=e.side;while(GRAPH[id][k])k+='+';GRAPH[id][k]=e.to})});
 function RNAME(id){return ROOMS[id].short}
 
 function rectOf(h){return typeof h.r==='function'?h.r():h.r}
@@ -18,13 +18,15 @@ function hotAt(x,y){
 var PATHDIR={pathn:'N',paths:'S',pathe:'E',pathw:'W'};
 function perform(verb,h){
   if(verb!=='look'&&PATHDIR[h.id]){
-    var ex=ROOMS[S.room].exits.filter(function(e){return e.side===PATHDIR[h.id]})[0];
+    var side=PATHDIR[h.id],hr=rectOf(h),mid=(side==='N'||side==='S')?hr[0]+hr[2]/2:hr[1]+hr[3]/2;
+    var ex=ROOMS[S.room].exits.filter(function(e){return e.side===side&&!(e.show&&!e.show())}).sort(function(a,b){return Math.abs((a.a+a.b)/2-mid)-Math.abs((b.a+b.b)/2-mid)})[0];
     if(ex){var p=exitTarget(ex,(ex.a+ex.b)/2,(ex.a+ex.b)/2);say('Off you go.');walkTo(p[0],p[1]);return}
   }
   var v=h.v&&h.v[verb];var out=v!==undefined?val(v):defv(verb,h);if(out)say(out)}
 function useOn(item,h){
   var u=h.u&&h.u[item],out;
   if(u!==undefined)out=val(u);
+  else if(item==='whistle'){blowWhistle();return}
   else out='You try the '+nm(item)+' on the '+h.n.toLowerCase()+'. '+['Nothing happens, with enthusiasm.','It is about as effective as you feared.','The '+h.n.toLowerCase()+' remains unmoved.'][(++S.n)%3];
   if(out)say(out);
 }
@@ -60,11 +62,11 @@ function path(from,to){
   if(from===to)return {d:null,n:0};
   var q=[[from,null,0]],seen={};seen[from]=1;
   while(q.length){var c=q.shift(),e=GRAPH[c[0]];
-    for(var d in e){var nx=e[d];if(seen[nx])continue;seen[nx]=1;var f=c[1]||d;if(nx===to)return {d:f,n:c[2]+1};q.push([nx,f,c[2]+1])}}
+    for(var d in e){var nx=e[d];if(seen[nx])continue;seen[nx]=1;var f=c[1]||d.charAt(0);if(nx===to)return {d:f,n:c[2]+1};q.push([nx,f,c[2]+1])}}
   return {d:null,n:99};
 }
 function stages(){return [
-  {done:function(){return S.f.jar||S.f.ink},goal:function(){return 'cottage'},here:function(){return 'The needle trembles and tugs toward the window. Something on the sill is empty and waiting.'},there:function(d){return 'The needle leans '+DIRW[d]+', toward the cottage. Something there wants collecting.'}},
+  {done:function(){return S.f.jar||S.f.ink},goal:function(){return 'house'},here:function(){return 'The needle trembles and tugs toward the window. Something on the sill is empty and waiting.'},there:function(d){return S.room==='cottage'?'The needle leans toward your own front door. Something indoors wants collecting.':'The needle leans '+DIRW[d]+', toward home. Something indoors wants collecting.'}},
   {done:function(){return S.f.ink},goal:function(){return 'garden'},here:function(){return 'The needle trembles at the ground. Something nearby is dripping.'},there:function(d){return 'The needle strains '+DIRW[d]+', toward the garden. Something there is dripping.'}},
   {done:function(){return S.f.quill},free:'The needle swings between your feather and your ink and refuses to choose. It would like them introduced.'},
   {done:function(){return S.f.trowel},goal:function(){return S.f.clue?'cross':'garden'},
@@ -118,14 +120,14 @@ function groceryList(){
 }
 function plainStages(){return [
   {done:function(){return S.f.jar&&S.f.map&&S.f.compass&&S.f.tea||S.f.ink},
-   a:function(){return 'Collect your things from the cottage.'},
-   b:function(){var m=[];if(!S.f.map)m.push('the map (drafting table)');if(!S.f.compass)m.push('the compass (drafting table)');if(!S.f.jar)m.push('the jam jar (windowsill)');if(!S.f.tea)m.push('the tea tin (by the rain barrel)');return 'Use Hand on '+m.join(', ')+'. Then walk off the west edge of the screen to the Gnome Garden.'}},
+   a:function(){return 'Collect your things from your house.'},
+   b:function(){var m=[];if(!S.f.map)m.push('the map (drafting table)');if(!S.f.compass)m.push('the compass (drafting table)');if(!S.f.jar)m.push('the jam jar (windowsill)');if(!S.f.tea)m.push('the tea tin (shelf by the hearth)');return (S.room==='house'?'':'Go indoors through the cottage\'s front door. ')+'Use Hand on '+m.join(', ')+'. Then leave by the front door, at the bottom of the screen, and walk west to the Gnome Garden.'}},
   {done:function(){return S.f.ink},
    a:function(){return 'Fill the jam jar with ink.'},
-   b:function(){return 'Go west of the cottage to the Gnome Garden. Click the jam jar in your pack, then click the mossy log on the left of the garden. Inkcap mushrooms drip ink into the jar.'}},
+   b:function(){return 'Go west of the cottage to the Gnome Garden. Choose Hand, then click the jam jar in your pack, then click the mossy log on the left of the garden. Inkcap mushrooms drip ink into the jar.'}},
   {done:function(){return S.f.quill},
    a:function(){return 'Turn the feather into a quill.'},
-   b:function(){return 'Click the feather in your pack, then click the ink jar.'}},
+   b:function(){return 'Choose Hand, then click the feather in your pack, then click the ink jar.'}},
   {done:function(){return S.f.trowel},
    a:function(){return S.f.clue?'Get the trowel at the Crossroads.':'The garden gnome knows where the trowel is.'},
    b:function(){return S.f.clue?'From the Gnome Garden go north to the Crossroads. Use Hand on the base of the signpost.':'Leave the Gnome Garden and come back in (north to the Crossroads and back works). The gnome mutters a clue. Tickling him with the feather also scores a point.'}},
@@ -138,22 +140,22 @@ function plainStages(){return [
      return t+' Keep the tea tin if you can; it is worth more to Magnus.'}},
   {done:function(){return S.f.bell},
    a:function(){return 'Get Magnus the moose off the bridge.'},
-   b:function(){return 'Moose Bridge is west of the Crossroads. '+(has('tea')?'Talk to Magnus and give him the tea tin for points. ':'')+'Then click the feather in your pack and click Magnus: you tickle his nose. He sneezes, moves, and a bell falls out.'}},
+   b:function(){return 'Moose Bridge is west of the Crossroads. '+(has('tea')?'Talk to Magnus and give him the tea tin for points. ':'')+'Then, with Hand selected, click the feather in your pack and click Magnus: you tickle his nose. He sneezes, moves, and a bell falls out.'}},
   {done:function(){return S.f.wokeF},
    a:function(){return 'Wake the fairy with the bell.'},
-   b:function(){return 'The Fairy Ring is north of the Crossroads. Click the bell in your pack, then click the sleeping fairy.'}},
+   b:function(){return 'The Fairy Ring is north of the Crossroads. Choose Hand, then click the bell in your pack, then click the sleeping fairy.'}},
   {done:function(){return S.f.sparkle},
    a:function(){return S.f.fed?'Talk to Fennel and ask her to fix the compass.':has('cone')?'Feed Fennel the pinecone.':'Fennel needs something sweet.'},
-   b:function(){return S.f.fed?'Use Talk on Fennel in the Fairy Ring, then choose the compass question.':has('cone')?'Click the sap pinecone in your pack, then click Fennel. Then ask her to fix the compass.':'Buy the pinecone cache from Hazel in Squirrel Grove (3 acorns), then bring it to Fennel.'}},
+   b:function(){return S.f.fed?'Use Talk on Fennel in the Fairy Ring, then choose the compass question.':has('cone')?'Choose Hand, then click the sap pinecone in your pack, then click Fennel. Then ask her to fix the compass.':'Buy the pinecone cache from Hazel in Squirrel Grove (3 acorns), then bring it to Fennel.'}},
   {done:function(){return S.inked.peak},
    a:function(){return 'Go to Misty Peak and ink the map.'},
-   b:function(){return 'Misty Peak is west of the Fairy Ring (or north of Moose Bridge, now that Magnus has moved). Click the feather in your pack, then click the map.'}},
+   b:function(){return 'Misty Peak is west of the Fairy Ring (or north of Moose Bridge, now that Magnus has moved). Choose Hand, then click the feather in your pack, then click the map.'}},
   {done:function(){return S.f.knock||S.f.owlTold},
    a:function(){return 'Someone is knocking under Fox Hollow.'},
    b:function(){return 'Go through the fox\'s door to his burrow, take the back tunnel to the Old Quartz Mine, and use Boot on the cave-in.'}},
   {done:function(){return S.f.night},
    a:function(){return 'The owl only talks at night. Make some.'},
-   b:function(){return has('sock')?'Click the red sock in your pack, then click the lantern at the Owl Tree.':'Take the sock from the clothesline at the Camp (south of the Tall Pines) with Hand.'}},
+   b:function(){return has('sock')?'Choose Hand, then click the red sock in your pack, then click the lantern at the Owl Tree.':'Take the sock from the clothesline at the Camp (south of the Tall Pines) with Hand.'}},
   {done:function(){return S.f.owlTold},
    a:function(){return 'Ask the owl about Master Quill.'},
    b:function(){return 'Use Talk on the owl at the Owl Tree.'}},
@@ -177,7 +179,8 @@ function plainHint(){
 function showHint(){
   var h=plainHint();
   if(hintMemo.k===h.k)hintMemo.n++;else{hintMemo.k=h.k;hintMemo.n=1}
-  say('Hint: '+h.a+(hintMemo.n>1?' '+h.b:' (Press HINT again for more detail.)'));
+  var side=errandHint();
+  say('Hint: '+h.a+(hintMemo.n>1?' '+h.b+(side?' Side errand: '+side:''):' (Press HINT again for more detail.)'));
 }
 
 /* ---------- inking the map, and the finale ---------- */
@@ -207,6 +210,7 @@ var INKMSG={
 function inkMap(){
   if(!S.f.quill)return 'You hold the bare feather over the map. It has nothing to write with. The map waits, blank and a little judgmental.';
   var r=S.room;
+  if(ROOMS[r].inside)return 'Indoors is a floor plan, and floor plans are a different guild. The Great Map wants the Vale.';
   if(S.inked[r])return 'That part is already inked. Any more would be vanity.';
   if(r==='peak'){
     if(!S.f.sparkle)return 'You hold the quill over the map. The fog is so thick that you cannot see a single thing to draw. A cartographer cannot ink what a cartographer cannot see. The compass, if it worked, might help.';
@@ -219,6 +223,7 @@ function combine(a,b){
   var k=[a,b].sort().join('|'),out;
   if(k==='feather|inkjar'){S.f.quill=1;out='You dip the feather in the ink. It makes a fine quill, an excellent pen, and a questionable decision about your hat.'}
   else if(k==='feather|map')out=inkMap();
+  else if((out=sideCombine(k))!==undefined){}
   else if(k==='inkjar|map')out='You pour ink onto the map. It is now a stain with a border. Cartography does not work this way.';
   else if(k==='cone|tea'||k==='cone|jar')out='You consider combining them. Whatever you are imagining is sticky, and Fennel would not approve.';
   else out='You try the '+nm(a)+' with the '+nm(b)+'. They do not get along.';
@@ -228,7 +233,7 @@ function finale(){
   pts(5,'finale');S.over=true;
   var n=ROOM_IDS.filter(function(k){return S.inked[k]}).length;
   $('endtitle').textContent='THE VALE IS DRAWN';
-  $('endtext').textContent='The quill touches the paper and the map takes over, drawing itself faster than you can follow: a fence, a pond, a grove, a very specific moose. Thistlewick Vale is back, with its edges where they belong, and the compass settles on the cottage as if home were the point all along. Master Quill is still missing, and the plaque did say DESCENT NOT RECORDED, and you are the one with the quill. Score: '+S.score+' of '+MAXS+'. Places inked: '+n+' of '+(ROOM_IDS.length-1)+'. ACT TWO: as the last line dries, something knocks, deep under Fox Hollow. Choose KEEP LOOKING.';
+  $('endtext').textContent='The quill touches the paper and the map takes over, drawing itself faster than you can follow: a fence, a pond, a grove, a very specific moose. Thistlewick Vale is back, with its edges where they belong, and the compass settles on the cottage as if home were the point all along. Master Quill is still missing, and the plaque did say DESCENT NOT RECORDED, and you are the one with the quill. Score: '+S.score+' of '+MAXS+'. Places inked: '+n+' of '+(mapped().length-1)+'. ACT TWO: as the last line dries, something knocks, deep under Fox Hollow. Choose KEEP LOOKING.'+(S.f.note?'':' (Also: have you looked under your pillow?)');
   $('endcard').hidden=false;
 }
 
@@ -244,11 +249,11 @@ function thumb(id){
 }
 function openMap(){
   var gd=$('mapgrid'),cells=[],i,j,minx=9,miny=9,maxx=-9,maxy=-9;gd.innerHTML='';
-  ROOM_IDS.forEach(function(id){var r=ROOMS[id];minx=Math.min(minx,r.mx);maxx=Math.max(maxx,r.mx);miny=Math.min(miny,r.my);maxy=Math.max(maxy,r.my)});
+  mapped().forEach(function(id){var r=ROOMS[id];minx=Math.min(minx,r.mx);maxx=Math.max(maxx,r.mx);miny=Math.min(miny,r.my);maxy=Math.max(maxy,r.my)});
   var rows=maxy-miny+1,cols=maxx-minx+1;
   for(i=0;i<rows;i++){var rw=[];for(j=0;j<cols;j++)rw.push(null);cells.push(rw)}
-  ROOM_IDS.forEach(function(id){cells[ROOMS[id].my-miny][ROOMS[id].mx-minx]=id});
-  gd.style.setProperty('--cols',String(cols));gd.style.setProperty('--asp',rows>5?'8/3.4':'8/5');
+  mapped().forEach(function(id){cells[ROOMS[id].my-miny][ROOMS[id].mx-minx]=id});
+  gd.style.setProperty('--cols',String(cols));gd.style.setProperty('--asp',rows>6?'8/2.7':rows>5?'8/3.4':'8/5');
   for(i=0;i<rows;i++)for(j=0;j<cols;j++){
     var k=cells[i][j],c=document.createElement('div'),cls='cell';
     if(k&&S.visited[k]){
@@ -257,16 +262,16 @@ function openMap(){
         var tc=document.createElement('canvas');tc.width=80;tc.height=50;tc.getContext('2d').drawImage(thumb(k),0,0);tc.className='th';c.appendChild(tc);
         var sp=document.createElement('span');sp.className='nm';sp.textContent=RNAME(k);c.appendChild(sp);
       }else c.textContent=RNAME(k);
-      if(k===S.room)cls+=' here';
+      if(k===S.room||k===ROOMS[S.room].inside)cls+=' here';
     }
     c.className=cls;gd.appendChild(c);
   }
-  var nink=ROOM_IDS.filter(function(k){return S.inked[k]}).length;
-  $('mapnote').textContent=nink?('Inked: '+nink+' of '+ROOM_IDS.length+'. Pencil is where you have been. Ink is where you made it stick.'):'Pencil is where you have been. Ink is where you made it stick.';
+  var nink=mapped().filter(function(k){return S.inked[k]}).length;
+  $('mapnote').textContent=nink?('Inked: '+nink+' of '+mapped().length+'. Pencil is where you have been. Ink is where you made it stick.'):'Pencil is where you have been. Ink is where you made it stick.';
   $('mapview').hidden=false;S.mapOpen=true;
   say(nink?'The map fills in, one inked place at a time.':'You unroll the map. Pencil marks where you have been. Without ink, it will not stay.');
 }
-function closeMap(){$('mapview').hidden=true;S.mapOpen=false}
+function closeMap(){$('mapview').hidden=true;$('paper').hidden=true;S.mapOpen=false}
 
 /* ---------- inventory and verb bar ---------- */
 /* Doorways: generous zones along the edge of the walk area. EXPAD widens each exit sideways, EXM is how close to the edge counts as "through". */
@@ -274,7 +279,9 @@ var EXPAD=12,EXM=6,EXBAND=18;
 function exitAt(x,y){
   var rm=ROOMS[S.room],z=rm.walk;
   for(var i=0;i<rm.exits.length;i++){var e=rm.exits[i],hit;
-    if(e.side==='W')hit=x<z.x0+EXBAND&&y>=e.a-EXPAD&&y<=e.b+EXPAD;
+    if(e.show&&!e.show())continue;
+    if(e.zone){var q=e.zone;hit=x>=q[0]&&x<q[0]+q[2]&&y>=q[1]&&y<q[1]+q[3]}
+    else if(e.side==='W')hit=x<z.x0+EXBAND&&y>=e.a-EXPAD&&y<=e.b+EXPAD;
     else if(e.side==='E')hit=x>z.x1-EXBAND&&y>=e.a-EXPAD&&y<=e.b+EXPAD;
     else if(e.side==='N')hit=y<z.y0+6&&x>=e.a-EXPAD&&x<=e.b+EXPAD;
     else hit=y>z.y1-EXBAND&&x>=e.a-EXPAD&&x<=e.b+EXPAD;
@@ -322,6 +329,7 @@ function clickItem(id){
   if(S.sel===id){S.sel=null;refreshInv();updateStatus();return}
   if(id==='map'){openMap();return}
   if(id==='compass'){consult();return}
+  if(id==='whistle'&&S.verb==='talk'){blowWhistle();return}
   if(S.verb==='look'){say(val(ITEMLOOK[id]));return}
   if(S.verb==='talk'){say('You talk to the '+nm(id)+'. It listens the way objects do.');return}
   if(S.verb==='boot'){say('You consider kicking the '+nm(id)+' in your pack. Your toes vote no.');return}

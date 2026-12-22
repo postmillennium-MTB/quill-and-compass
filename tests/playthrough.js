@@ -56,7 +56,7 @@ ok(S().f.sparkle===1,'sparkle');Q.pickT('Thank');Q.pickT('Goodbye');
 console.log('  score before ink tour',S().score);
 let guard=0;
 while(guard++<40){
-  const todo=Q.ROOM_IDS.filter(r=>!S().inked[r]&&r!=='peak'&&r!=='farshore');if(!todo.length)break;
+  const todo=Q.ROOM_IDS.filter(r=>!S().inked[r]&&r!=='peak'&&r!=='farshore'&&!Q.ROOMS[r].inside);if(!todo.length)break;
   // nearest
   todo.sort((a,b)=>path(S().room,a).length-path(S().room,b).length);
   if(!goto(todo[0]))break;
@@ -82,10 +82,48 @@ Q.run('talk','quill');Q.pickT('Ask me');Q.pickT('Moose Bridge');ok(Q.opts().incl
 Q.endDialog();Q.run('talk','quill');Q.pickT('Ask me');Q.pickT('Fairy Ring');Q.pickT('Reed Marsh');Q.pickT('Owl Tree');ok(S().f.quizzed===1,'quiz passed');
 Q.endDialog();Q.run('talk','quill');Q.pickT('Walk him home');
 ok(S().f.home===1&&S().room==='cottage'&&S().over===true,'second ending');ok(S().score===83,'score 83: '+S().score);
+/* ----- the side errand, run after both acts and again from a brand new game ----- */
+function errand(){
+  const run=(v,id)=>Q.run(v,id),use=(i,id)=>Q.use(i,id);
+  ok(goto('loft'),'->loft');run('hand','pillow');ok(S().f.note===1,'note found');
+  ok(goto('house'),'->house');run('hand','candles');ok(S().inv.includes('candle'),'candle taken');
+  use('candle','hearth');ok(S().inv.includes('lit')&&!S().inv.includes('candle'),'candle lit');
+  use('lit','window');ok(S().f.candleWin===1,'candle in window');
+  run('hand','crock');ok(S().inv.includes('starter'),'Mildred taken');
+  use('starter','hearth');ok(!S().f.baked,'hungry starter does not bake');
+  ok(goto('pond'),'->mill');run('hand','mill');ok(S().inv.includes('flour'),'flour');
+  Q.combine('starter','flour');ok(S().f.mildred===1&&!S().inv.includes('flour'),'Mildred fed');
+  ok(goto('house'),'->house again');use('starter','hearth');ok(S().inv.includes('bread')&&!S().inv.includes('starter'),'bread baked');
+  ok(goto('pond'),'->duck');run('talk','duck');ok(!S().f.whistle,'no whistle before bread');
+  use('bread','duck');run('talk','duck');ok(S().inv.includes('whistle'),'apology accepted, whistle');
+  ok(goto('grove'),'->grove');
+  Q.setVerb('hand');Q.click(137,118);for(let i=0;i<600;i++)Q.tick(1/30);ok(S().room==='grove'&&S().f.treeOpen===1,'first click opens the door');
+  Q.click(137,118);for(let i=0;i<600&&S().room==='grove';i++)Q.tick(1/30);ok(S().room==='tree','second click walks in');
+  Q.combine('lit','map');ok(!S().f.read,'map not burnt');
+  run('hand','nook');ok(!S().f.nook,'nook too dark');use('lit','nook');ok(S().inv.includes('survey'),'survey found');
+  Q.combine('lit','survey');ok(S().f.read===1&&S().mapOpen,'secret writing read');Q.clickItem('map');S().mapOpen=false;
+  run('talk','clerk');Q.pickT('Master Quill');Q.pickT('Thank');Q.pickT('Goodbye');ok(!S().dlg,'clerk talk closes');
+  run('hand','lever');ok(S().f.season===1,'season changed');Q.render(3000);
+  ok(goto('fox'),'->fox');use('whistle','fox');ok(S().inv.includes('chisel'),'fox hands over the chisel');
+  ok(goto('pines'),'->pines');use('chisel','initials');ok(S().inv.includes('firstmap')&&S().f.mark===1,'W finished, first map');S().mapOpen=false;
+  ok(goto('tree'),'->tree');ok(!Q.ROOMS.tree.exits[1].show(),'hatch shut');use('chisel','hatch');ok(S().f.hatch===1,'hatch open');
+  ok(goto('crown'),'->crown');run('look','scope');ok(S().got.scope===1,'telescope');
+  for(const id of ['house','loft','tree','crown']){ok(!Q.ROOMS[id].mx&&Q.ROOMS[id].inside,id+' is indoors, off the map')}
+  Q.combine('feather','map');ok(!S().inked.crown,'indoors cannot be inked');
+}
+S().over=false;S().mapOpen=false;const before=S().score;errand();
+ok(S().score===before+27&&S().score===110,'errand is worth 27, total 110: '+S().score);
+Q.enter('cottage',[240,170]);Q.run('talk','quillhome');ok(Q.opts().includes('I found your first map.')&&Q.opts().includes('I left a candle in the window.'),'Quill notices');Q.endDialog();
+Q.openMap();Q.render(100);
+/* details: Master Quill's answers, and the five discoveries */
+Q.run('talk','quillhome');['scarecrow','cup at the Camp','register','OOPS','my map'].forEach(q=>{Q.pickT(q);ok(!!S().dlg&&Q.opts().length>0,'Quill answers: '+q);Q.pickT(Q.opts()[0])});Q.pickT('Goodbye');ok(!S().dlg,'Quill talk closes');
+[['cross','snail'],['orchard','hedgehog'],['pines','initials'],['bridge','kingfisher'],['peak','eagle']].forEach(([r,id])=>{Q.enter(r,[160,170]);const h=Q.hot(id);ok(h&&Q.run('look',id).length>20,'discovery '+id);Q.setVerb('look');Q.click(h.r[0]+h.r[2]/2,h.r[1]+h.r[3]/2);ok(S().last===Q.run('look',id)&&S().room===r,'click finds '+id)});
+ok(S().score===110,'details add no points');
 /* leaving the talk right after feeding Fennel must not lose the compass */
 Q.newGame();Q.enter('fairy',[110,170]);S().f.wokeF=1;S().inv.push('cone');Q.use('cone','fennel');Q.endDialog();
 Q.run('talk','fennel');Q.pickT('fix the compass');ok(S().f.sparkle===1,'compass still fixable after walking away');
 /* Hand on a painted path walks it */
 Q.newGame();Q.enter('cross',[160,170]);Q.run('hand','pathe');for(let i=0;i<400&&S().room==='cross';i++)Q.tick(1/30);ok(S().room==='grove','hand on path walks it');
+Q.newGame();ok(S().room==='house','a new game starts at home');errand();ok(S().score-(S().got.clue?2:0)===27,'errand alone, fresh game, is worth 27: '+S().score);
 Q.newGame();ok(S().score===0,'reset');
 console.log(fails?('FAILS: '+fails):'ALL PASS');process.exit(fails?1:0);

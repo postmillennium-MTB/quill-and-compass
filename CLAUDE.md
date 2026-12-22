@@ -6,8 +6,8 @@ Claude for implementation, so explain changes plainly and keep the build simple.
 
 ## Game in one paragraph
 Wren, a cartographer's apprentice with a feathered hat, restores the blank map of Thistlewick Vale.
-22 screens in two acts (9 story screens, a 5-screen woods trail, the Glimmer Grotto behind the waterfall, the Apple Orchard, the Reed Marsh, a 4-screen cave system under Fox Hollow, and the Far Shore), a map that fills in when you ink each place, a compass that gives hints, 6 talkable
-characters (Hazel the squirrel trader, Magnus the moose, Fennel the fairy, the Owl, Bramwell the otter ferryman, Master Quill), a plain-language HINT button (H key), 83 points, two endings (Act One at the Peak is 61 points; Act Two brings Master Quill home).
+26 screens: 22 on the map in two acts (9 story screens, a 5-screen woods trail, the Glimmer Grotto behind the waterfall, the Apple Orchard, the Reed Marsh, a 4-screen cave system under Fox Hollow, and the Far Shore) plus 4 interiors (Your House, the Loft, Inside the Great Oak, the Oak Crown), a map that fills in when you ink each place, a compass that gives hints, 7 talkable
+characters (Hazel the squirrel trader, Magnus the moose, Fennel the fairy, the Owl, Bramwell the otter ferryman, Burdock the beetle clerk, Master Quill), a plain-language HINT button (H key), 110 points, two endings (Act One at the Peak is 61; Act Two brings Master Quill home at 83; the optional side errand is worth 27). A new game starts inside the house.
 Tone: subtle, dry, Sierra-style humor. No death scenes. 16-color EGA palette, 320x200, drawn in code
 (no image files). Point-and-click with 4 verbs (Look, Hand, Talk, Boot), a pack, and walking off a
 screen edge changes screens.
@@ -16,10 +16,11 @@ screen edge changes screens.
 - `src/page.html`  the page shell (CSS, markup). Ends right before the `<script>` body.
 - `src/NN-*.js`    the game, concatenated in filename order into ONE script inside an IIFE
                    (so they share scope; `01-core.js` opens it and `14-main.js` closes it).
+  `11c-details.js` holds the optional extras (ambient birds/butterflies/fireflies in `AMBIENT`, five discoveries, Master Quill's answers, after-ending reactions). None score points.
   `11b-act2.js` holds all of Act Two (rooms, art, puzzles, dialogue). It loads after the dialogue file and before the engine.
 - `build.sh`       builds `build/quill-and-compass.html` (this is the file you publish or open).
-- `tests/`         `playthrough.js` (headless full game through both acts: 61 at the Peak, 83 at the end), `exits.js` (every doorway in all 22 rooms works with sloppy clicks, no bounce-back, boot marks), `saving.js` (save/load safety),
-                   `screenshots.js` (node-canvas renders of the scenes), `browser.js` and `browser2.js` (real Chromium clicks and keys; browser2 walks the woods loop and checks the boot ring; browser3 checks the waterfall walk-in and HINT button/H key; browser4 walks the new orchard/marsh/cave doorways with real clicks and checks the 21-room map).
+- `tests/`         `playthrough.js` (headless full game through both acts and the errand: 61 at the Peak, 83 at the second ending, 110 with the errand; the errand is also run from a fresh game), `exits.js` (every doorway in all 26 rooms works with sloppy clicks, no bounce-back, boot marks), `saving.js` (save/load safety),
+                   `screenshots.js` (node-canvas renders of the scenes), `browser.js` and `browser2.js` (real Chromium clicks and keys; browser2 walks the woods loop and checks the boot ring; browser3 checks the waterfall walk-in and HINT button/H key; browser4 walks the orchard/marsh/cave doorways with real clicks and checks the map; browser5 plays the interiors, the doors, the hatch and the paper pop-up with real clicks).
 - Run: `npm test`.
 
 ## Where it lives and how it is published
@@ -33,7 +34,7 @@ screen edge changes screens.
 
 ## Source map
 01 core: palette, drawing helpers (R rect, D dither rect, E ellipse, ED dithered ellipse, P polygon, PD dithered polygon, EF see-through ellipse, Ln line), icons.
-02-03 character art: Wren, gnome, Hazel, Magnus, Fennel. 04-05, 08, 09, 09b (woods), 09c (grotto), 09d (orchard, marsh, burrow, cavern, lake, mine) scene art: `SC.<room> = {bg(), props(t), fg()}`.
+02-03 character art: Wren, gnome, Hazel, Magnus, Fennel. 04-05, 08, 09, 09b (woods), 09c (grotto), 09d (orchard, marsh, burrow, cavern, lake, mine) scene art: `SC.<room> = {bg(), props(t), fg()}`; 09e has the four interiors and the two hand-drawn documents (`drawPaper`).
 06 state (`S`), items, helpers (`say`, `pts`, `take`, `has`, `add`, `del`), default verb replies.
 07, 10, 10b, 10c, 10d rooms (10d uses the `hsp()` helper for hotspots): `ROOMS.<id>` = name, map position (mx,my), walk area, exits, hotspots.
 11 dialogue data (`DLG`): nodes with say/opts/enter; options can have `if`, `do`, `go`.
@@ -44,11 +45,11 @@ screen edge changes screens.
 - Pixel art is drawn procedurally onto a 320x200 canvas. Backgrounds render once into `bgC`; props redraw each frame, y-sorted.
 - Do not paint a rectangular `D()` over a polygon `P()` (it leaves gray boxes). Use `PD()` for dithering inside a polygon.
 - A room is registered in `ROOMS` AND `ROOM_IDS` (`ROOM_IDS` is created at the end of 10-rooms-wild.js; later files push onto it, as 10b-rooms-woods.js does; it must be complete before 12-engine.js runs). It needs a matching `SC.<id>` and map coordinates `mx,my` (the map grid grows to fit).
-  Exits must be paired (A to B and B to A); `tests/playthrough.js` checks this. Each new room is inkable for 1 point, so MAXS goes up by 1 per room (the Far Shore included); also update 'of N' in `src/page.html` and the tests.
+  Exits must be paired (A to B and B to A); `tests/playthrough.js` checks this. Each new outdoor room is inkable for 1 point, so MAXS goes up by 1 per room (interiors are not); also update 'of N' in `src/page.html` and the tests.
 - Doorways are forgiving on purpose: `EXPAD` (12 px sideways), `EXM` (6 px from the edge counts as through), `EXBAND` (18 px click zone) in 12-engine.js. A click in a doorway always walks Wren through it unless an item is selected. Exit options: `soft:true` (the doorway is scenery too, so Look just describes it; used for the waterfall into the grotto) and `land:[x,y]` (place Wren exactly on arrival).
 - Boot verb: clicking anywhere draws a ring (`addMark`, `drawMarks`) and clicking bare ground says what is near and the x,y clicked (`kickMsg`). Remove the `(You aimed at ...)` part of `kickMsg` if you want it less technical.
 - `ROOMS.x.arrive()` may have side effects (the garden counts visits). Never call it when restoring a save.
-- Messages shown in the message window go through `say()`. Points go through `pts(n,key)` (each key scores once). MAXS is 83; keep it in sync with the points that exist.
+- Messages shown in the message window go through `say()`. Points go through `pts(n,key)` (each key scores once). MAXS is 110; keep it in sync with the points that exist.
 - Test in a real browser after UI changes: the first version looked fine in headless tests but a hidden overlay blocked all clicks.
 
 ## Act Two (opens when `S.inked.peak` is set)
@@ -60,6 +61,13 @@ screen edge changes screens.
 ## Writing
 - Avoid repeated joke shapes. Before adding a "You greet the X" or "You consider kicking the X" line, find another way in: a consequence, a fact about the world, a clue, reported speech.
 - Hand/Talk/Boot on a painted `path*` hotspot walks it (`PATHDIR` in 12-engine.js), so paths need only a `look` line.
+
+## Interiors and the side errand (`11d-home-oak.js`)
+- A room with `inside:'<outdoor room>'` is indoors: it has no mx/my, is left off the map and the ink counts (`mapped()`), refuses inking, and the map marks its parent as "you are here".
+- Exits may carry `zone:[x,y,w,h]` (a door-shaped click area instead of the whole screen edge) and `show:function()` (a shut door or stuck hatch does not exist until it returns true). Two exits may face the same way.
+- The First Survey: pillow note, candle lit at the hearth, door in the Grove oak, survey found by candlelight in the nook, lemon-juice writing read over the flame, Mildred (starter) + mill flour, baked at the hearth, duck fed then apologised to, dog whistle, fox gives up the teak chisel, finish the W in the Tall Pines. Also: oak hatch (chisel), telescope, season lever, candle in the window.
+- Only bread, flour, the unlit candle and the starter are ever consumed, and each only by its own step, so the errand cannot be soft-locked. Keep it that way: check the other items before adding a use that removes one.
+- The dog whistle has a reply in every room (`blowWhistle`). `openPaper(kind)` shows a drawn document; it reuses `S.mapOpen` so Esc/close work.
 
 ## Saving
 - Autosave to `localStorage` key `qc-save-v1` (about every 1.5 s after something changes, and on page hide).
@@ -73,9 +81,8 @@ screen edge changes screens.
 - 0.6 map: Apple Orchard (3,2) joins Cottage E, Birch Trail S and Camp W. Reed Marsh (0,3) is south of Mill Pond. The caves are entered by walking into Fox Hollow's den door (a soft exit, `land:[268,144]` on the way back out): Fox's Burrow (4,-1) -> Glowcap Cavern (3,-1) -> Lantern Lake (3,-2, custom walk area, shore only) -> Old Quartz Mine (4,-2) -> back to the Burrow, a loop. Hooks planted, no puzzles yet: lake rowboat has no oars and the ferryman is out; the mine's cave-in has chalk marks from M.Q. (4 DAYS, OOPS) and a sign from Mulch & Sons (the gnome from the trowel); the scarecrow wears a hat like Wren's. The six rooms are scenery plus a point each for inking.
 - The map grid shrinks cell height when there are more than 5 rows (`--asp` in 12-engine.js).
 - Art is prototype quality: Hazel's stump area is cluttered; Fennel looks gray when drained; the peak is plain.
-- No interior behind the cottage door (idea: the cartography workshop).
 - The woods (Birch Trail, Tall Pines, Fox Hollow, Owl Tree, the Camp) are scenery only for now: Look/Hand/Talk/Boot replies, no puzzles or items. Hooks planted: the trail register in Tall Pines says M. Quill went to the Peak, and the Camp has a cup left 'FOR MASTER'. Fox Hollow has a sleeping fox; the owl at Owl Tree is asleep (office hours: night).
 - No sound. No text input by design (not a parser game).
 - Selling the tea tin to Hazel forfeits Magnus's 2 points; selling the trowel before arguing provenance forfeits 1. Both are deliberate trade-offs.
-- The scarecrow hat, Tall Pines register and M. Quill cup are still unexplained hooks.
-- Possible next steps: a cottage interior (cartography workshop), music, an in-game hint log.
+- The scarecrow hat, camp cup, register and cave-in are explained by Master Quill after the second ending.
+- Possible next steps: music, an in-game hint log.

@@ -27,6 +27,7 @@ function checkExit(){
   var rm=ROOMS[S.room],z=rm.walk;
   for(var i=0;i<rm.exits.length;i++){
     var e=rm.exits[i],hit=false;
+    if(e.show&&!e.show())continue;
     if(e.side==='W')hit=wr.x<=z.x0+EXM&&wr.y>=e.a-EXPAD&&wr.y<=e.b+EXPAD;
     else if(e.side==='E')hit=wr.x>=z.x1-EXM&&wr.y>=e.a-EXPAD&&wr.y<=e.b+EXPAD;
     else if(e.side==='N')hit=wr.y<=z.y0+EXM&&wr.x>=e.a-EXPAD&&wr.x<=e.b+EXPAD;
@@ -67,6 +68,7 @@ function click(x,y){
   if(verb==='boot'&&!item)addMark(x,y);
   /* a click in a doorway always walks you out of it, whatever is painted there */
   if(ex&&!item&&!(ex.soft&&verb==='look')){var t=exitTarget(ex,x,y);walkTo(t[0],t[1]);return}
+  if(!h&&item==='whistle'){S.sel=null;refreshInv();updateStatus();blowWhistle();return}
   if(!h){walkTo(x,y,verb==='boot'&&!item?function(){say(kickMsg(x,y))}:null);return}
   if(item){S.sel=null;refreshInv();updateStatus();goDo(h,function(){useOn(item,h)});return}
   if(verb==='look'){perform('look',h);return}
@@ -186,14 +188,15 @@ document.addEventListener('keydown',function(e){
 Array.prototype.forEach.call(document.querySelectorAll('#verbs .btn'),function(b){b.addEventListener('click',function(){if(S.over||S.dlg||gmOpen)return;if(S.mapOpen)closeMap();setVerb(b.dataset.verb)})});
 Array.prototype.forEach.call(document.querySelectorAll('canvas[data-icon]'),function(c){c.getContext('2d').drawImage(ICON[c.dataset.icon],0,0)});
 $('mapview').addEventListener('click',closeMap);
+$('paper').addEventListener('click',closeMap);
 $('hintbtn').addEventListener('click',function(){if(S.over||S.dlg||gmOpen)return;if(S.mapOpen)closeMap();showHint()});
 $('endkeep').addEventListener('click',function(){$('endcard').hidden=true;S.over=false});
 $('endreset').addEventListener('click',function(){newGame()});
 
 /* ---------- start ---------- */
 function newGame(){
-  S=fresh();thumbCache={};$('score').textContent='0';$('endcard').hidden=true;$('mapview').hidden=true;
-  refreshInv();setVerb('look');renderDlg();enterRoom('cottage',[300,160]);
+  S=fresh();thumbCache={};$('score').textContent='0';$('endcard').hidden=true;$('mapview').hidden=true;$('paper').hidden=true;
+  refreshInv();setVerb('look');renderDlg();enterRoom('house',[160,170]);
 }
 function boot(data){
   if(data&&data.S){

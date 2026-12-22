@@ -14,6 +14,8 @@ require('fs').mkdirSync(D+'screenshots',{recursive:true});
   const at=(x,y)=>[box.x+x*box.width/320,box.y+y*box.height/200];
   await p.click('[data-verb=hand]');
   let [x,y]=at(170,137);await p.mouse.click(x,y);await p.waitForTimeout(2800);
+  // out of the front door (the game starts indoors), then west
+  [x,y]=at(160,192);await p.mouse.click(x,y);await p.waitForTimeout(3000);
   await p.click('[data-verb=look]');
   [x,y]=at(2,165);await p.mouse.click(x,y);await p.waitForTimeout(6000);
   const st=()=>p.evaluate(()=>QC.S.room+' score='+QC.S.score+' inv='+QC.S.inv.join(','));

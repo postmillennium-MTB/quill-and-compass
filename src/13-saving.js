@@ -39,13 +39,13 @@ function applySave(sv){
   S=sv.S;thumbCache={};
   wr.x=sv.wr.x;wr.y=sv.wr.y;wr.face=sv.wr.face;wr.tx=null;wr.ty=null;wr.after=null;wr.fr=0;
   hover=null;hoverExit=null;
-  $('score').textContent=String(S.score);$('endcard').hidden=true;$('mapview').hidden=true;
+  $('score').textContent=String(S.score);$('endcard').hidden=true;$('mapview').hidden=true;$('paper').hidden=true;
   prepBG();refreshInv();setVerb('look');renderDlg();
   say('Game restored. You are at '+ROOMS[S.room].name+'.');updateStatus();dirty=true;
 }
 function summary(sv){
-  var n=ROOM_IDS.filter(function(k){return sv.S.inked[k]}).length;
-  return 'Score '+sv.S.score+' of '+MAXS+'. At '+ROOMS[sv.S.room].name+'. Places inked: '+n+' of '+ROOM_IDS.length+'.';
+  var n=mapped().filter(function(k){return sv.S.inked[k]}).length;
+  return 'Score '+sv.S.score+' of '+MAXS+'. At '+ROOMS[sv.S.room].name+'. Places inked: '+n+' of '+mapped().length+'.';
 }
 function setGm(id,t){$(id).textContent=t}
 function openMenu(mode,sv){
