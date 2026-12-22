@@ -68,6 +68,7 @@ body{background:var(--k);color:var(--white);font-family:var(--f-body);font-size:
 .opt:hover{background:var(--white)}
 .opt:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
 .talking #verbs,.talking #inv{opacity:.4;pointer-events:none}
+#mapview.gilded .in{border-color:var(--brown);box-shadow:inset 0 0 0 4px var(--yellow)}
 #mapview .note{margin:0;text-align:center;font-size:19px}
 #endcard{background:var(--blue);color:var(--white);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
 #endcard h2{font:400 12px/1.5 var(--f-display);color:var(--yellow);margin:0}
@@ -99,7 +100,7 @@ body{background:var(--k);color:var(--white);font-family:var(--f-body);font-size:
 <body>
 
 <main class="game" id="game">
-  <header class="menu"><h1>THE QUILL AND THE COMPASS</h1><div class="mright"><span class="score">Score: <span id="score">0</span> of 110</span><button class="btn menubtn" id="hintbtn" aria-label="Hint: what should I do next?">HINT</button><button class="btn menubtn" id="menubtn" aria-label="Save and load menu">SAVE / LOAD</button></div></header>
+  <header class="menu"><h1>THE QUILL AND THE COMPASS</h1><div class="mright"><span class="score">Score: <span id="score">0</span> of 120</span><button class="btn menubtn" id="hintbtn" aria-label="Hint: what should I do next?">HINT</button><button class="btn menubtn" id="menubtn" aria-label="Save and load menu">SAVE / LOAD</button></div></header>
   <div class="stage">
     <canvas id="cv" width="320" height="200" role="img" aria-label="Game scene"></canvas>
     <section id="mapview" class="ov" hidden aria-label="Map of Thistlewick Vale">
@@ -156,7 +157,7 @@ body{background:var(--k);color:var(--white);font-family:var(--f-body);font-size:
   <div class="cap">PACK</div>
   <div id="inv" class="row" role="group" aria-label="Inventory"></div>
   <p class="help">Tap bare ground to walk, or use the arrow keys. Walk off the edge of the screen to go to the next one; click a door or ladder to go through it (Look only describes it). Tap a verb, then tap something in the scene. Tap an item in your pack to use it on the scene, or tap a second item to combine the two. Choose Talk, then tap a character to start a conversation. With a mouse: right-click cycles verbs, keys 1 to 4 pick them (or pick replies while talking), M opens the map, C reads the compass, H or the HINT button says plainly what to do next, Esc opens the save menu. The game autosaves in this browser.</p>
-  <p class="help">Version 0.8: two acts and a side errand, 22 places on the map plus 4 interiors (your house and the inside of a great oak), characters to talk to, autosave and save codes. 16 EGA colors, 320 by 200.</p>
+  <p class="help">Version 0.9: two acts and a side errand, 22 places on the map plus 5 interiors (your house, the ink cellar under it, and the inside of a great oak), characters to talk to, autosave and save codes. 16 EGA colors, 320 by 200.</p>
 </main>
 <div class="pmr-license"><p>&copy; 2026 Post Millennium Renaissance &middot; <a href="https://www.postmillenniumrenaissance.com/" target="_top">postmillenniumrenaissance.com</a> &middot; Free for noncommercial use under <a href="https://polyformproject.org/licenses/noncommercial/1.0.0/" target="_blank" rel="noopener noreferrer">PolyForm Noncommercial 1.0.0</a>.</p></div>
 <script>
@@ -513,7 +514,7 @@ SC.cross={
 /* ---------- state and helpers ---------- */
 var S=null;
 var wr={x:232,y:166,face:-1,fr:0,ph:0,tx:null,ty:null,after:null};
-var MAXS=110;
+var MAXS=120;
 var ITEMS={map:'Map',compass:'Compass',feather:'Feather',jar:'Jam jar',inkjar:'Ink jar',trowel:'Trowel',tea:'Tea tin',acorn:'Acorns',button:'Button',spoon:'Spoon',bell:'Bell',cone:'Sap cone',sock:'Red sock'};
 function fresh(){return {room:'house',score:0,inv:['feather'],f:{},got:{},visited:{},inked:{},acorns:0,gEnt:0,gIdx:0,gMut:0,verb:'look',sel:null,last:'',over:false,mapOpen:false,n:0,compass:null,cprefix:false,dlg:null,pre:''}}
 function has(id){return S.inv.indexOf(id)>=0}
@@ -1651,8 +1652,6 @@ SC.house={
     R(0,0,W,10,6);D(0,8,W,3,6,0);R(0,122,W,3,8);
     R(0,125,W,75,6);D(0,125,W,75,6,8);for(y=132;y<200;y+=10){R(0,y,W,1,0);for(i=0;i<6;i++)R((r()*320)|0,y,1,10,0)}
     for(i=0;i<4;i++)R([0,122,186,272][i],10,4,112,6);
-    /* rug */
-    E(160,174,70,13,4);E(160,174,60,10,14);E(160,174,48,7,1);E(160,174,14,4,4);
     /* window */
     R(30,34,44,44,6);R(33,37,38,37,11);E(45,70,13,7,2);E(62,71,11,6,10);E(44,47,8,3,15);R(51,37,2,37,6);R(33,54,38,2,6);R(27,76,50,4,6);R(27,80,50,1,0);
     /* coat hook, with Master Quill's other coat */
@@ -1677,6 +1676,14 @@ SC.house={
   props:function(t){
     return [
       {y:0,fn:function(){
+        /* the rug, or what was under it */
+        if(!S.f.rug){E(160,174,70,13,4);E(160,174,60,10,14);E(160,174,48,7,1);E(160,174,14,4,4)}
+        else{
+          P([[140,163],[188,163],[184,153],[144,153]],6);Ln(154,153,152,163,0);Ln(168,153,168,163,0);Ln(178,153,180,163,0);E(166,157,3,2,8);E(166,157,1,1,6);
+          R(140,163,48,20,6);R(140,163,48,1,14);R(143,166,42,15,0);
+          for(var s=0;s<4;s++){R(146+s*3,178-s*3,36-s*6,2,s<2?6:8);R(146+s*3,178-s*3,36-s*6,1,s<2?14:7)}
+          R(96,168,34,13,4);R(96,171,34,2,14);R(96,176,34,2,1);R(96,180,34,1,0);E(130,174,4,6,14);E(130,174,2,3,4);R(130,174,1,1,0);
+        }
         /* wall chart: fills in as you ink */
         R(128,18,60,46,6);R(130,20,56,42,14);
         var ids=mapped(),i,minx=9,miny=9;
@@ -1872,6 +1879,8 @@ SC.crown={
 
 /* ---------- documents, drawn for the paper overlay ---------- */
 function drawPaper(kind){
+  if(kind==='book'){drawBook();return}
+  if(kind==='mouse'){drawMouseMap();return}
   var r=rng(561),x,i;
   R(0,0,W,200,0);R(10,8,300,184,14);D(10,8,300,14,14,15);D(10,178,300,14,14,6);
   for(i=0;i<60;i++){x=10+r()*300;R(x,r()<0.5?8:190,3+r()*6,2,0)}
@@ -1896,6 +1905,168 @@ function drawPaper(kind){
     R(262,158,26,10,6);R(284,148,10,12,6);R(266,168,3,10,6);R(281,168,3,10,6);Ln(262,158,254,150,6);R(289,151,2,2,0); /* HERE BE DOG */
     Ln(146,160,250,168,9);Ln(146,161,250,169,9);
   }
+}
+/* ---------- the ink cellar: art, its two documents, and Wren under the influence ---------- */
+/* brew bits: 1 Cinder (red), 2 Tide (blue), 4 Noon (yellow) */
+var BREW_COL=[[3,3],[4,12],[1,9],[5,13],[14,15],[14,12],[2,10],[6,0]];
+function brew(){return (S.f.brew|0)&7}
+function bottle(x,y,w,h,c){
+  R(x,y-h,w,h,c);R(x+(w>>1)-1,y-h-3,3,3,c);R(x+(w>>1)-1,y-h-5,3,2,6);R(x+1,y-h+1,1,h-2,15);R(x,y,w,1,0);
+}
+
+SC.cellar={
+  bg:function(){
+    use(bgX);var r=rng(601),x,y,i;
+    /* stone walls */
+    R(0,0,W,134,8);
+    for(y=0;y<134;y+=14){R(0,y,W,1,0);for(x=((y/14)&1)?12:0;x<320;x+=30)R(x,y,1,14,0)}
+    for(i=0;i<260;i++)R(r()*320,r()*132,2,1,r()<0.7?0:7);
+    R(0,0,W,6,6);R(0,6,W,2,0);
+    /* flagstones and a floor drain */
+    R(0,134,W,66,0);
+    for(y=136;y<200;y+=16)for(x=(((y-136)/16)&1)?-20:0;x<320;x+=42){R(x,y,40,14,8);R(x+4+r()*28,y+3+r()*8,3,1,7)}
+    E(226,190,9,3,0);for(i=-6;i<=6;i+=4)R(226+i,188,1,5,7);
+    /* the stairs up, and the light from the kitchen */
+    R(0,8,46,30,6);R(3,8,40,26,14);D(3,8,40,26,14,6);
+    for(i=0;i<12;i++){var sx=60-i*5,sy=134-i*9;R(sx,sy,28,4,6);R(sx,sy,28,1,14);R(sx,sy+4,28,5,0)}
+    Ln(92,132,36,30,6);Ln(93,132,37,30,6);R(90,120,3,14,6);
+    /* bottle shelves */
+    var cols=[1,2,3,4,5,9,10,11,12,13,14,7];
+    [62,94].forEach(function(sy){
+      R(114,sy,118,3,6);R(114,sy+3,118,1,0);R(118,sy+4,3,7,6);R(224,sy+4,3,7,6);
+      var bx=117;
+      while(bx<224){var w=6+((r()*5)|0),h=8+((r()*14)|0),c=cols[(r()*cols.length)|0];
+        bottle(bx,sy-1,w,h,c);if(r()<0.45)R(bx+1,sy-1-(h>>1),w-2,3,15);bx+=w+3}
+    });
+    /* the top shelf, well out of reach */
+    R(188,32,42,3,6);R(188,35,42,1,0);R(192,36,3,6,6);R(223,36,3,6,6);
+    /* drying herbs */
+    for(i=0;i<4;i++){var hx=72+i*11,len=12+((i*7)%9);Ln(hx,8,hx,8+len,6);E(hx,12+len,4,6,[2,6,14,2][i]);E(hx-2,15+len,2,3,[10,4,6,10][i])}
+    /* an antler, mounted */
+    var a=[[262,40,256,24],[256,24,244,20],[256,24,258,14],[251,23,249,13],[266,40,272,24],[272,24,284,20],[272,24,270,14],[277,23,279,13]];
+    for(i=0;i<a.length;i++){Ln(a[i][0],a[i][1],a[i][2],a[i][3],15);Ln(a[i][0]+1,a[i][1],a[i][2]+1,a[i][3],7)}
+    R(252,40,26,7,6);R(256,42,18,1,14);
+    /* the reagent table */
+    R(230,120,84,5,6);R(230,120,84,1,14);R(234,125,4,16,6);R(306,125,4,16,6);
+    /* mouse hole, with a very small mat */
+    E(138,127,7,8,0);R(131,127,15,7,0);R(132,134,13,2,4);
+  },
+  props:function(t){
+    return [
+      {y:0,fn:function(){
+        var i;
+        /* the gold bottle */
+        if(!S.f.gold){bottle(203,31,11,13,14);R(205,23,7,4,4);if(Math.sin(t*3)>0.6){R(201,16,1,5,15);R(199,18,5,1,15)}}
+        /* toad, lodging */
+        R(240,82,32,3,6);
+        E(256,63,13,5,11);R(243,63,27,16,11);E(256,78,13,3,11);R(249,56,15,4,11);R(246,63,2,14,15);
+        R(247,51,19,5,7);R(247,55,19,1,0);R(251,52,2,2,0);R(256,52,2,2,0);R(261,52,2,2,0);
+        R(265,70,1,11,6);R(261,75,5,1,6);R(261,76,1,5,6);                                /* his chair */
+        E(256,75,8,5,2);E(251,70,3,3,2);E(261,70,3,3,2);if(Math.sin(t*0.9)<0.92){R(251,69,1,2,14);R(261,69,1,2,14)}R(252,76,9,1,0);
+        /* bat */
+        R(151,6,2,4,0);E(152,15,4,6,0);P([[149,11],[140,22],[146,20],[149,24]],0);P([[155,11],[164,22],[158,20],[155,24]],0);
+        if(Math.sin(t*0.6)>0.85){R(150,18,1,1,12);R(154,18,1,1,12)}
+        /* someone at home in the wall */
+        if(Math.sin(t*1.9)>0){R(137,128,2,2,14)}
+        /* three flasks: coal, sea, midday */
+        for(i=0;i<3;i++){var cx=242+i*27,c=[4,1,14][i];
+          R(cx-3,94,7,12,7);R(cx-3,91,7,3,6);E(cx,110,10,9,c);R(cx-7,104,2,8,15);R(cx-5,108,11,7,15);
+          if(i===0){R(cx,109,1,5,4);R(cx-1,111,3,3,12);R(cx,112,1,2,14)}
+          else if(i===1){Ln(cx-4,112,cx-2,110,1);Ln(cx-2,110,cx,112,1);Ln(cx,112,cx+2,110,1);Ln(cx+2,110,cx+4,112,1)}
+          else{R(cx-1,110,3,3,6);R(cx,108,1,1,6);R(cx,114,1,1,6);R(cx-3,111,1,1,6);R(cx+3,111,1,1,6)}
+        }
+      }},
+      {y:150,fn:function(){
+        /* lectern and the stillroom book */
+        R(96,126,6,22,6);R(88,146,22,4,6);R(88,150,22,1,0);
+        P([[81,117],[115,111],[117,126],[83,131]],6);
+        P([[84,116],[99,113],[99,125],[86,128]],15);P([[99,113],[112,112],[114,123],[99,125]],15);Ln(99,113,99,125,0);
+        for(var i=0;i<3;i++){Ln(87,118+i*3,96,116+i*3,8);Ln(102,116+i*3,110,115+i*3,8)}
+        R(105,121,3,3,4);
+      }},
+      {y:166,fn:function(){
+        /* the cauldron */
+        var b=brew(),c=BREW_COL[b],i;
+        Ln(163,158,155,170,7);Ln(193,158,201,170,7);
+        flame(170,170,t,0);flame(178,171,t,2);flame(186,170,t,4);
+        E(178,148,23,15,0);R(159,142,2,9,8);R(162,139,1,4,7);
+        E(178,135,24,6,8);E(178,135,21,4,0);ED(178,136,19,3,c[0],c[1]);
+        for(i=0;i<4;i++){var a=(t*(0.7+i*0.13)+i*0.27)%1;R(166+i*8,134-a*(b?16:7),2,2,c[i&1])}
+        if(b)for(i=0;i<3;i++){var s=(t*0.25+i/3)%1;E(170+i*9+Math.sin(t+i)*3,126-s*34,3-s*2,2,7)}
+      }},
+      {y:183,fn:function(){
+        /* the one honest barrel */
+        E(305,166,13,17,6);R(292,156,27,2,8);R(292,174,27,2,8);E(305,151,11,3,14);E(305,151,8,2,6);R(300,163,11,7,15);R(302,165,7,3,0);
+      }}
+    ];
+  },
+  fg:function(){}
+};
+
+/* ---------- documents ---------- */
+function parchment(){
+  var r=rng(611),i;
+  R(0,0,W,200,0);R(10,8,300,184,14);D(10,8,300,12,14,15);D(10,180,300,12,14,6);
+  for(i=0;i<320;i++)R(12+r()*296,10+r()*180,1,1,r()<0.5?6:15);
+}
+function emptyFlask(x,y){E(x,y+6,8,8,6);E(x,y+6,6,6,14);R(x-3,y-8,7,7,6);R(x-1,y-6,3,7,14);R(x,y+3,1,5,6);R(x-2,y+3,5,1,6)}
+function drawBook(){
+  parchment();var i;
+  R(158,14,3,172,6);
+  var at=[[24,24],[24,104],[174,24],[174,104]];
+  for(i=0;i<4;i++){
+    var x=at[i][0],y=at[i][1];
+    emptyFlask(x+10,y+18);R(x+24,y+23,9,2,0);R(x+28,y+19,2,9,0);emptyFlask(x+47,y+18);
+    if(i===3){R(x+35,y+19,2,9,14);emptyFlask(x+47,y+52);R(x+24,y+57,9,2,0);R(x+28,y+53,2,9,0)}
+    R(x+62,y+21,10,2,0);R(x+62,y+26,10,2,0);
+  }
+  /* small */  R(101,52,8,2,6);R(104,45,3,7,1);R(104,41,3,4,12);R(102,39,7,2,2);Ln(92,34,100,42,8);Ln(92,44,100,48,8);
+  /* light */  E(105,120,4,4,12);R(102,125,7,13,1);R(100,119,11,2,2);for(i=0;i<3;i++){R(98+i*7,146-i%2*3,1,8,8)}
+  /* green */  E(256,46,14,9,2);E(249,36,5,5,2);E(263,36,5,5,2);R(249,35,2,2,0);R(263,35,2,2,0);R(249,49,15,1,0);
+  /* sepia */  E(256,132,15,10,6);E(269,140,6,4,6);E(243,124,4,3,6);R(254,128,4,4,0);Ln(244,148,268,118,4);Ln(244,118,268,148,4);
+}
+function drawMouseMap(){
+  parchment();var i;
+  /* the cauldron, a mountain */
+  E(84,70,34,24,8);E(84,50,36,7,0);E(84,50,30,4,5);E(78,36,4,3,7);E(90,28,5,4,7);
+  /* the cheese, centre of the world */
+  var ch=[[134,118],[190,96],[190,128],[134,136]];PD(ch,14,12);for(i=0;i<4;i++){var a0=ch[i],a1=ch[(i+1)%4];Ln(a0[0],a0[1],a1[0],a1[1],0);Ln(a0[0],a0[1]+1,a1[0],a1[1]+1,0)}
+  Ln(134,126,190,108,0);E(152,128,3,3,6);E(174,118,4,4,6);E(182,103,3,2,6);E(166,108,2,2,6);
+  for(i=0;i<8;i++){var a=i*0.785;Ln(164+Math.cos(a)*40,114+Math.sin(a)*30,164+Math.cos(a)*48,114+Math.sin(a)*37,6)}
+  /* the road from home */
+  for(i=0;i<13;i++)R(34+i*9,168-i*4,4,2,4);
+  E(28,172,9,9,0);R(19,172,19,10,0);
+  /* the stairs */
+  for(i=0;i<6;i++){R(32+i*9,116+i*4,9,2,6);R(41+i*9,116+i*4,2,5,6)}
+  /* THE BOOT */
+  P([[232,40],[262,40],[264,108],[296,118],[298,138],[230,138]],6);R(230,138,70,7,0);R(232,48,31,4,0);
+  for(i=0;i<4;i++)Ln(246,66+i*11,262,62+i*11,14);
+  for(i=0;i<3;i++){Ln(216-i*8,70+i*8,224-i*4,82+i*6,4);Ln(300-i*5,150+i*8,292-i*9,160+i*7,4)}
+  R(226,156,58,2,0);for(i=0;i<11;i++)R(228+i*5,162,3,6,0);
+  /* a cat, firmly crossed out */
+  E(276,28,11,8,8);P([[266,24],[268,14],[273,21]],8);P([[279,21],[284,14],[286,24]],8);Ln(262,14,292,40,4);Ln(292,14,262,40,4);
+}
+
+/* ---------- Wren, under the influence ---------- */
+var tinyC=mk(48,52),tinyX=tinyC.getContext('2d');
+function frogDraw(x,y,f,fr){
+  x=Math.round(x);y=Math.round(y)-(fr===1?3:0);
+  R(x-11,y-2,7,2,2);R(x+5,y-2,7,2,2);E(x-7,y-5,4,4,2);E(x+7,y-5,4,4,2);
+  E(x,y-8,8,7,10);E(x,y-6,5,4,14);
+  E(x-4,y-15,3,3,10);E(x+4,y-15,3,3,10);R(x-5+(f>0?1:0),y-16,2,2,0);R(x+3+(f>0?1:0),y-16,2,2,0);
+  R(x-5,y-11,11,1,2);
+  R(x-7,y-20,15,2,2);R(x-4,y-26,9,6,2);R(x-4,y-21,9,1,4);
+  for(var i=0;i<6;i++)R(x-5*f-i*f-(f>0?2:0),y-24-i*2,4,2,12);
+}
+function heroDraw(t){
+  var k=S.potion&&S.potion.k,x=wr.x,y=wr.y,talk=!!S.dlg;
+  if(k==='frog'){frogDraw(x,y,wr.face,wr.fr);return}
+  if(k==='small'){
+    use(tinyX);tinyX.clearRect(0,0,48,52);wrenDraw(24,48,wr.face,wr.fr,talk);use(ctx);
+    ctx.drawImage(tinyC,Math.round(x)-12,Math.round(y)-24,24,26);return;
+  }
+  if(k==='float'){var lift=14+Math.round(Math.sin(t*3)*3);E(Math.round(x),Math.round(y),8,2,0);wrenDraw(x,y-lift,wr.face,0,talk);return}
+  wrenDraw(x,y,wr.face,wr.fr,talk);
 }
 
 /* ---------- the six new screens ---------- */
@@ -3175,6 +3346,7 @@ function blowWhistle(){
   var w={
     house:'A single large bubble rises in the crock and pops. Mildred has opinions.',
     loft:'The mouse sits up, salutes, and returns to its crumb.',
+    cellar:'Every bottle on the shelves rings one thin, sour note. Something in the mouse hole shouts.',
     cottage:'You hear nothing. Somewhere to the north, a squirrel drops a ledger.',
     garden:'Barnaby’s ceramic ears stay exactly where they are. You think.',
     cross:'Very far off, something barks once. There is no dog in the Vale. You have checked.',
@@ -3409,6 +3581,118 @@ function errandHint(){
   for(var i=0;i<st.length;i++)if(!st[i][0])return st[i][1];
   return '';
 }
+/* ---------- the ink cellar, under the kitchen rug ----------
+   Three flasks, any two make a potion (all three make Sepia). Effects are temporary and only change how Wren is drawn
+   and a few replies. Floating reaches the gold ink; being small gets you into the mouse hole.
+   Flasks never run out and nothing is consumed, so nothing down here can be locked out. */
+
+ITEMS.gold='Gold ink';
+RECTS.gold=[[5,6,7,8,14],[6,7,1,6,15],[5,9,7,3,4],[7,4,3,2,14],[7,2,3,2,6],[5,14,7,1,6],[12,3,1,3,15],[11,4,3,1,15]];
+paintIcon('gold');
+ITEMLOOK.gold='Gold ink, heavy for its size. The label, in Master Quill’s hand: FOR THE LAST LINE.';
+
+PAPER.book='THE STILLROOM BOOK. To be SMALL, marry the sea to a coal. To be LIGHT, let the coal and the midday agree. To go GREEN ABOUT THE GILLS, drown the midday in the sea. All three make SEPIA, which is not for drinking. Everything wears off. In the margin: “What is out of reach is only out of reach of heavy people. The mouse keeps the best maps, but you are too large to borrow one.”';
+PAPER.mouse='A map of this cellar, drawn on the back of a label, to scale: the mouse’s scale. The cheese is the centre of the world. The cauldron is a mountain. There is a cat, firmly crossed out. In the east stands a vast brown BOOT with warning lines round it, and underneath, very small and very neat: KICKS THINGS.';
+
+/* ---------- brewing ---------- */
+var POUR={1:'A glug of Cinder. The water turns a confident red and smells of struck matches.',2:'A glug of Tide. The water turns deep blue, and you would swear it has a horizon.',4:'A glug of Noon. The water turns yellow and gives off a little warmth of its own.',
+  3:'Sea and coal meet, argue, and settle on PURPLE. Stir no further.',5:'Coal and midday agree on ORANGE, at once and with enthusiasm. Bubbles leave the surface and keep going up.',6:'The midday drowns in the sea. GREEN. Something in the cauldron says “ribbit”, which is not an ingredient.',
+  7:'All three. The colours give up and become SEPIA, a thorough, scholarly brown.'};
+var BREWS={3:['small','The purple goes down like blackcurrant and keeps going. The ceiling leaves. The table legs become architecture. You are, for the moment, the height of a teacup.'],
+  5:['float','The orange tastes of marmalade. Your boots lose interest in the floor, and you hang a yard up, turning gently.'],
+  6:['frog','The green is exactly as bad as it looks. There is a wet pop. You are a frog. You have kept the hat.']};
+function effect(){return S.potion?S.potion.k:null}
+function pour(bit){
+  var b=brew();
+  if(b&bit)return 'There is a good measure of that in already. More of the same is only more.';
+  S.f.brew=b|bit;return POUR[S.f.brew];
+}
+function ladle(){
+  var b=brew();
+  if(BREWS[b]){S.f.brew=0;S.potion={k:BREWS[b][0],left:60};pts(1,'potion_'+BREWS[b][0]);return BREWS[b][1]}
+  if(b===7){S.f.brew=0;return 'You raise a ladle of Sepia, remember the book, and pour the whole lot down the floor drain. The drain will be scholarly for weeks.'}
+  if(b)return 'One colour on its own is only coloured water. It wants company.';
+  return 'Clean water, hot, waiting for an idea. The flasks are on the right.';
+}
+function tip(){
+  if(!brew())return 'The cauldron rings like a cheap bell. Your toe files a complaint.';
+  S.f.brew=0;return 'A firm boot tips the brew down the floor drain, and the drain burps in colour. Fresh water trickles in from somewhere.';
+}
+function potionTick(dt){
+  if(!S.potion)return;
+  S.potion.left-=dt;
+  if(S.potion.left<=0){S.potion=null;say('The potion wears off with a small pop. You are the usual size, weight and colour again.')}
+}
+function cellarCombine(k){
+  if(k==='gold|map'){
+    if(S.f.gilded)return 'The border is gilded already. A second line would be showing off.';
+    S.f.gilded=1;pts(2,'gilded');return 'You draw one gold line round the edge of the Great Map, in a single breath, the way he does. It catches the light. The last line, drawn early: you have always done things in your own order.';
+  }
+  if(k==='feather|gold')return 'A little gold on the nib. Very fine. It wants a map.';
+}
+
+/* ---------- under the rug ---------- */
+var house=ROOMS.house;
+house.hot.forEach(function(h){
+  if(h.id!=='rug')return;
+  h.show=function(){return !S.f.rug};
+  h.v.look='A rag rug in concentric ovals. Master Quill calls it a contour map of nowhere. It sounds hollow when you cross the middle.';
+  h.v.hand=function(){S.f.rug=1;pts(1,'rug');return 'You drag the rug aside and roll it up. Under it, square and plainly not wanting to be found, is a trapdoor. You haul it open by the iron ring. Stone steps go down. (Click the opening to follow them.)'};
+});
+house.hot.unshift(
+  {id:'rugroll',n:'Rolled rug',r:[94,166,40,16],at:[104,180],show:function(){return !!S.f.rug},v:{
+    look:'The rug, rolled up like a very flat pastry.',hand:'You could put it back, and then you would only have to find the trapdoor again.',
+    talk:'You thank it for keeping the secret. It kept it from you.',boot:'It unrolls an inch and thinks better of it.'}},
+  {id:'trapdoor',n:'Trapdoor',r:[140,154,48,28],at:[164,180],show:function(){return !!S.f.rug},v:{
+    look:'An open trapdoor with stone steps going down. Up comes a smell of oak gall, hot copper and, faintly, frog.'}});
+house.exits.push({side:'E',a:166,b:180,to:'cellar',soft:true,zone:[140,162,48,20],go:[164,174],land:[212,174],show:function(){return !!S.f.rug}});
+
+ROOMS.cellar={
+  name:'The Ink Cellar',short:'Ink Cellar',inside:'cottage',walk:{x0:3,x1:317,y0:140,y1:186},
+  arrive:function(first){return first?"Stone steps, cool air, and bottles to the ceiling. A cauldron simmers, three fat flasks wait on a table and a book lies open on a stand. You were always told this was where the coal lived.":"The Ink Cellar. Something bubbles hello.";},
+  exits:[{side:'W',a:140,b:186,to:'house',soft:true,zone:[0,20,66,118]}],
+  hot:[
+    hsp('pathw','Stairs up',[0,20,66,118],[30,160],"The steps back up to the kitchen and its ordinary colours."),
+    hsp('goldbottle','Top shelf bottle',[188,8,42,28],[208,150],"A small stoppered bottle, alone on the top shelf and lettered in red: GOLD. FOR THE LAST LINE.",
+      function(){if(effect()!=='float')return 'It is a full yard beyond your fingertips. Jumping is undignified and also does not work.';return take('gold','gold',2,'You drift up, collect the bottle and drift back, feeling that this is how shelves should have worked all along. You have the gold ink.')},
+      "You ask it to come down. It has heard that one.","You kick the wall below it. The bottle rattles, and you stop at once."),
+    hsp('mousehole','Mouse hole',[125,114,26,24],[138,148],"A neat arch at the foot of the wall, with a mat the size of a stamp. Something inside is scratching away with a very small pen.",
+      function(){if(effect()!=='small')return 'You could get one finger in, and the finger would not be welcome.';S.f.mousemap=1;pts(2,'mousemap');openPaper('mouse');return PAPER.mouse},
+      function(){return effect()==='small'?'“Come in, then,” says a voice. “Wipe your feet.”':'You say hello. The scratching stops, then carries on, pointedly.'},
+      "Considering what may be written about you in there, no."),
+    hsp('book','Stillroom book',[80,108,40,30],[100,160],function(){S.f.book=1;openPaper('book');return PAPER.book},function(){S.f.book=1;openPaper('book');return PAPER.book},"You read a line aloud. The cauldron listens with visible alarm, and you stop.","Four generations of recipes. Not with that boot."),
+    hsp('cauldron','Cauldron',[154,126,48,44],[142,170],function(){var n=['clear water','red','blue','PURPLE','yellow','ORANGE','GREEN','SEPIA'][brew()];return 'A round black cauldron over a little burner. At the moment it holds '+n+'.'+(BREWS[brew()]?' It smells finished. Use Hand to drink.':'')},ladle,"You hum to it. It simmers on the off-beat.",tip),
+    hsp('cinder','Flask of Cinder',[230,88,24,34],[240,146],"A fat flask of red, labelled CINDER, with a little coal-fire on it.",function(){return pour(1)},"It is warm, and it crackles if you lean close.","Glass, and full of the red one. Think about your boots."),
+    hsp('tide','Flask of Tide',[257,88,24,34],[266,146],"A fat flask of blue, labelled TIDE, with a wave. It goes in and out twice a day.",function(){return pour(2)},"Put your ear to it and you hear the sea, which is some distance away.","It sloshes resentfully."),
+    hsp('noon','Flask of Noon',[284,88,24,34],[284,146],"A fat flask of yellow, labelled NOON, with a small sun. It casts its own shadow.",function(){return pour(4)},"It does not speak, but it does brighten.","You would be kicking the middle of the day."),
+    hsp('shelves','Potion shelves',[114,42,118,56],[170,150],"Dozens of bottles in Master Quill's labelling: TUESDAY FOG. MOSS (CHEERFUL). MOSS (OTHERWISE). ESSENCE OF LATE FEE.","You shake one gently. Something inside shakes back.","A bottle marked ECHO repeats it, a little better than you said it.","One kick, forty potions, all at once. You would be found as a purple floating frog."),
+    hsp('herbs','Drying herbs',[66,8,48,34],[96,148],"Oak gall, woad and onion skins, hung up to dry: colours, before they know they are colours.","You crumble a leaf and are blue to the second knuckle.","They rustle. It is the draught.","They are over your head, and dignified about it."),
+    hsp('antler','Antler',[240,10,50,38],[232,150],"A single antler on a plaque: GIVEN FREELY. DO NOT ASK HIM ABOUT IT.","It is higher than you are, and you have promised nothing about asking him.","It has nothing to add to the plaque.","Out of range, fortunately for Magnus's feelings."),
+    hsp('toad','Lodger',[240,50,32,34],[232,150],"A toad in a roomy jar with air holes and a little chair. The label says LODGER. PAYS IN FLIES.","You tap the glass. He turns his chair round.",function(){return effect()==='frog'?'“Room’s taken,” says the toad, at once.':'He says nothing, which is how you know he is up to date with the rent.'},"You do not evict by boot. There are procedures."),
+    hsp('bat','Bat',[140,2,26,24],[152,148],"A bat, asleep upside down. One eye is not quite doing its share.","Far too high, and it knows.","You whisper. It whispers back something about people who come down stairs.","You would miss, and it would remember."),
+    hsp('barrel','Ink barrel',[292,148,28,36],[276,180],"A barrel stencilled INK, BLACK, ORDINARY. Everything else down here is showing off.","The tap is stiff and labelled NOT ON THE FLOOR, with a floor underneath that says otherwise.","It sloshes. That is all the conversation it has.","It is full. You find this out through your toes.")
+  ]
+};
+ROOM_IDS.push('cellar');
+
+/* ---------- the frog, noticed ---------- */
+[1,2,3].forEach(function(n){patch('marsh','frog'+n,'v','talk',function(){if(effect()==='frog')return '“Ribbit,” you say, fluently. The choir hears you out, confers, and files you under baritone.'})});
+patch('marsh','heron','v','look',function(){if(effect()==='frog')return 'The heron considers you at length, in a manner you recognise from people at buffets.'});
+use_('grove','hazel','gold','Hazel: “Gold? In a grove? Squirrels bury things. You would never see it again.”');
+
+/* ---------- hints ---------- */
+function cellarHint(){
+  var st=[
+    [S.f.rug,'the rug in your house sounds hollow. Move it with Hand.'],
+    [S.visited.cellar,'go down the trapdoor in your house.'],
+    [S.f.book,'read the book on the stand in the cellar.'],
+    [S.f.gold,'choose Hand. Pour Cinder and Noon into the cauldron, use Hand on the cauldron to drink, then reach for the top shelf while you float.'],
+    [S.f.mousemap,'choose Hand. Pour Cinder and Tide, drink from the cauldron, then use Hand on the mouse hole while you are small.'],
+    [S.f.gilded,'choose Hand, then in your pack click the gold ink and then the map.'],
+    [S.got.potion_frog,'there is a third pair. Try Tide and Noon.']];
+  for(var i=0;i<st.length;i++)if(!st[i][0])return st[i][1];
+  return '';
+}
 
 /* ---------- verbs, registry, dialogue, compass, map ---------- */
 var REDUCED=false;try{REDUCED=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)}catch(e){}
@@ -3532,7 +3816,7 @@ function groceryList(){
 function plainStages(){return [
   {done:function(){return S.f.jar&&S.f.map&&S.f.compass&&S.f.tea||S.f.ink},
    a:function(){return 'Collect your things from your house.'},
-   b:function(){var m=[];if(!S.f.map)m.push('the map (drafting table)');if(!S.f.compass)m.push('the compass (drafting table)');if(!S.f.jar)m.push('the jam jar (windowsill)');if(!S.f.tea)m.push('the tea tin (shelf by the hearth)');return (S.room==='house'?'':'Go indoors through the cottage\'s front door. ')+'Use Hand on '+m.join(', ')+'. Then leave by the front door, at the bottom of the screen, and walk west to the Gnome Garden.'}},
+   b:function(){var m=[];if(!S.f.map)m.push('the map (drafting table)');if(!S.f.compass)m.push('the compass (drafting table)');if(!S.f.jar)m.push('the jam jar (windowsill)');if(!S.f.tea)m.push('the tea tin (shelf by the hearth)');return (S.room==='house'?'':ROOMS[S.room].inside==='cottage'?'Go back to the main room of your house. ':'Go indoors through the cottage\'s front door. ')+'Use Hand on '+m.join(', ')+'. Then leave by the front door, at the bottom of the screen, and walk west to the Gnome Garden.'}},
   {done:function(){return S.f.ink},
    a:function(){return 'Fill the jam jar with ink.'},
    b:function(){return 'Go west of the cottage to the Gnome Garden. Choose Hand, then click the jam jar in your pack, then click the mossy log on the left of the garden. Inkcap mushrooms drip ink into the jar.'}},
@@ -3590,8 +3874,9 @@ function plainHint(){
 function showHint(){
   var h=plainHint();
   if(hintMemo.k===h.k)hintMemo.n++;else{hintMemo.k=h.k;hintMemo.n=1}
-  var side=errandHint();
-  say('Hint: '+h.a+(hintMemo.n>1?' '+h.b+(side?' Side errand: '+side:''):' (Press HINT again for more detail.)'));
+  var side=errandHint(),cel=cellarHint();
+  var extra=cel&&(!side||S.room==='cellar'||(S.room==='house'&&!S.f.rug))?' The cellar: '+cel:side?' Side errand: '+side:'';
+  say('Hint: '+h.a+(hintMemo.n>1?' '+h.b+extra:' (Press HINT again for more detail.)'));
 }
 
 /* ---------- inking the map, and the finale ---------- */
@@ -3635,6 +3920,7 @@ function combine(a,b){
   if(k==='feather|inkjar'){S.f.quill=1;out='You dip the feather in the ink. It makes a fine quill, an excellent pen, and a questionable decision about your hat.'}
   else if(k==='feather|map')out=inkMap();
   else if((out=sideCombine(k))!==undefined){}
+  else if((out=cellarCombine(k))!==undefined){}
   else if(k==='inkjar|map')out='You pour ink onto the map. It is now a stain with a border. Cartography does not work this way.';
   else if(k==='cone|tea'||k==='cone|jar')out='You consider combining them. Whatever you are imagining is sticky, and Fennel would not approve.';
   else out='You try the '+nm(a)+' with the '+nm(b)+'. They do not get along.';
@@ -3659,6 +3945,7 @@ function thumb(id){
   thumbCache[id]=c;return c;
 }
 function openMap(){
+  $('mapview').classList.toggle('gilded',!!S.f.gilded);
   var gd=$('mapgrid'),cells=[],i,j,minx=9,miny=9,maxx=-9,maxy=-9;gd.innerHTML='';
   mapped().forEach(function(id){var r=ROOMS[id];minx=Math.min(minx,r.mx);maxx=Math.max(maxx,r.mx);miny=Math.min(miny,r.my);maxy=Math.max(maxy,r.my)});
   var rows=maxy-miny+1,cols=maxx-minx+1;
@@ -3867,7 +4154,7 @@ function checkExit(){
   var rm=ROOMS[S.room],z=rm.walk;
   for(var i=0;i<rm.exits.length;i++){
     var e=rm.exits[i],hit=false;
-    if(e.show&&!e.show())continue;
+    if(e.go||e.show&&!e.show())continue;   /* a `go` exit (the trapdoor) is taken by clicking it, never by wandering over it */
     if(e.side==='W')hit=wr.x<=z.x0+EXM&&wr.y>=e.a-EXPAD&&wr.y<=e.b+EXPAD;
     else if(e.side==='E')hit=wr.x>=z.x1-EXM&&wr.y>=e.a-EXPAD&&wr.y<=e.b+EXPAD;
     else if(e.side==='N')hit=wr.y<=z.y0+EXM&&wr.x>=e.a-EXPAD&&wr.x<=e.b+EXPAD;
@@ -3884,6 +4171,7 @@ var keys={};
 function kdir(){return {x:(keys.ArrowRight||keys.d||keys.D?1:0)-(keys.ArrowLeft||keys.a||keys.A?1:0),y:(keys.ArrowDown||keys.s||keys.S?1:0)-(keys.ArrowUp||keys.w||keys.W?1:0)}}
 function tick(dt){
   if(S.over||S.mapOpen||S.dlg||gmOpen)return;
+  potionTick(dt);
   var kd=kdir();
   if(kd.x||kd.y){
     var z=ROOMS[S.room].walk,m=70*dt,l=Math.sqrt(kd.x*kd.x+kd.y*kd.y);
@@ -3907,7 +4195,9 @@ function click(x,y){
   var h=hotAt(x,y),ex=exitAt(x,y),item=S.sel,verb=S.verb;
   if(verb==='boot'&&!item)addMark(x,y);
   /* a click in a doorway always walks you out of it, whatever is painted there */
-  if(ex&&!item&&!(ex.soft&&verb==='look')){var t=exitTarget(ex,x,y);walkTo(t[0],t[1]);return}
+  if(ex&&!item&&!(ex.soft&&verb==='look')){
+    if(ex.go){walkTo(ex.go[0],ex.go[1],function(){enterRoom(ex.to,S.room)});return}
+    var t=exitTarget(ex,x,y);walkTo(t[0],t[1]);return}
   if(!h&&item==='whistle'){S.sel=null;refreshInv();updateStatus();blowWhistle();return}
   if(!h){walkTo(x,y,verb==='boot'&&!item?function(){say(kickMsg(x,y))}:null);return}
   if(item){S.sel=null;refreshInv();updateStatus();goDo(h,function(){useOn(item,h)});return}
@@ -3975,7 +4265,7 @@ function render(now){
   var t=REDUCED?0:now/1000;
   use(ctx);R(0,0,W,H,0);ctx.drawImage(bgC,0,0);
   var sc=SC[S.room],list=sc.props(t);
-  list.push({y:wr.y,fn:function(){wrenDraw(wr.x,wr.y,wr.face,wr.fr,!!S.dlg)}});
+  list.push({y:wr.y,fn:function(){heroDraw(t)}});
   list.sort(function(a,b){return a.y-b.y});
   for(var i=0;i<list.length;i++)list[i].fn();
   if(sc.fg)sc.fg();

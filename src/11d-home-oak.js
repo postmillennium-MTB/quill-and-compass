@@ -60,6 +60,7 @@ function blowWhistle(){
   var w={
     house:'A single large bubble rises in the crock and pops. Mildred has opinions.',
     loft:'The mouse sits up, salutes, and returns to its crumb.',
+    cellar:'Every bottle on the shelves rings one thin, sour note. Something in the mouse hole shouts.',
     cottage:'You hear nothing. Somewhere to the north, a squirrel drops a ledger.',
     garden:'Barnaby’s ceramic ears stay exactly where they are. You think.',
     cross:'Very far off, something barks once. There is no dog in the Vale. You have checked.',

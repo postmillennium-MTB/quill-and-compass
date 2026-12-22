@@ -21,6 +21,21 @@ const D=path.resolve(__dirname,'..')+'/';require('fs').mkdirSync(D+'screenshots'
   await click(164,194,4000);await expect('down the hatch',room,'house');
   await click(160,192,3500);await expect('out of the front door',room,'cottage');
   await click(247,116,3500);await expect('back in through the door',room,'house');
+  /* the cellar under the rug */
+  await click(200,176,4000);await expect('hand on the rug moves it',()=>QC.S.f.rug===1,true);
+  await click(164,172,4000);await expect('down the trapdoor',room,'cellar');
+  await click(98,122,3500);await expect('the book opens',()=>!document.getElementById('paper').hidden&&QC.S.f.book===1,true);
+  await p.click('#paperx');
+  await click(242,106,3500);await click(296,106,3000);await expect('two flasks make orange',()=>QC.S.f.brew===5,true);
+  await click(178,140,3500);await expect('drink and float',()=>QC.S.potion&&QC.S.potion.k,'float');
+  await click(209,22,3500);await expect('reach the top shelf',()=>QC.S.inv.includes('gold'),true);
+  await click(242,106,3500);await click(269,106,2500);await click(178,140,3500);await expect('drink and shrink',()=>QC.S.potion&&QC.S.potion.k,'small');
+  await click(137,126,3500);await expect('into the mouse hole',()=>QC.S.f.mousemap===1&&!document.getElementById('paper').hidden,true);
+  await p.click('#paperx');
+  await click(30,80,4000);await expect('up the cellar stairs',room,'house');
+  await p.click('#inv button:has-text("Gold ink")');await p.click('#inv button:has-text("Map")');await p.waitForTimeout(300);
+  await expect('gild the map',()=>QC.S.f.gilded===1,true);
+
   await ev(()=>QC.enter('grove',[170,176]));await p.waitForTimeout(200);
   await click(137,122,3000);await expect('first click opens the oak',()=>QC.S.room+':'+(QC.S.f.treeOpen===1),'grove:true');
   await click(137,122,3500);await expect('second click goes in',room,'tree');

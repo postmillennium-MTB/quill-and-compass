@@ -121,7 +121,7 @@ function groceryList(){
 function plainStages(){return [
   {done:function(){return S.f.jar&&S.f.map&&S.f.compass&&S.f.tea||S.f.ink},
    a:function(){return 'Collect your things from your house.'},
-   b:function(){var m=[];if(!S.f.map)m.push('the map (drafting table)');if(!S.f.compass)m.push('the compass (drafting table)');if(!S.f.jar)m.push('the jam jar (windowsill)');if(!S.f.tea)m.push('the tea tin (shelf by the hearth)');return (S.room==='house'?'':'Go indoors through the cottage\'s front door. ')+'Use Hand on '+m.join(', ')+'. Then leave by the front door, at the bottom of the screen, and walk west to the Gnome Garden.'}},
+   b:function(){var m=[];if(!S.f.map)m.push('the map (drafting table)');if(!S.f.compass)m.push('the compass (drafting table)');if(!S.f.jar)m.push('the jam jar (windowsill)');if(!S.f.tea)m.push('the tea tin (shelf by the hearth)');return (S.room==='house'?'':ROOMS[S.room].inside==='cottage'?'Go back to the main room of your house. ':'Go indoors through the cottage\'s front door. ')+'Use Hand on '+m.join(', ')+'. Then leave by the front door, at the bottom of the screen, and walk west to the Gnome Garden.'}},
   {done:function(){return S.f.ink},
    a:function(){return 'Fill the jam jar with ink.'},
    b:function(){return 'Go west of the cottage to the Gnome Garden. Choose Hand, then click the jam jar in your pack, then click the mossy log on the left of the garden. Inkcap mushrooms drip ink into the jar.'}},
@@ -179,8 +179,9 @@ function plainHint(){
 function showHint(){
   var h=plainHint();
   if(hintMemo.k===h.k)hintMemo.n++;else{hintMemo.k=h.k;hintMemo.n=1}
-  var side=errandHint();
-  say('Hint: '+h.a+(hintMemo.n>1?' '+h.b+(side?' Side errand: '+side:''):' (Press HINT again for more detail.)'));
+  var side=errandHint(),cel=cellarHint();
+  var extra=cel&&(!side||S.room==='cellar'||(S.room==='house'&&!S.f.rug))?' The cellar: '+cel:side?' Side errand: '+side:'';
+  say('Hint: '+h.a+(hintMemo.n>1?' '+h.b+extra:' (Press HINT again for more detail.)'));
 }
 
 /* ---------- inking the map, and the finale ---------- */
@@ -224,6 +225,7 @@ function combine(a,b){
   if(k==='feather|inkjar'){S.f.quill=1;out='You dip the feather in the ink. It makes a fine quill, an excellent pen, and a questionable decision about your hat.'}
   else if(k==='feather|map')out=inkMap();
   else if((out=sideCombine(k))!==undefined){}
+  else if((out=cellarCombine(k))!==undefined){}
   else if(k==='inkjar|map')out='You pour ink onto the map. It is now a stain with a border. Cartography does not work this way.';
   else if(k==='cone|tea'||k==='cone|jar')out='You consider combining them. Whatever you are imagining is sticky, and Fennel would not approve.';
   else out='You try the '+nm(a)+' with the '+nm(b)+'. They do not get along.';
@@ -248,6 +250,7 @@ function thumb(id){
   thumbCache[id]=c;return c;
 }
 function openMap(){
+  $('mapview').classList.toggle('gilded',!!S.f.gilded);
   var gd=$('mapgrid'),cells=[],i,j,minx=9,miny=9,maxx=-9,maxy=-9;gd.innerHTML='';
   mapped().forEach(function(id){var r=ROOMS[id];minx=Math.min(minx,r.mx);maxx=Math.max(maxx,r.mx);miny=Math.min(miny,r.my);maxy=Math.max(maxy,r.my)});
   var rows=maxy-miny+1,cols=maxx-minx+1;

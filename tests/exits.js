@@ -8,13 +8,13 @@ global.requestAnimationFrame=()=>0;
 const Q=window.QC;let fails=0,n=0;
 function ok(c,m){n++;if(!c){console.log('FAIL',m);fails++}}
 const free=Q.ROOM_IDS;
-ok(Q.ROOM_IDS.length===26,'26 rooms');
+ok(Q.ROOM_IDS.length===27,'27 rooms');
 for(const id of free){
   const rm=Q.ROOMS[id];
   for(const e of rm.exits){
     if(e.lock&&e.lock())continue;
     for(const off of [-9,0,9]){            /* click off-centre, up to 9 px outside the painted doorway */
-      Q.newGame();Q.setVerb('hand');Q.S.f.sneezed=1;Q.S.f.treeOpen=1;Q.S.f.hatch=1;Q.enter(id,[160,160]);
+      Q.newGame();Q.setVerb('hand');Q.S.f.sneezed=1;Q.S.f.treeOpen=1;Q.S.f.hatch=1;Q.S.f.rug=1;Q.enter(id,[160,160]);
       const m=(e.a+e.b)/2,p={W:[2,clampv(m+off*(off<0?-1:1)*0+((off<0)?e.a-9-m:(off>0?e.b+9-m:0)))],E:[318,0],N:[0,2],S:[0,198]}[e.side];
       let x,y;
       if(e.side==='W'){x=2;y=off<0?e.a-9:off>0?e.b+9:m}
@@ -29,7 +29,7 @@ for(const id of free){
 }
 function clampv(v){return v}
 /* arriving must not bounce straight back */
-for(const id of free){for(const e of Q.ROOMS[id].exits){if(e.lock&&e.lock())continue;Q.newGame();Q.S.f.sneezed=1;Q.S.f.treeOpen=1;Q.S.f.hatch=1;Q.enter(id,[160,160]);Q.enter(e.to,id);for(let i=0;i<60;i++)Q.tick(1/30);ok(Q.S.room===e.to,'no bounce after entering '+e.to+' from '+id)}}
+for(const id of free){for(const e of Q.ROOMS[id].exits){if(e.lock&&e.lock())continue;Q.newGame();Q.S.f.sneezed=1;Q.S.f.treeOpen=1;Q.S.f.hatch=1;Q.S.f.rug=1;Q.enter(id,[160,160]);Q.enter(e.to,id);for(let i=0;i<60;i++)Q.tick(1/30);ok(Q.S.room===e.to,'no bounce after entering '+e.to+' from '+id)}}
 /* boot marks */
 Q.newGame();Q.enter('grove',[170,170]);Q.setVerb('boot');Q.click(200,176);ok(Q.marks.length===1,'boot click leaves a mark');
 for(let i=0;i<200;i++)Q.tick(1/30);ok(/You kick the ground/.test(Q.S.last)&&/x 200, y 176/.test(Q.S.last),'boot message says where: '+Q.S.last);
